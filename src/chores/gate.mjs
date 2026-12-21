@@ -1,4 +1,6 @@
 import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { qualityGate } from './sonar.mjs';
 
 function run(cmd, args, { cwd, timeoutMs }) {
@@ -23,7 +25,10 @@ export async function runTests({ cwd, timeoutMs = 300000 } = {}) {
  * Only the code paths are stashed, so the night's own logs and checkpoints are never swept away.
  */
 export async function revertWorktree({ cwd, cycle = 0, paths = ['src', 'test'] } = {}) {
-  const stash = await run('git', ['stash', 'push', '--include-untracked', '-m', `night-shift-crew: reverted cycle ${cycle}`, '--', ...paths], { cwd, timeoutMs: 120000 });
+  // A pathspec that names a directory this repo does not have makes git refuse the whole stash.
+  const present = paths.filter((p) => existsSync(join(cwd, p)));
+  const spec = present.length ? ['--', ...present] : [];
+  const stash = await run('git', ['stash', 'push', '--include-untracked', '-m', `night-shift-crew: reverted cycle ${cycle}`, ...spec], { cwd, timeoutMs: 120000 });
   return { ok: stash.code === 0, output: stash.output.trim() };
 }
 
