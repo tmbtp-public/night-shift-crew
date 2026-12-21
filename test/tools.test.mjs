@@ -32,12 +32,13 @@ test('the crew exposes exactly the four hands it needs', () => {
   assert.deepEqual(tools.map((t) => t.name).sort(), ['run_gate', 'sonar_issues', 'tirion_fix', 'watch_pages']);
 });
 
-test('sonar_issues reports "skipped" instead of failing when SonarQube is not configured', async () => {
+test('without SonarQube the scan falls back to dependency updates instead of doing nothing', async () => {
   const { tools, logger } = harness();
   const result = await byName(tools, 'sonar_issues').execute({ limit: 5 });
-  assert.equal(result.ok, false);
-  assert.equal(result.skipped, true);
-  assert.ok(logger.readEvents().some((e) => e.text === 'sonar.scanned'));
+  assert.equal(result.ok, true);
+  assert.equal(result.source, 'dependencies');
+  assert.ok(Array.isArray(result.issues));
+  assert.ok(logger.readEvents().some((e) => e.text === 'deps.scanned' || e.text === 'sonar.scanned'));
 });
 
 test('tirion_fix refuses an empty instruction and never starts the coding agent', async () => {
