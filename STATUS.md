@@ -1,7 +1,7 @@
 # Status, 21 Dec 11:05 UTC
 
 ## Working
-- Repo /workspace/night-shift-crew, 11 commits, `npm test` green (9 tests).
+- Repo /workspace/night-shift-crew, 15 commits, `npm test` green (16 tests).
 - Crew: Omega workflow with three real agents (scout, fixer, scribe) handing work to each other,
   Tirion headless doing every code change, tests + SonarQube quality gate deciding what stays.
 - Crash safety: checkpoint per superstep + a file-backed tool journal per cycle.
