@@ -26,7 +26,6 @@ export function cycleWorkflow({ model }) {
         retry: { maxAttempts: 2, backoffMs: 5000 }
       }),
       toolStep('gate', 'run_gate', { arguments: { issueKey: '{{nodes.triage.content}}' } }),
-      toolStep('watch', 'watch_pages', { arguments: {} }),
       outputStep('final', { inputFrom: 'nodes.gate.content' })
     ]
   }).workflow;

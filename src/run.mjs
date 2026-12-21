@@ -100,6 +100,14 @@ async function main() {
       const workflow = cycleWorkflow({ model });
       const saved = loadCheckpoint(file);
       const cycleLogger = logger.child({ cycle });
+      // Watching the public pages does not depend on the model, so it runs even when the crew is
+      // rate limited and the cycle itself cannot think.
+      try {
+        const watch = tools.find((t) => t.name === 'watch_pages');
+        if (watch) await watch.execute({});
+      } catch (error) {
+        cycleLogger.line('watch.failed', { error: error?.message ?? String(error) });
+      }
       try {
         let result;
         if (saved?.checkpoint) {

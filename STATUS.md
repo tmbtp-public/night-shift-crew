@@ -20,9 +20,14 @@
    at 01:00 local, or $10 OpenRouter credits (spends money, not recommended).
 4. OPENROUTER_API_KEY as a GitHub repo secret for the CI run (copy link sent to main).
 
+## Degradation, proven
+With the model quota exhausted, a cycle fails at the scout step, the public-page watch still runs
+(outside the model path), and the report falls back to the deterministic Darija summary. Run
+`runs/degrade-check` shows exactly that.
+
 ## Next
 - Wire SonarQube the moment the project exists; run the first real fix cycle.
-- Demo video from docs/DEMO.md (needs a real terminal capture; no display in the sandbox, so plan is
-  a pty capture rendered to video, labelled as a replay of the real session).
-- Feedback form on Tirion and Omega (required to qualify).
+- Demo video: first cut done (docs/demo-draft.mp4, 75s). Final cut after the real night, from the
+  Actions log, with the same renderer (tools/capture.py + tools/render.py).
+- Feedback form on Tirion and Omega: drafted in docs/feedback.md, ready to paste.
 - Submit on the WeMakeDevs page before 23 Dec 19:29 Casablanca.

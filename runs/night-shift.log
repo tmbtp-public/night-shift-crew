@@ -95,3 +95,18 @@
 2026-12-21T11:24:10.347Z 11:24 sonar.scanned issues=0 ok=false skipped=true
 2026-12-21T11:24:26.199Z 11:24 cycle.done cycle=1 minutes=0 status=failed
 2026-12-21T11:24:39.137Z 11:24 run.end cycles=1 epoch=demo-restart-2026-12-21T11-24-06 report=runs/demo-restart-2026-12-21T11-24-06/morning-report.md
+2026-12-21T11:31:46.187Z 11:31 run.start cycle_minutes=1 epoch=quota-degraded host=modal model=openrouter:nvidia/nemotron-3.5-lightning:free node=v22.24.0 pid=1378 sonar=off until=2026-12-21T11:34:46.186Z
+2026-12-21T11:31:46.242Z 11:31 cycle.start cycle=1
+2026-12-21T11:31:46.597Z 11:31 sonar.scanned issues=0 ok=false skipped=true
+2026-12-21T11:32:00.587Z 11:32 cycle.done cycle=1 minutes=0 status=failed
+2026-12-21T11:32:00.588Z 11:32 cycle.sleep minutes=1
+2026-12-21T11:33:23.827Z 11:33 run.start cycle_minutes=20 epoch=degrade-check host=modal model=openrouter:nvidia/nemotron-3.5-lightning:free node=v22.24.0 pid=1448 sonar=off until=2026-12-22T08:00:00.000Z
+2026-12-21T11:33:24.298Z 11:33 watch.checked changed=false ok=true status=200 target=competitions
+2026-12-21T11:33:24.406Z 11:33 watch.checked changed=false ok=true status=200 target=aiart
+2026-12-21T11:33:25.031Z 11:33 watch.checked changed=false ok=false status=403 target=visa-pt
+2026-12-21T11:33:25.177Z 11:33 watch.checked changed=false ok=false status=403 target=visa-es
+2026-12-21T11:33:26.234Z 11:33 watch.checked changed=false ok=true status=200 target=repo
+2026-12-21T11:33:26.236Z 11:33 cycle.start cycle=1
+2026-12-21T11:33:26.601Z 11:33 sonar.scanned issues=0 ok=false skipped=true
+2026-12-21T11:33:36.516Z 11:33 cycle.done cycle=1 minutes=0 status=failed
+2026-12-21T11:33:47.672Z 11:33 run.end cycles=1 epoch=degrade-check report=runs/degrade-check/morning-report.md

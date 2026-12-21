@@ -1,0 +1,5 @@
+{"ts":"2026-12-21T11:31:46.203Z","kind":"line","text":"run.start","epoch":"quota-degraded","pid":1378,"host":"modal","node":"v22.24.0","model":"openrouter:nvidia/nemotron-3.5-lightning:free","sonar":"off","until":"2026-12-21T11:34:46.186Z","cycle_minutes":1}
+{"ts":"2026-12-21T11:31:46.244Z","kind":"line","text":"cycle.start","cycle":1}
+{"ts":"2026-12-21T11:31:46.598Z","kind":"line","text":"sonar.scanned","ok":false,"issues":0,"skipped":true}
+{"ts":"2026-12-21T11:32:00.588Z","kind":"line","text":"cycle.done","cycle":1,"status":"failed","minutes":0}
+{"ts":"2026-12-21T11:32:00.589Z","kind":"line","text":"cycle.sleep","minutes":1}
