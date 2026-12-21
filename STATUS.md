@@ -6,8 +6,11 @@ password reset with his authorisation and stored in the Vault. Temporary push to
 
 Still to do, in order:
 1. Repo secret OPENROUTER_API_KEY (needs the vault sandbox approval, link sent to main).
-2. SonarQube Cloud project: sign in with the GitHub session in the browser, import the repo, take the
-   project key and token into .env and the CI vars.
+2. SonarQube Cloud: signed in with GitHub as tmbtp-public (session saved in the browser). I took the
+   manual route to avoid installing the SonarQube GitHub App on his account without asking. Stuck at
+   onboarding/create-organization (plan=oss): name and key filled, the page sits on a review state and
+   Confirm does not advance. Resume there next run, or ask main whether installing the SonarQube
+   GitHub App (the recommended import path) is acceptable on his account.
 3. Tonight 00:00-07:00 UTC: the CI night shift runs by itself. Watch the first slice.
 4. Final demo video from the real night; submission form before 23 Dec 19:29 Casablanca.
 
