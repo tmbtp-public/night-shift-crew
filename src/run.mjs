@@ -11,7 +11,7 @@ import { createRunner, cycleWorkflow, reportWorkflow } from './workflow.mjs';
 const OPENROUTER_BASE = 'https://openrouter.ai/api/v1';
 
 export function parseArgs(argv) {
-  const args = { until: null, cycleMinutes: null, once: false, reportOnly: false, epoch: null };
+  const args = { until: null, cycleMinutes: null, once: false, reportOnly: false, epoch: null, minutes: null };
   for (let i = 0; i < argv.length; i += 1) {
     const flag = argv[i];
     if (flag === '--once') args.once = true;
@@ -19,6 +19,7 @@ export function parseArgs(argv) {
     else if (flag === '--until') args.until = argv[++i];
     else if (flag === '--cycle-minutes') args.cycleMinutes = Number(argv[++i]);
     else if (flag === '--epoch') args.epoch = argv[++i];
+    else if (flag === '--minutes') args.minutes = Number(argv[++i]);
   }
   return args;
 }
@@ -65,7 +66,10 @@ async function main() {
   const state = createState({ runsDir, epoch });
   const model = makeModel(config);
   const { tools } = createTools({ config, logger, state, epochDir, model });
-  const until = resolveUntil(args.until ?? config.runUntil);
+  // A slice is a bounded shift (used by CI): stop after N minutes instead of at a wall-clock time.
+  const until = args.minutes
+    ? new Date(Date.now() + args.minutes * 60000)
+    : resolveUntil(args.until ?? config.runUntil);
   const cycleMinutes = args.cycleMinutes ?? config.cycleMinutes;
 
   logger.line('run.start', {

@@ -1,0 +1,99 @@
+name: night shift
+
+# The crew runs on a GitHub runner, not on anyone's laptop: two back-to-back slices give the night
+# seven hours of unattended work, and every step lands in the job log and in runs/.
+on:
+  schedule:
+    - cron: '0 22 * * *'   # 22:00 UTC = 23:00 in Casablanca
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: 'Length of this slice, in minutes'
+        required: false
+        default: '200'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: night-shift
+  cancel-in-progress: false
+
+jobs:
+  first-slice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 215
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.18'
+      - name: Install
+        run: npm ci || npm install
+      - name: Test
+        run: npm test
+      - name: Run the crew
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_PROJECT_KEY: ${{ vars.SONAR_PROJECT_KEY }}
+          OMEGA_MODEL: ${{ vars.OMEGA_MODEL }}
+          TIRION_MODEL: ${{ vars.TIRION_MODEL }}
+          EPOCH: ${{ github.run_id }}-a
+          NIGHT_SHIFT_SLICE: a
+        run: |
+          npm i -g @future-agi/omega
+          curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh
+          export PATH="$HOME/.local/bin:$PATH"
+          node src/run.mjs --minutes ${{ github.event.inputs.minutes || 200 }} --cycle-minutes 20 || true
+      - name: Keep the log
+        if: always()
+        run: |
+          git config user.name "night-shift-crew"
+          git config user.email "night-shift-crew@users.noreply.github.com"
+          git add runs && git commit -m "runs: slice a (${{ github.run_id }})" || echo "nothing to commit"
+          git push || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: night-shift-log-a
+          path: runs/
+
+  second-slice:
+    needs: first-slice
+    runs-on: ubuntu-latest
+    timeout-minutes: 215
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.18'
+      - run: npm ci || npm install
+      - name: Run the crew
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_PROJECT_KEY: ${{ vars.SONAR_PROJECT_KEY }}
+          OMEGA_MODEL: ${{ vars.OMEGA_MODEL }}
+          TIRION_MODEL: ${{ vars.TIRION_MODEL }}
+          EPOCH: ${{ github.run_id }}-b
+          NIGHT_SHIFT_SLICE: b
+        run: |
+          npm i -g @future-agi/omega
+          curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh
+          export PATH="$HOME/.local/bin:$PATH"
+          node src/run.mjs --minutes 200 --cycle-minutes 20 || true
+      - name: Keep the log
+        if: always()
+        run: |
+          git config user.name "night-shift-crew"
+          git config user.email "night-shift-crew@users.noreply.github.com"
+          git add runs && git commit -m "runs: slice b (${{ github.run_id }})" || echo "nothing to commit"
+          git push || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: night-shift-log-b
+          path: runs/
