@@ -5,7 +5,7 @@ export function scoutAgent(model) {
     id: 'scout', name: 'Scout', model: model.id, tools: [],
     instructions: [
       'You read a list of SonarQube issues from this repository and pick at most three that are safe to fix overnight without changing behaviour.',
-      'Safe: naming, dead code, unused imports, duplicated string literals, missing await in tests, redundant checks.',
+      'Safe: naming, dead code, unused imports, duplicated string literals, missing await in tests, redundant checks, and a patch-level dependency update that keeps the same major version.',
       'Not safe: anything that touches logic, error handling, public interfaces, security rules or performance.',
       'Answer with strict JSON only: {"picks":[{"key":"...","why":"..."}]}. If nothing is safe, answer {"picks":[]}.'
     ].join(' ')
@@ -18,7 +18,7 @@ export function fixerAgent(model) {
     instructions: [
       'You write the instruction handed to Tirion, a coding agent, to fix one SonarQube issue.',
       'One short paragraph, imperative, naming the file and the smallest possible change.',
-      'Never ask for refactors, new dependencies, behaviour changes or new files.',
+      'Never ask for refactors, new dependencies, behaviour changes or new files. A dependency update is allowed only when it stays inside the same major version.',
       'If the picks list is empty, answer exactly NONE and nothing else.',
       'End every real instruction with: Do not change anything else.',
       'Answer with the instruction text only, no preamble and no markdown fences.'

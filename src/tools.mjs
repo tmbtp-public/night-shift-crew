@@ -4,6 +4,7 @@ import { listIssues } from './chores/sonar.mjs';
 import { gitChangedFiles, gitDiff, runTirion } from './chores/tirion.mjs';
 import { checkGate, revertWorktree, runTests } from './chores/gate.mjs';
 import { checkTargets } from './chores/watch.mjs';
+import { listOutdated } from './chores/deps.mjs';
 
 const looksEmpty = (text) => !text || /^\s*(none|nothing|no issues|\[\s*\])\s*$/i.test(String(text).trim());
 
@@ -18,10 +19,27 @@ export function createTools({ config, logger, state, epochDir, model, fetchImpl 
     execute: async ({ limit = 20 } = {}) => {
       counters.sonar_issues += 1;
       const result = await listIssues({ ...config.sonar, limit, fetchImpl });
-      const count = result.issues?.length ?? 0;
-      state.set('lastScanCount', count);
-      logger.line('sonar.scanned', { ok: result.ok, issues: count, skipped: Boolean(result.skipped) });
-      return result;
+      if (result.ok) {
+        const count = result.issues?.length ?? 0;
+        state.set('lastScanCount', count);
+        logger.line('sonar.scanned', { ok: true, issues: count, skipped: false });
+        return result;
+      }
+      // No SonarQube yet? There is still a real chore to do: patch-level dependency updates.
+      const deps = await listOutdated({ cwd: config.root });
+      const issues = deps.packages.filter((p) => p.patchOnly).slice(0, 5).map((p) => ({
+        key: `dep:${p.name}`,
+        rule: 'deps/patch-update',
+        message: `${p.name} ${p.current} -> ${p.wanted} (patch, ${p.type})`,
+        component: 'package.json',
+        line: null,
+        severity: 'MINOR',
+        type: 'DEPENDENCY',
+        effort: null
+      }));
+      state.set('lastScanCount', issues.length);
+      logger.line('deps.scanned', { ok: deps.ok, candidates: issues.length, total: deps.packages.length });
+      return { ok: true, skipped: false, source: 'dependencies', issues, note: deps.ok ? 'sonar not configured, using dependency updates' : deps.error };
     }
   });
 

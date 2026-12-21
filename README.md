@@ -24,7 +24,7 @@ runs/night-shift.log
 
 | Step | Who | What happens |
 | --- | --- | --- |
-| `scan` | tool | Reads the open code smells for this repo from the SonarQube API. |
+| `scan` | tool | Reads the open code smells for this repo from the SonarQube API. If SonarQube is not configured yet, it falls back to a real second chore: patch-level dependency updates, which the tests then judge. |
 | `triage` | **scout** agent | Picks at most three issues that are safe to touch at night (naming, dead code, unused imports). Answers strict JSON. |
 | `instruct` | **fixer** agent | Writes the one instruction Tirion will run: smallest possible change, one file, "Do not change anything else." |
 | `fix` | tool + **Tirion** | Runs `tirion --prompt` headless, keeps the JSONL stream in `runs/<epoch>/tirion/`, records the diff. |
