@@ -1,0 +1,136 @@
+import { hostname } from 'node:os';
+import { join } from 'node:path';
+import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { chatCompletionsModel } from '@future-agi/omega-core';
+import { loadConfig } from './config.mjs';
+import { createLogger } from './log.mjs';
+import { checkpointFile, createState, loadCheckpoint, saveCheckpoint } from './state.mjs';
+import { createTools } from './tools.mjs';
+import { createRunner, cycleWorkflow, reportWorkflow } from './workflow.mjs';
+
+const OPENROUTER_BASE = 'https://openrouter.ai/api/v1';
+
+export function parseArgs(argv) {
+  const args = { until: null, cycleMinutes: null, once: false, reportOnly: false, epoch: null };
+  for (let i = 0; i < argv.length; i += 1) {
+    const flag = argv[i];
+    if (flag === '--once') args.once = true;
+    else if (flag === '--report-only') args.reportOnly = true;
+    else if (flag === '--until') args.until = argv[++i];
+    else if (flag === '--cycle-minutes') args.cycleMinutes = Number(argv[++i]);
+    else if (flag === '--epoch') args.epoch = argv[++i];
+  }
+  return args;
+}
+
+/** "06:00" in the owner's timezone (Casablanca, UTC+1 outside Ramadan), as the next moment it happens. */
+export function resolveUntil(hhmm, now = new Date()) {
+  const [hours, minutes] = String(hhmm).split(':').map(Number);
+  const target = new Date(now);
+  target.setUTCHours(hours - 1, minutes, 0, 0);
+  if (target.getTime() <= now.getTime()) target.setUTCDate(target.getUTCDate() + 1);
+  return target;
+}
+
+export const defaultEpoch = (now = new Date()) => now.toISOString().replace(/[:.]/g, '-').slice(0, 19);
+const sleep = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+
+function makeModel(config) {
+  const apiKey = process.env.OPENROUTER_API_KEY;
+  if (!apiKey) throw new Error('OPENROUTER_API_KEY is not set. Copy .env.example to .env and fill it in.');
+  const modelId = String(config.model).replace(/^openrouter:/, '');
+  return chatCompletionsModel({ id: 'crew-model', baseUrl: OPENROUTER_BASE, model: modelId, apiKey });
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const config = loadConfig({ root: process.cwd() });
+  const epoch = args.epoch ?? process.env.EPOCH ?? defaultEpoch();
+  const runsDir = config.runsDir;
+  const epochDir = join(runsDir, epoch);
+  mkdirSync(epochDir, { recursive: true });
+
+  const logger = createLogger({ runsDir, epoch });
+  const state = createState({ runsDir, epoch });
+  const model = makeModel(config);
+  const { tools } = createTools({ config, logger, state, epochDir, model });
+  const until = resolveUntil(args.until ?? config.runUntil);
+  const cycleMinutes = args.cycleMinutes ?? config.cycleMinutes;
+
+  logger.line('run.start', {
+    epoch, pid: process.pid, host: hostname(), node: process.version, model: config.model,
+    sonar: config.sonar.enabled ? 'on' : 'off', until: until.toISOString(), cycle_minutes: cycleMinutes
+  });
+
+  if (!args.reportOnly) {
+    let cycle = state.load().cyclesDone.length + 1;
+    for (;;) {
+      if (state.isCycleDone(cycle)) { cycle += 1; continue; }
+      const started = Date.now();
+      const file = checkpointFile(runsDir, epoch, cycle);
+      const runner = createRunner({
+        tools, model,
+        onEvent: (event) => {
+          if (event.kind === 'workflow.checkpointed') {
+            saveCheckpoint(file, { cycle, workflowRunId: event.workflowRunId, checkpoint: event.checkpoint, savedAt: new Date().toISOString() });
+          }
+        }
+      });
+      const workflow = cycleWorkflow();
+      const saved = loadCheckpoint(file);
+      const cycleLogger = logger.child({ cycle });
+      try {
+        let result;
+        if (saved?.checkpoint) {
+          cycleLogger.line('cycle.resume', { from_superstep: saved.checkpoint.superstep });
+          result = await runner.resume(workflow, { input: saved.checkpoint.state?.input ?? { cycle } }, { checkpoint: saved.checkpoint });
+        } else {
+          cycleLogger.line('cycle.start', {});
+          result = await runner.run(workflow, { input: { cycle, startedAt: new Date().toISOString() } });
+        }
+        const facts = { cycle, status: result.status, output: result.output ?? null, minutes: Math.round((Date.now() - started) / 60000) };
+        const history = state.get('cycles', []);
+        history.push(facts);
+        state.set('cycles', history);
+        state.markCycleDone(cycle);
+        cycleLogger.line('cycle.done', { status: result.status, minutes: facts.minutes });
+      } catch (error) {
+        cycleLogger.line('cycle.failed', { error: error?.message ?? String(error) });
+        state.markCycleDone(cycle);
+      }
+      cycle += 1;
+      if (args.once) break;
+      const remaining = until.getTime() - Date.now();
+      if (remaining <= 0) break;
+      const waitMs = Math.min(cycleMinutes * 60000, remaining);
+      logger.line('cycle.sleep', { minutes: Math.round(waitMs / 60000) });
+      await sleep(waitMs);
+      if (Date.now() >= until.getTime()) break;
+    }
+  }
+
+  const facts = {
+    epoch, cycles: state.get('cycles', []), watch: state.get('watch', []),
+    sonar: config.sonar.enabled ? 'configured' : 'not configured',
+    events: logger.readEvents().filter((e) => e.kind === 'line').slice(-40).map((e) => ({ ts: e.ts, text: e.text }))
+  };
+  let report = '';
+  try {
+    const runner = createRunner({ tools, model });
+    const result = await runner.run(reportWorkflow(), { input: { facts: JSON.stringify(facts) } });
+    report = String(result.output ?? '');
+  } catch (error) {
+    report = `ما قدرتش نكتب التقرير: ${error?.message ?? error}`;
+  }
+  const startEvent = logger.readEvents().find((e) => e.text === 'run.start');
+  const body = `# تقرير الليل — ${epoch}\n\n${report.trim()}\n\n---\nمن ${startEvent?.ts ?? '?'} إلى ${new Date().toISOString()}\nالسجل: runs/${epoch}/events.jsonl و runs/night-shift.log\n`;
+  writeFileSync(join(epochDir, 'morning-report.md'), body);
+  copyFileSync(join(epochDir, 'morning-report.md'), join(runsDir, 'morning-report.md'));
+  logger.line('run.end', { epoch, cycles: state.load().cyclesDone.length, report: `runs/${epoch}/morning-report.md` });
+  console.log(body);
+}
+
+main().catch((error) => {
+  console.error(`night-shift-crew stopped: ${error?.message ?? error}`);
+  process.exit(1);
+});
