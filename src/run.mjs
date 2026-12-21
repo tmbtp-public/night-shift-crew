@@ -142,7 +142,23 @@ async function main() {
     const raw = result.output;
     report = typeof raw === 'string' ? raw : (raw?.text ?? raw?.content ?? (raw ? JSON.stringify(raw) : ''));
   } catch (error) {
-    report = `ما قدرتش نكتب التقرير: ${error?.message ?? error}`;
+    logger.line('report.failed', { error: error?.message ?? String(error) });
+  }
+  if (!report.trim()) {
+    // A model that is down must not cost the human the facts: fall back to a plain, honest summary.
+    const cycles = facts.cycles.length;
+    const kept = facts.events.filter((e) => e.text === 'gate.kept').length;
+    const reverted = facts.events.filter((e) => e.text === 'gate.reverted').length;
+    const changed = facts.watch.filter((w) => w.changed).map((w) => w.id);
+    report = [
+      'تقرير ماشي مكتوب بالذكاء الاصطناعي، هاد الليل:',
+      `- دورات: ${cycles}`,
+      `- إصلاحات بقات: ${kept}`,
+      `- إصلاحات ترجعو: ${reverted}`,
+      `- صونار: ${facts.sonar}`,
+      `- صفحات تبدلو: ${changed.length ? changed.join(', ') : 'والو'}`,
+      'خاصك: شوف السجل ف runs/'
+    ].join('\n');
   }
   const startEvent = logger.readEvents().find((e) => e.text === 'run.start');
   const body = `# تقرير الليل — ${epoch}\n\n${report.trim()}\n\n---\nمن ${startEvent?.ts ?? '?'} إلى ${new Date().toISOString()}\nالسجل: runs/${epoch}/events.jsonl و runs/night-shift.log\n`;

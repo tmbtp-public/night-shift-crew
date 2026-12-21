@@ -1,19 +1,28 @@
-# Status, 21 Dec 10:35 UTC (build in progress)
+# Status, 21 Dec 11:05 UTC
 
-Working now:
-- src/config.mjs, log.mjs, state.mjs, chores/{watch,sonar,tirion,gate}.mjs, agents.mjs, tools.mjs, workflow.mjs, run.mjs.
-- `npm test` passes, 9 tests (logger, state, checkpoints, watch diffing, sonar parsing, tirion JSONL parsing, timezone scheduling).
-- One real cycle ran end to end against OpenRouter (free model) and the public pages: sonar skipped (not configured yet),
-  triage + instruction through the model, Tirion skipped because there was nothing to fix, gate reverted because `npm test`
-  failed at that moment (no test dir yet), five watch targets checked, cycle succeeded, report written.
-- Tirion 0.5.0 installed and authenticated against OpenRouter; Omega 1.9.0 installed; zero-credit OpenRouter key created.
+## Working
+- Repo /workspace/night-shift-crew, 11 commits, `npm test` green (9 tests).
+- Crew: Omega workflow with three real agents (scout, fixer, scribe) handing work to each other,
+  Tirion headless doing every code change, tests + SonarQube quality gate deciding what stays.
+- Crash safety: checkpoint per superstep + a file-backed tool journal per cycle.
+  `node src/demo/restart.mjs` passes: resumed true, cycle finished true, no step ran twice.
+- Logs: runs/night-shift.log (human, UTC + Casablanca) and runs/<epoch>/events.jsonl (machine).
+- Degradation: a rate-limited or dead model records the failure and the cycle finishes; the report
+  falls back to a deterministic Darija summary from the facts instead of an empty page.
+- CI: .github/workflows/night-shift.yml, two chained ~3h20 slices at 22:00 UTC, log committed back.
+- README for judges, docs/DEMO.md shot list, docs/SPEC.md, docs/omega-notes.md.
 
-Open, in order:
-1. GitHub repo + SonarQube Cloud project (waiting on the owner). Then set SONAR_TOKEN / SONAR_PROJECT_KEY in .env,
-   import the repo, and let the crew read real issues.
-2. Report body came out empty on the first real cycle: check `write_report` templating and the scribe output length.
-3. `run.start` line was missing from events.jsonl on that cycle; the human log had it. Check createLogger ordering.
-4. The Omega warning "tool calls re-run on resume: no durable tool journal" must be resolved for a genuine
-   pull-the-plug test: either a tool journal or effects moved out of tool steps.
-5. Demo harness src/demo/restart.mjs not written yet.
-6. Overnight run: 23:00-06:00 Casablanca tonight, `node src/run.mjs --until 06:00 --cycle-minutes 20`.
+## Blocked on the owner
+1. GitHub connect (repo + Actions host). Link sent 21 Dec, still not connected.
+2. SonarQube Cloud project (SONAR_TOKEN + SONAR_PROJECT_KEY in .env and CI secrets).
+3. Model quota: OpenRouter free tier is 50 requests/day per account, reset at 00:00 UTC (01:00 local).
+   Options given to main: free Google AI Studio key (recommended, 500/day, no card), start the night
+   at 01:00 local, or $10 OpenRouter credits (spends money, not recommended).
+4. OPENROUTER_API_KEY as a GitHub repo secret for the CI run (copy link sent to main).
+
+## Next
+- Wire SonarQube the moment the project exists; run the first real fix cycle.
+- Demo video from docs/DEMO.md (needs a real terminal capture; no display in the sandbox, so plan is
+  a pty capture rendered to video, labelled as a replay of the real session).
+- Feedback form on Tirion and Omega (required to qualify).
+- Submit on the WeMakeDevs page before 23 Dec 19:29 Casablanca.
