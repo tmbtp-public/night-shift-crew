@@ -35,6 +35,16 @@ jobs:
         run: npm ci || npm install
       - name: Test
         run: npm test
+      - name: Preflight
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error::The repository secret OPENROUTER_API_KEY is not set, so the crew has no model to think with."
+            exit 1
+          fi
+          echo "model key present, starting the night"
+
       - name: Run the crew
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -74,6 +84,14 @@ jobs:
         with:
           node-version: '22.18'
       - run: npm ci || npm install
+      - name: Preflight
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error::The repository secret OPENROUTER_API_KEY is not set, so the crew has no model to think with."
+            exit 1
+          fi
       - name: Run the crew
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
