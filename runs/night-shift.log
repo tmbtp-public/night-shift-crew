@@ -1,0 +1,15 @@
+2026-12-21T10:26:42.930Z 10:26 run.start cycle_minutes=20 epoch=smoke-1 host=modal model=openrouter:nvidia/nemotron-3.5-lightning:free node=v22.24.0 pid=3301 sonar=off until=2026-12-22T05:00:00.000Z
+2026-12-21T10:26:42.948Z 10:26 cycle.start cycle=1
+2026-12-21T10:26:42.964Z 10:26 sonar.scanned issues=0 ok=false skipped=true
+2026-12-21T10:26:43.165Z 10:26 cycle.done cycle=1 minutes=0 status=failed
+2026-12-21T10:26:43.253Z 10:26 run.end cycles=1 epoch=smoke-1 report=runs/smoke-1/morning-report.md
+2026-12-21T10:27:26.579Z 10:27 run.start cycle_minutes=20 epoch=smoke-2 host=modal model=openrouter:nvidia/nemotron-3.5-lightning:free node=v22.24.0 pid=3398 sonar=off until=2026-12-22T05:00:00.000Z
+2026-12-21T10:27:26.592Z 10:27 cycle.start cycle=1
+2026-12-21T10:27:26.632Z 10:27 sonar.scanned issues=0 ok=false skipped=true
+2026-12-21T10:27:26.667Z 10:27 cycle.done cycle=1 minutes=0 status=failed
+2026-12-21T10:27:26.678Z 10:27 run.end cycles=1 epoch=smoke-2 report=runs/smoke-2/morning-report.md
+2026-12-21T10:27:54.506Z 10:27 run.start cycle_minutes=20 epoch=smoke-3 host=modal model=openrouter:nvidia/nemotron-3.5-lightning:free node=v22.24.0 pid=3469 sonar=off until=2026-12-22T05:00:00.000Z
+2026-12-21T10:27:54.520Z 10:27 cycle.start cycle=1
+2026-12-21T10:27:54.536Z 10:27 sonar.scanned issues=0 ok=false skipped=true
+2026-12-21T10:27:54.697Z 10:27 cycle.done cycle=1 minutes=0 status=failed
+2026-12-21T10:27:54.784Z 10:27 run.end cycles=1 epoch=smoke-3 report=runs/smoke-3/morning-report.md

@@ -1,0 +1,17 @@
+{
+  "cyclesDone": [
+    1
+  ],
+  "values": {
+    "cycles": [
+      {
+        "cycle": 1,
+        "status": "failed",
+        "output": {
+          "error": "Model provider crew-model failed: 400 {\"error\":{\"message\":\"openrouter:nvidia/nemotron-3.5-lightning:free is not a valid model ID\",\"code\":400},\"user_id\":\"user_3Nggwd28eEKoRYw03FHsPqPgX6W\"}"
+        },
+        "minutes": 0
+      }
+    ]
+  }
+}

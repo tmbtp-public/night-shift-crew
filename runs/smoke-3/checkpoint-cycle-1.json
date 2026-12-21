@@ -1,0 +1,134 @@
+{
+  "cycle": 1,
+  "workflowRunId": "workflow_run_2b55cfda-3a52-4c87-b2be-8f3d4c004104",
+  "checkpoint": {
+    "id": "workflow_checkpoint_585c23a6-5306-4952-bf41-c09f7cc747fe",
+    "phase": "failed",
+    "superstep": 2,
+    "createdAt": "2026-12-21T10:27:54.691Z",
+    "completedNodeIds": [
+      "input",
+      "scan"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scan",
+      "triage"
+    ],
+    "matchedEdgeIds": [
+      "input-scan",
+      "scan-triage"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "cycle": 1,
+        "startedAt": "2026-12-21T10:27:54.521Z"
+      },
+      "nodes": {
+        "input": {
+          "cycle": 1,
+          "startedAt": "2026-12-21T10:27:54.521Z"
+        },
+        "scan": {
+          "id": "tool_call_3a4b570b-9bc9-4ed5-91ab-62752806590d",
+          "name": "sonar_issues",
+          "ok": true,
+          "content": {
+            "ok": false,
+            "skipped": true,
+            "error": "sonar not configured",
+            "issues": []
+          },
+          "metadata": {
+            "durationMs": 2
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-21T10:27:54.527Z",
+          "endedAt": "2026-12-21T10:27:54.530Z",
+          "input": {
+            "cycle": 1,
+            "startedAt": "2026-12-21T10:27:54.521Z"
+          },
+          "output": {
+            "cycle": 1,
+            "startedAt": "2026-12-21T10:27:54.521Z"
+          }
+        },
+        {
+          "nodeId": "scan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-21T10:27:54.533Z",
+          "endedAt": "2026-12-21T10:27:54.537Z",
+          "input": {
+            "cycle": 1,
+            "startedAt": "2026-12-21T10:27:54.521Z"
+          },
+          "output": {
+            "id": "tool_call_3a4b570b-9bc9-4ed5-91ab-62752806590d",
+            "name": "sonar_issues",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "skipped": true,
+              "error": "sonar not configured",
+              "issues": []
+            },
+            "metadata": {
+              "durationMs": 2
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_3a4b570b-9bc9-4ed5-91ab-62752806590d",
+            "name": "sonar_issues",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "skipped": true,
+              "error": "sonar not configured",
+              "issues": []
+            },
+            "metadata": {
+              "durationMs": 2
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "triage",
+          "kind": "tool",
+          "status": "failed",
+          "superstep": 2,
+          "startedAt": "2026-12-21T10:27:54.539Z",
+          "endedAt": "2026-12-21T10:27:54.691Z",
+          "input": {
+            "id": "tool_call_3a4b570b-9bc9-4ed5-91ab-62752806590d",
+            "name": "sonar_issues",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "skipped": true,
+              "error": "sonar not configured",
+              "issues": []
+            },
+            "metadata": {
+              "durationMs": 2
+            }
+          },
+          "error": "Model provider crew-model failed: 400 {\"error\":{\"message\":\"openrouter:nvidia/nemotron-3.5-lightning:free is not a valid model ID\",\"code\":400},\"user_id\":\"user_3Nggwd28eEKoRYw03FHsPqPgX6W\"}"
+        }
+      ]
+    },
+    "graphFingerprint": "99b50ba9849c5d51dc32876ce0be5f189bcd4e309d24904779d6a666b038c29b"
+  },
+  "savedAt": "2026-12-21T10:27:54.691Z"
+}

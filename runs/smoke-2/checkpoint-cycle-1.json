@@ -1,0 +1,126 @@
+{
+  "cycle": 1,
+  "workflowRunId": "workflow_run_2043b764-b0e9-4f4b-a3e9-e02e0302cd4a",
+  "checkpoint": {
+    "id": "workflow_checkpoint_734e9d60-8c7e-4972-ac4f-07cb65823cc5",
+    "phase": "failed",
+    "superstep": 2,
+    "createdAt": "2026-12-21T10:27:26.660Z",
+    "completedNodeIds": [
+      "input",
+      "scan"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scan",
+      "triage"
+    ],
+    "matchedEdgeIds": [
+      "input-scan",
+      "scan-triage"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "cycle": 1,
+        "startedAt": "2026-12-21T10:27:26.593Z"
+      },
+      "nodes": {
+        "input": {
+          "cycle": 1,
+          "startedAt": "2026-12-21T10:27:26.593Z"
+        },
+        "scan": {
+          "id": "tool_call_972223c6-99eb-4cbc-b5ed-64ead3174982",
+          "name": "sonar_issues",
+          "ok": true,
+          "content": {
+            "ok": false,
+            "skipped": true,
+            "error": "sonar not configured",
+            "issues": []
+          },
+          "metadata": {
+            "durationMs": 2
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-21T10:27:26.599Z",
+          "endedAt": "2026-12-21T10:27:26.611Z",
+          "input": {
+            "cycle": 1,
+            "startedAt": "2026-12-21T10:27:26.593Z"
+          },
+          "output": {
+            "cycle": 1,
+            "startedAt": "2026-12-21T10:27:26.593Z"
+          }
+        },
+        {
+          "nodeId": "scan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-21T10:27:26.623Z",
+          "endedAt": "2026-12-21T10:27:26.633Z",
+          "input": {
+            "cycle": 1,
+            "startedAt": "2026-12-21T10:27:26.593Z"
+          },
+          "output": {
+            "id": "tool_call_972223c6-99eb-4cbc-b5ed-64ead3174982",
+            "name": "sonar_issues",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "skipped": true,
+              "error": "sonar not configured",
+              "issues": []
+            },
+            "metadata": {
+              "durationMs": 2
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_972223c6-99eb-4cbc-b5ed-64ead3174982",
+            "name": "sonar_issues",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "skipped": true,
+              "error": "sonar not configured",
+              "issues": []
+            },
+            "metadata": {
+              "durationMs": 2
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "triage",
+          "kind": "agent",
+          "status": "failed",
+          "superstep": 2,
+          "startedAt": "2026-12-21T10:27:26.636Z",
+          "endedAt": "2026-12-21T10:27:26.660Z",
+          "input": "Open SonarQube issues, as JSON: ",
+          "error": "Agent contract blocked:\n$.model: No provider is registered for model 'crew-model'. Register a provider matching the agent's model id: providers: [model] for createOmega/runAgent, or registry.register(model) on a ProviderRegistry for createAgentContract/OmegaRuntime. runAgent's providerFromModel is consulted only for vendor:model ids when no providers are given.",
+          "metadata": {
+            "refusal": {
+              "kind": "setup"
+            }
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "9dcc8652e4f1e17a629487b23f6281c24ee55550de215a4a5e44c416d4b9a9c7"
+  },
+  "savedAt": "2026-12-21T10:27:26.660Z"
+}

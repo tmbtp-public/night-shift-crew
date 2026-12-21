@@ -1,0 +1,17 @@
+{
+  "cyclesDone": [
+    1
+  ],
+  "values": {
+    "cycles": [
+      {
+        "cycle": 1,
+        "status": "failed",
+        "output": {
+          "error": "Agent contract blocked:\n$.model: No provider is registered for model 'crew-model'. Register a provider matching the agent's model id: providers: [model] for createOmega/runAgent, or registry.register(model) on a ProviderRegistry for createAgentContract/OmegaRuntime. runAgent's providerFromModel is consulted only for vendor:model ids when no providers are given."
+        },
+        "minutes": 0
+      }
+    ]
+  }
+}
