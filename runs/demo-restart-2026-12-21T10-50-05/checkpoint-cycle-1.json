@@ -1,0 +1,163 @@
+{
+  "cycle": 1,
+  "workflowRunId": "workflow_run_21cd6c3b-4465-4daf-a7cf-e26956d630f5",
+  "checkpoint": {
+    "id": "workflow_checkpoint_66c7f062-99e5-4d7b-9d8f-804b1eb98e39",
+    "phase": "after_superstep",
+    "superstep": 2,
+    "createdAt": "2026-12-21T10:51:54.549Z",
+    "completedNodeIds": [
+      "input",
+      "scan",
+      "triage"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scan",
+      "triage"
+    ],
+    "matchedEdgeIds": [
+      "input-scan",
+      "scan-triage",
+      "triage-instruct"
+    ],
+    "nextNodeIds": [
+      "instruct"
+    ],
+    "state": {
+      "input": {
+        "cycle": 1,
+        "startedAt": "2026-12-21T10:50:09.617Z"
+      },
+      "nodes": {
+        "input": {
+          "cycle": 1,
+          "startedAt": "2026-12-21T10:50:09.617Z"
+        },
+        "scan": {
+          "id": "tool_call_c4d49d2a-929c-4a18-97f0-89d0506748d7",
+          "name": "sonar_issues",
+          "ok": true,
+          "content": {
+            "ok": false,
+            "skipped": true,
+            "error": "sonar not configured",
+            "issues": []
+          },
+          "metadata": {
+            "durationMs": 2
+          }
+        },
+        "triage": {
+          "id": "tool_call_7a4fcec6-a4b7-41a1-946c-310f8b3ccb02",
+          "name": "triage_issues",
+          "ok": true,
+          "content": {
+            "picks": "I don't have direct access to your SonarQube instance or repository, so I can't fetch open issues automatically. \n\nPlease paste the list of SonarQube issues (or provide the project key/URL if you'd like me to query via an API you control), and I'll immediately analyze them and return the result in the requested `{\"picks\":[{\"key\":\"...\",\"why\":\"...\"}]}` format, filtering for issues safe to fix overnight without changing behaviour."
+          },
+          "metadata": {
+            "replayed": true,
+            "idempotencyKey": "dtsk-30f1ad0fe556719598dedd23",
+            "journalStepId": "tool-node-7a78d3a46397433d5074dc10d46d1c0a6b5ed8a68562bf0e0d4a9f2ce068412e"
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-21T10:50:09.622Z",
+          "endedAt": "2026-12-21T10:50:09.625Z",
+          "input": {
+            "cycle": 1,
+            "startedAt": "2026-12-21T10:50:09.617Z"
+          },
+          "output": {
+            "cycle": 1,
+            "startedAt": "2026-12-21T10:50:09.617Z"
+          }
+        },
+        {
+          "nodeId": "scan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-21T10:50:09.628Z",
+          "endedAt": "2026-12-21T10:50:10.234Z",
+          "input": {
+            "cycle": 1,
+            "startedAt": "2026-12-21T10:50:09.617Z"
+          },
+          "output": {
+            "id": "tool_call_c4d49d2a-929c-4a18-97f0-89d0506748d7",
+            "name": "sonar_issues",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "skipped": true,
+              "error": "sonar not configured",
+              "issues": []
+            },
+            "metadata": {
+              "durationMs": 2
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "triage",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-21T10:51:54.540Z",
+          "endedAt": "2026-12-21T10:51:54.548Z",
+          "input": {
+            "id": "tool_call_c4d49d2a-929c-4a18-97f0-89d0506748d7",
+            "name": "sonar_issues",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "skipped": true,
+              "error": "sonar not configured",
+              "issues": []
+            },
+            "metadata": {
+              "durationMs": 2
+            }
+          },
+          "output": {
+            "id": "tool_call_7a4fcec6-a4b7-41a1-946c-310f8b3ccb02",
+            "name": "triage_issues",
+            "ok": true,
+            "content": {
+              "picks": "I don't have direct access to your SonarQube instance or repository, so I can't fetch open issues automatically. \n\nPlease paste the list of SonarQube issues (or provide the project key/URL if you'd like me to query via an API you control), and I'll immediately analyze them and return the result in the requested `{\"picks\":[{\"key\":\"...\",\"why\":\"...\"}]}` format, filtering for issues safe to fix overnight without changing behaviour."
+            },
+            "metadata": {
+              "replayed": true,
+              "idempotencyKey": "dtsk-30f1ad0fe556719598dedd23",
+              "journalStepId": "tool-node-7a78d3a46397433d5074dc10d46d1c0a6b5ed8a68562bf0e0d4a9f2ce068412e"
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_7a4fcec6-a4b7-41a1-946c-310f8b3ccb02",
+            "name": "triage_issues",
+            "ok": true,
+            "content": {
+              "picks": "I don't have direct access to your SonarQube instance or repository, so I can't fetch open issues automatically. \n\nPlease paste the list of SonarQube issues (or provide the project key/URL if you'd like me to query via an API you control), and I'll immediately analyze them and return the result in the requested `{\"picks\":[{\"key\":\"...\",\"why\":\"...\"}]}` format, filtering for issues safe to fix overnight without changing behaviour."
+            },
+            "metadata": {
+              "replayed": true,
+              "idempotencyKey": "dtsk-30f1ad0fe556719598dedd23",
+              "journalStepId": "tool-node-7a78d3a46397433d5074dc10d46d1c0a6b5ed8a68562bf0e0d4a9f2ce068412e"
+            }
+          }
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_7cdebeec-fed3-4c8c-9f8e-abb86681033c"
+    },
+    "graphFingerprint": "99b50ba9849c5d51dc32876ce0be5f189bcd4e309d24904779d6a666b038c29b"
+  },
+  "savedAt": "2026-12-21T10:51:54.550Z"
+}

@@ -31,11 +31,11 @@ export function reportWorkflow() {
   }).workflow;
 }
 
-export function createRunner({ tools, model, onEvent }) {
+export function createRunner({ tools, model, onEvent, journal }) {
   const registry = new ToolRegistry();
   for (const definition of tools) registry.register(definition);
   const providers = new ProviderRegistry();
   providers.register({ id: model.id, generate: (request) => model.generate(request) });
-  const runtime = new OmegaRuntime({ tools: registry, providers });
+  const runtime = new OmegaRuntime({ tools: registry, providers, ...(journal ? { journal } : {}) });
   return new AgentWorkflowRunner({ runtime, agents: [], ...(onEvent ? { onEvent } : {}) });
 }

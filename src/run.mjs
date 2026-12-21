@@ -1,7 +1,7 @@
 import { hostname } from 'node:os';
 import { join } from 'node:path';
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
-import { chatCompletionsModel } from '@future-agi/omega-core';
+import { FileOmegaDurableTaskJournalStore, chatCompletionsModel } from '@future-agi/omega-core';
 import { loadConfig } from './config.mjs';
 import { createLogger } from './log.mjs';
 import { checkpointFile, createState, loadCheckpoint, saveCheckpoint } from './state.mjs';
@@ -81,6 +81,11 @@ async function main() {
       const file = checkpointFile(runsDir, epoch, cycle);
       const runner = createRunner({
         tools, model,
+        // A file-backed tool journal: a resumed cycle does not re-run a tool that already finished.
+        journal: {
+          store: new FileOmegaDurableTaskJournalStore(join(epochDir, `journal-cycle-${cycle}.json`)),
+          runId: `${epoch}-cycle-${cycle}`
+        },
         onEvent: (event) => {
           if (event.kind === 'workflow.checkpointed') {
             saveCheckpoint(file, { cycle, workflowRunId: event.workflowRunId, checkpoint: event.checkpoint, savedAt: new Date().toISOString() });
@@ -127,7 +132,7 @@ async function main() {
   };
   let report = '';
   try {
-    const runner = createRunner({ tools, model });
+    const runner = createRunner({ tools, model, journal: { store: new FileOmegaDurableTaskJournalStore(join(epochDir, 'journal-report.json')), runId: `${epoch}-report` } });
     const result = await runner.run(reportWorkflow(), { input: { facts: JSON.stringify(facts) } });
     report = String(result.output ?? '');
   } catch (error) {

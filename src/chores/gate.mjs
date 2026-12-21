@@ -18,9 +18,12 @@ export async function runTests({ cwd, timeoutMs = 300000 } = {}) {
   return { ok: code === 0, code, output: output.slice(-4000) };
 }
 
-/** A rejected fix is stashed, never deleted: the work stays recoverable with `git stash list`. */
-export async function revertWorktree({ cwd, cycle = 0 } = {}) {
-  const stash = await run('git', ['stash', 'push', '--include-untracked', '-m', `night-shift-crew: reverted cycle ${cycle}`], { cwd, timeoutMs: 120000 });
+/**
+ * A rejected fix is stashed, never deleted: the work stays recoverable with `git stash list`.
+ * Only the code paths are stashed, so the night's own logs and checkpoints are never swept away.
+ */
+export async function revertWorktree({ cwd, cycle = 0, paths = ['src', 'test'] } = {}) {
+  const stash = await run('git', ['stash', 'push', '--include-untracked', '-m', `night-shift-crew: reverted cycle ${cycle}`, '--', ...paths], { cwd, timeoutMs: 120000 });
   return { ok: stash.code === 0, output: stash.output.trim() };
 }
 
