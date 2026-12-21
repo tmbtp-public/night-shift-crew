@@ -54,11 +54,9 @@ for (let i = 0; i < 20 && !saved?.checkpoint; i += 1) {
   await sleep(250);
   saved = readJson(checkpointFile(ROOT, epoch, 1), null);
 }
-if (saved?.checkpoint) {
-  console.log(`checkpoint on disk: superstep ${saved.checkpoint.superstep}, completed [${(saved.checkpoint.completedNodeIds ?? []).join(', ')}], next [${(saved.checkpoint.nextNodeIds ?? []).join(', ')}]`);
-} else {
-  console.log('no checkpoint on disk yet: the kill landed before the first superstep finished');
-}
+const describe = (cp) => `superstep ${cp.superstep}, completed [${(cp.completedNodeIds ?? []).join(', ')}], next [${(cp.nextNodeIds ?? []).join(', ')}]`;
+if (saved?.checkpoint) console.log(`checkpoint on disk right after the kill: ${describe(saved.checkpoint)}`);
+else console.log('the kill landed before a checkpoint was on disk; the restart will show what it could recover');
 
 const before = { scan: countOf('sonar.scanned'), scout: countOf('scout.picked'), instruct: countOf('fixer.instructed') };
 const second = startCycle();
@@ -66,6 +64,8 @@ const code = await new Promise((resolve) => second.on('close', resolve));
 console.log(`second process exited ${code}`);
 
 const after = { scan: countOf('sonar.scanned'), scout: countOf('scout.picked'), instruct: countOf('fixer.instructed') };
+const finalCheckpoint = readJson(checkpointFile(ROOT, epoch, 1), null);
+if (finalCheckpoint?.checkpoint) console.log(`the restart resumed from: ${describe(finalCheckpoint.checkpoint)}`);
 const resumed = readEvents().some((e) => e.text === 'cycle.resume');
 const done = readEvents().some((e) => e.text === 'cycle.done');
 

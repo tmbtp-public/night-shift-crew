@@ -1,0 +1,693 @@
+{
+  "cycle": 1,
+  "workflowRunId": "workflow_run_93e9145a-3e3e-4823-8d2f-3b331a775f46",
+  "checkpoint": {
+    "id": "workflow_checkpoint_dbf52541-2a2d-4291-9f8b-6c7e26a3c3d8",
+    "phase": "finished",
+    "superstep": 7,
+    "createdAt": "2026-12-21T10:54:20.764Z",
+    "completedNodeIds": [
+      "input",
+      "scan",
+      "triage",
+      "instruct",
+      "fix",
+      "gate",
+      "watch",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scan",
+      "triage",
+      "instruct",
+      "fix",
+      "gate",
+      "watch",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scan",
+      "scan-triage",
+      "triage-instruct",
+      "instruct-fix",
+      "fix-gate",
+      "gate-watch",
+      "watch-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "cycle": 1,
+        "startedAt": "2026-12-21T10:53:31.681Z"
+      },
+      "nodes": {
+        "input": {
+          "cycle": 1,
+          "startedAt": "2026-12-21T10:53:31.681Z"
+        },
+        "scan": {
+          "id": "tool_call_f3b87370-313b-475e-8072-bfa1512ef84d",
+          "name": "sonar_issues",
+          "ok": true,
+          "content": {
+            "ok": false,
+            "skipped": true,
+            "error": "sonar not configured",
+            "issues": []
+          },
+          "metadata": {
+            "durationMs": 3
+          }
+        },
+        "triage": {
+          "id": "tool_call_b4fffd2e-dd3f-44d7-90b9-0cf795912f80",
+          "name": "triage_issues",
+          "ok": true,
+          "content": {
+            "picks": "{\"picks\":[]}"
+          },
+          "metadata": {
+            "replayed": true,
+            "idempotencyKey": "dtsk-b3eeeedb67bc3c176b98fd70",
+            "journalStepId": "tool-node-28e51119adf53d6eaa5c0cfcf734dc35ded82994a64b8e6d1e92060409a5671d"
+          }
+        },
+        "instruct": {
+          "id": "tool_call_f98b35ad-640c-4c2b-8a7b-83954ce97c4b",
+          "name": "write_instruction",
+          "ok": true,
+          "content": {
+            "instruction": "NONE"
+          },
+          "metadata": {
+            "durationMs": 5844
+          }
+        },
+        "fix": {
+          "id": "tool_call_49c0e1e4-6d24-4553-8542-da710daa3dca",
+          "name": "tirion_fix",
+          "ok": true,
+          "content": {
+            "ran": false,
+            "skipped": true,
+            "reason": "nothing safe to fix this cycle"
+          },
+          "metadata": {
+            "durationMs": 2
+          }
+        },
+        "gate": {
+          "id": "tool_call_300bb8ba-81d5-4f3f-a1bb-64017721ccfb",
+          "name": "run_gate",
+          "ok": true,
+          "content": {
+            "kept": true,
+            "issueKey": "{\"picks\":[]}",
+            "testsOk": true,
+            "testsTail": "watch helpers strip markup and hash stably\n  ---\n  duration_ms: 0.220648\n  type: 'test'\n  ...\n# Subtest: sonar: parses issues and the gate, and reports errors instead of throwing\nok 7 - sonar: parses issues and the gate, and reports errors instead of throwing\n  ---\n  duration_ms: 0.711526\n  type: 'test'\n  ...\n# Subtest: tirion stream parsing picks the completed answer and the cost\nok 8 - tirion stream parsing picks the completed answer and the cost\n  ---\n  duration_ms: 0.275815\n  type: 'test'\n  ...\n# Subtest: until resolves to the next local 06:00 in the owner timezone\nok 9 - until resolves to the next local 06:00 in the owner timezone\n  ---\n  duration_ms: 2.152133\n  type: 'test'\n  ...\n1..9\n# tests 9\n# suites 0\n# pass 9\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 4226.936513\n",
+            "gate": {
+              "checked": false,
+              "status": "not-configured",
+              "conditions": []
+            },
+            "reverted": null
+          },
+          "metadata": {
+            "durationMs": 4379
+          }
+        },
+        "watch": {
+          "id": "tool_call_e8577519-1ed7-49a1-8d21-1eeda88a89ab",
+          "name": "watch_pages",
+          "ok": true,
+          "content": {
+            "checked": 5,
+            "changed": [],
+            "results": [
+              {
+                "id": "competitions",
+                "url": "https://www.wemakedevs.org/hackathons",
+                "ok": true,
+                "status": 200,
+                "changed": false,
+                "first": true,
+                "hash": "1e3f08ab1376c689",
+                "previousHash": null,
+                "title": "Hackathons | WeMakeDevs",
+                "bytes": 3877,
+                "excerpt": "",
+                "ms": 344
+              },
+              {
+                "id": "aiart",
+                "url": "https://aicontest.info/",
+                "ok": true,
+                "status": 200,
+                "changed": false,
+                "first": true,
+                "hash": "26f9b3cddcf1a0a2",
+                "previousHash": null,
+                "title": "AI Contest: AI competitions, hackathons and Kaggle challenges open in 2026",
+                "bytes": 5657,
+                "excerpt": "",
+                "ms": 178
+              },
+              {
+                "id": "visa-pt",
+                "url": "https://morocco.blsportugal.com/",
+                "ok": false,
+                "status": 403,
+                "changed": false,
+                "first": true,
+                "hash": "645762dbadff4a10",
+                "previousHash": null,
+                "title": "Access Denied",
+                "bytes": 384,
+                "excerpt": "",
+                "ms": 628
+              },
+              {
+                "id": "visa-es",
+                "url": "https://morocco.blsinternational.com/",
+                "ok": false,
+                "status": 403,
+                "changed": false,
+                "first": true,
+                "hash": "e6f2e7dad3305e01",
+                "previousHash": null,
+                "title": "BLS International",
+                "bytes": 204,
+                "excerpt": "",
+                "ms": 131
+              },
+              {
+                "id": "repo",
+                "url": "https://github.com/future-agi/omega",
+                "ok": true,
+                "status": 200,
+                "changed": false,
+                "first": true,
+                "hash": "a9fa68f0a1d51bff",
+                "previousHash": null,
+                "title": "GitHub - future-agi/omega: Next-generation open-source framework for long-running, self-improving autonomous AI agents a",
+                "bytes": 66929,
+                "excerpt": "",
+                "ms": 2733
+              }
+            ]
+          },
+          "metadata": {
+            "durationMs": 4153
+          }
+        },
+        "final": {
+          "kept": true,
+          "issueKey": "{\"picks\":[]}",
+          "testsOk": true,
+          "testsTail": "watch helpers strip markup and hash stably\n  ---\n  duration_ms: 0.220648\n  type: 'test'\n  ...\n# Subtest: sonar: parses issues and the gate, and reports errors instead of throwing\nok 7 - sonar: parses issues and the gate, and reports errors instead of throwing\n  ---\n  duration_ms: 0.711526\n  type: 'test'\n  ...\n# Subtest: tirion stream parsing picks the completed answer and the cost\nok 8 - tirion stream parsing picks the completed answer and the cost\n  ---\n  duration_ms: 0.275815\n  type: 'test'\n  ...\n# Subtest: until resolves to the next local 06:00 in the owner timezone\nok 9 - until resolves to the next local 06:00 in the owner timezone\n  ---\n  duration_ms: 2.152133\n  type: 'test'\n  ...\n1..9\n# tests 9\n# suites 0\n# pass 9\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 4226.936513\n",
+          "gate": {
+            "checked": false,
+            "status": "not-configured",
+            "conditions": []
+          },
+          "reverted": null
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-21T10:53:31.687Z",
+          "endedAt": "2026-12-21T10:53:31.690Z",
+          "input": {
+            "cycle": 1,
+            "startedAt": "2026-12-21T10:53:31.681Z"
+          },
+          "output": {
+            "cycle": 1,
+            "startedAt": "2026-12-21T10:53:31.681Z"
+          }
+        },
+        {
+          "nodeId": "scan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-21T10:53:31.695Z",
+          "endedAt": "2026-12-21T10:53:32.585Z",
+          "input": {
+            "cycle": 1,
+            "startedAt": "2026-12-21T10:53:31.681Z"
+          },
+          "output": {
+            "id": "tool_call_f3b87370-313b-475e-8072-bfa1512ef84d",
+            "name": "sonar_issues",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "skipped": true,
+              "error": "sonar not configured",
+              "issues": []
+            },
+            "metadata": {
+              "durationMs": 3
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "triage",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-21T10:54:03.578Z",
+          "endedAt": "2026-12-21T10:54:03.614Z",
+          "input": {
+            "id": "tool_call_f3b87370-313b-475e-8072-bfa1512ef84d",
+            "name": "sonar_issues",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "skipped": true,
+              "error": "sonar not configured",
+              "issues": []
+            },
+            "metadata": {
+              "durationMs": 3
+            }
+          },
+          "output": {
+            "id": "tool_call_b4fffd2e-dd3f-44d7-90b9-0cf795912f80",
+            "name": "triage_issues",
+            "ok": true,
+            "content": {
+              "picks": "{\"picks\":[]}"
+            },
+            "metadata": {
+              "replayed": true,
+              "idempotencyKey": "dtsk-b3eeeedb67bc3c176b98fd70",
+              "journalStepId": "tool-node-28e51119adf53d6eaa5c0cfcf734dc35ded82994a64b8e6d1e92060409a5671d"
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_b4fffd2e-dd3f-44d7-90b9-0cf795912f80",
+            "name": "triage_issues",
+            "ok": true,
+            "content": {
+              "picks": "{\"picks\":[]}"
+            },
+            "metadata": {
+              "replayed": true,
+              "idempotencyKey": "dtsk-b3eeeedb67bc3c176b98fd70",
+              "journalStepId": "tool-node-28e51119adf53d6eaa5c0cfcf734dc35ded82994a64b8e6d1e92060409a5671d"
+            }
+          }
+        },
+        {
+          "nodeId": "instruct",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-21T10:54:03.628Z",
+          "endedAt": "2026-12-21T10:54:10.207Z",
+          "input": {
+            "id": "tool_call_b4fffd2e-dd3f-44d7-90b9-0cf795912f80",
+            "name": "triage_issues",
+            "ok": true,
+            "content": {
+              "picks": "{\"picks\":[]}"
+            },
+            "metadata": {
+              "replayed": true,
+              "idempotencyKey": "dtsk-b3eeeedb67bc3c176b98fd70",
+              "journalStepId": "tool-node-28e51119adf53d6eaa5c0cfcf734dc35ded82994a64b8e6d1e92060409a5671d"
+            }
+          },
+          "output": {
+            "id": "tool_call_f98b35ad-640c-4c2b-8a7b-83954ce97c4b",
+            "name": "write_instruction",
+            "ok": true,
+            "content": {
+              "instruction": "NONE"
+            },
+            "metadata": {
+              "durationMs": 5844
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_f98b35ad-640c-4c2b-8a7b-83954ce97c4b",
+            "name": "write_instruction",
+            "ok": true,
+            "content": {
+              "instruction": "NONE"
+            },
+            "metadata": {
+              "durationMs": 5844
+            }
+          }
+        },
+        {
+          "nodeId": "fix",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-21T10:54:10.209Z",
+          "endedAt": "2026-12-21T10:54:10.862Z",
+          "input": {
+            "id": "tool_call_f98b35ad-640c-4c2b-8a7b-83954ce97c4b",
+            "name": "write_instruction",
+            "ok": true,
+            "content": {
+              "instruction": "NONE"
+            },
+            "metadata": {
+              "durationMs": 5844
+            }
+          },
+          "output": {
+            "id": "tool_call_49c0e1e4-6d24-4553-8542-da710daa3dca",
+            "name": "tirion_fix",
+            "ok": true,
+            "content": {
+              "ran": false,
+              "skipped": true,
+              "reason": "nothing safe to fix this cycle"
+            },
+            "metadata": {
+              "durationMs": 2
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_49c0e1e4-6d24-4553-8542-da710daa3dca",
+            "name": "tirion_fix",
+            "ok": true,
+            "content": {
+              "ran": false,
+              "skipped": true,
+              "reason": "nothing safe to fix this cycle"
+            },
+            "metadata": {
+              "durationMs": 2
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "gate",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-21T10:54:10.865Z",
+          "endedAt": "2026-12-21T10:54:15.949Z",
+          "input": {
+            "id": "tool_call_49c0e1e4-6d24-4553-8542-da710daa3dca",
+            "name": "tirion_fix",
+            "ok": true,
+            "content": {
+              "ran": false,
+              "skipped": true,
+              "reason": "nothing safe to fix this cycle"
+            },
+            "metadata": {
+              "durationMs": 2
+            }
+          },
+          "output": {
+            "id": "tool_call_300bb8ba-81d5-4f3f-a1bb-64017721ccfb",
+            "name": "run_gate",
+            "ok": true,
+            "content": {
+              "kept": true,
+              "issueKey": "{\"picks\":[]}",
+              "testsOk": true,
+              "testsTail": "watch helpers strip markup and hash stably\n  ---\n  duration_ms: 0.220648\n  type: 'test'\n  ...\n# Subtest: sonar: parses issues and the gate, and reports errors instead of throwing\nok 7 - sonar: parses issues and the gate, and reports errors instead of throwing\n  ---\n  duration_ms: 0.711526\n  type: 'test'\n  ...\n# Subtest: tirion stream parsing picks the completed answer and the cost\nok 8 - tirion stream parsing picks the completed answer and the cost\n  ---\n  duration_ms: 0.275815\n  type: 'test'\n  ...\n# Subtest: until resolves to the next local 06:00 in the owner timezone\nok 9 - until resolves to the next local 06:00 in the owner timezone\n  ---\n  duration_ms: 2.152133\n  type: 'test'\n  ...\n1..9\n# tests 9\n# suites 0\n# pass 9\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 4226.936513\n",
+              "gate": {
+                "checked": false,
+                "status": "not-configured",
+                "conditions": []
+              },
+              "reverted": null
+            },
+            "metadata": {
+              "durationMs": 4379
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_300bb8ba-81d5-4f3f-a1bb-64017721ccfb",
+            "name": "run_gate",
+            "ok": true,
+            "content": {
+              "kept": true,
+              "issueKey": "{\"picks\":[]}",
+              "testsOk": true,
+              "testsTail": "watch helpers strip markup and hash stably\n  ---\n  duration_ms: 0.220648\n  type: 'test'\n  ...\n# Subtest: sonar: parses issues and the gate, and reports errors instead of throwing\nok 7 - sonar: parses issues and the gate, and reports errors instead of throwing\n  ---\n  duration_ms: 0.711526\n  type: 'test'\n  ...\n# Subtest: tirion stream parsing picks the completed answer and the cost\nok 8 - tirion stream parsing picks the completed answer and the cost\n  ---\n  duration_ms: 0.275815\n  type: 'test'\n  ...\n# Subtest: until resolves to the next local 06:00 in the owner timezone\nok 9 - until resolves to the next local 06:00 in the owner timezone\n  ---\n  duration_ms: 2.152133\n  type: 'test'\n  ...\n1..9\n# tests 9\n# suites 0\n# pass 9\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 4226.936513\n",
+              "gate": {
+                "checked": false,
+                "status": "not-configured",
+                "conditions": []
+              },
+              "reverted": null
+            },
+            "metadata": {
+              "durationMs": 4379
+            }
+          }
+        },
+        {
+          "nodeId": "watch",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-21T10:54:15.952Z",
+          "endedAt": "2026-12-21T10:54:20.756Z",
+          "input": {
+            "id": "tool_call_300bb8ba-81d5-4f3f-a1bb-64017721ccfb",
+            "name": "run_gate",
+            "ok": true,
+            "content": {
+              "kept": true,
+              "issueKey": "{\"picks\":[]}",
+              "testsOk": true,
+              "testsTail": "watch helpers strip markup and hash stably\n  ---\n  duration_ms: 0.220648\n  type: 'test'\n  ...\n# Subtest: sonar: parses issues and the gate, and reports errors instead of throwing\nok 7 - sonar: parses issues and the gate, and reports errors instead of throwing\n  ---\n  duration_ms: 0.711526\n  type: 'test'\n  ...\n# Subtest: tirion stream parsing picks the completed answer and the cost\nok 8 - tirion stream parsing picks the completed answer and the cost\n  ---\n  duration_ms: 0.275815\n  type: 'test'\n  ...\n# Subtest: until resolves to the next local 06:00 in the owner timezone\nok 9 - until resolves to the next local 06:00 in the owner timezone\n  ---\n  duration_ms: 2.152133\n  type: 'test'\n  ...\n1..9\n# tests 9\n# suites 0\n# pass 9\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 4226.936513\n",
+              "gate": {
+                "checked": false,
+                "status": "not-configured",
+                "conditions": []
+              },
+              "reverted": null
+            },
+            "metadata": {
+              "durationMs": 4379
+            }
+          },
+          "output": {
+            "id": "tool_call_e8577519-1ed7-49a1-8d21-1eeda88a89ab",
+            "name": "watch_pages",
+            "ok": true,
+            "content": {
+              "checked": 5,
+              "changed": [],
+              "results": [
+                {
+                  "id": "competitions",
+                  "url": "https://www.wemakedevs.org/hackathons",
+                  "ok": true,
+                  "status": 200,
+                  "changed": false,
+                  "first": true,
+                  "hash": "1e3f08ab1376c689",
+                  "previousHash": null,
+                  "title": "Hackathons | WeMakeDevs",
+                  "bytes": 3877,
+                  "excerpt": "",
+                  "ms": 344
+                },
+                {
+                  "id": "aiart",
+                  "url": "https://aicontest.info/",
+                  "ok": true,
+                  "status": 200,
+                  "changed": false,
+                  "first": true,
+                  "hash": "26f9b3cddcf1a0a2",
+                  "previousHash": null,
+                  "title": "AI Contest: AI competitions, hackathons and Kaggle challenges open in 2026",
+                  "bytes": 5657,
+                  "excerpt": "",
+                  "ms": 178
+                },
+                {
+                  "id": "visa-pt",
+                  "url": "https://morocco.blsportugal.com/",
+                  "ok": false,
+                  "status": 403,
+                  "changed": false,
+                  "first": true,
+                  "hash": "645762dbadff4a10",
+                  "previousHash": null,
+                  "title": "Access Denied",
+                  "bytes": 384,
+                  "excerpt": "",
+                  "ms": 628
+                },
+                {
+                  "id": "visa-es",
+                  "url": "https://morocco.blsinternational.com/",
+                  "ok": false,
+                  "status": 403,
+                  "changed": false,
+                  "first": true,
+                  "hash": "e6f2e7dad3305e01",
+                  "previousHash": null,
+                  "title": "BLS International",
+                  "bytes": 204,
+                  "excerpt": "",
+                  "ms": 131
+                },
+                {
+                  "id": "repo",
+                  "url": "https://github.com/future-agi/omega",
+                  "ok": true,
+                  "status": 200,
+                  "changed": false,
+                  "first": true,
+                  "hash": "a9fa68f0a1d51bff",
+                  "previousHash": null,
+                  "title": "GitHub - future-agi/omega: Next-generation open-source framework for long-running, self-improving autonomous AI agents a",
+                  "bytes": 66929,
+                  "excerpt": "",
+                  "ms": 2733
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 4153
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_e8577519-1ed7-49a1-8d21-1eeda88a89ab",
+            "name": "watch_pages",
+            "ok": true,
+            "content": {
+              "checked": 5,
+              "changed": [],
+              "results": [
+                {
+                  "id": "competitions",
+                  "url": "https://www.wemakedevs.org/hackathons",
+                  "ok": true,
+                  "status": 200,
+                  "changed": false,
+                  "first": true,
+                  "hash": "1e3f08ab1376c689",
+                  "previousHash": null,
+                  "title": "Hackathons | WeMakeDevs",
+                  "bytes": 3877,
+                  "excerpt": "",
+                  "ms": 344
+                },
+                {
+                  "id": "aiart",
+                  "url": "https://aicontest.info/",
+                  "ok": true,
+                  "status": 200,
+                  "changed": false,
+                  "first": true,
+                  "hash": "26f9b3cddcf1a0a2",
+                  "previousHash": null,
+                  "title": "AI Contest: AI competitions, hackathons and Kaggle challenges open in 2026",
+                  "bytes": 5657,
+                  "excerpt": "",
+                  "ms": 178
+                },
+                {
+                  "id": "visa-pt",
+                  "url": "https://morocco.blsportugal.com/",
+                  "ok": false,
+                  "status": 403,
+                  "changed": false,
+                  "first": true,
+                  "hash": "645762dbadff4a10",
+                  "previousHash": null,
+                  "title": "Access Denied",
+                  "bytes": 384,
+                  "excerpt": "",
+                  "ms": 628
+                },
+                {
+                  "id": "visa-es",
+                  "url": "https://morocco.blsinternational.com/",
+                  "ok": false,
+                  "status": 403,
+                  "changed": false,
+                  "first": true,
+                  "hash": "e6f2e7dad3305e01",
+                  "previousHash": null,
+                  "title": "BLS International",
+                  "bytes": 204,
+                  "excerpt": "",
+                  "ms": 131
+                },
+                {
+                  "id": "repo",
+                  "url": "https://github.com/future-agi/omega",
+                  "ok": true,
+                  "status": 200,
+                  "changed": false,
+                  "first": true,
+                  "hash": "a9fa68f0a1d51bff",
+                  "previousHash": null,
+                  "title": "GitHub - future-agi/omega: Next-generation open-source framework for long-running, self-improving autonomous AI agents a",
+                  "bytes": 66929,
+                  "excerpt": "",
+                  "ms": 2733
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 4153
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-21T10:54:20.759Z",
+          "endedAt": "2026-12-21T10:54:20.761Z",
+          "input": {
+            "kept": true,
+            "issueKey": "{\"picks\":[]}",
+            "testsOk": true,
+            "testsTail": "watch helpers strip markup and hash stably\n  ---\n  duration_ms: 0.220648\n  type: 'test'\n  ...\n# Subtest: sonar: parses issues and the gate, and reports errors instead of throwing\nok 7 - sonar: parses issues and the gate, and reports errors instead of throwing\n  ---\n  duration_ms: 0.711526\n  type: 'test'\n  ...\n# Subtest: tirion stream parsing picks the completed answer and the cost\nok 8 - tirion stream parsing picks the completed answer and the cost\n  ---\n  duration_ms: 0.275815\n  type: 'test'\n  ...\n# Subtest: until resolves to the next local 06:00 in the owner timezone\nok 9 - until resolves to the next local 06:00 in the owner timezone\n  ---\n  duration_ms: 2.152133\n  type: 'test'\n  ...\n1..9\n# tests 9\n# suites 0\n# pass 9\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 4226.936513\n",
+            "gate": {
+              "checked": false,
+              "status": "not-configured",
+              "conditions": []
+            },
+            "reverted": null
+          },
+          "output": {
+            "kept": true,
+            "issueKey": "{\"picks\":[]}",
+            "testsOk": true,
+            "testsTail": "watch helpers strip markup and hash stably\n  ---\n  duration_ms: 0.220648\n  type: 'test'\n  ...\n# Subtest: sonar: parses issues and the gate, and reports errors instead of throwing\nok 7 - sonar: parses issues and the gate, and reports errors instead of throwing\n  ---\n  duration_ms: 0.711526\n  type: 'test'\n  ...\n# Subtest: tirion stream parsing picks the completed answer and the cost\nok 8 - tirion stream parsing picks the completed answer and the cost\n  ---\n  duration_ms: 0.275815\n  type: 'test'\n  ...\n# Subtest: until resolves to the next local 06:00 in the owner timezone\nok 9 - until resolves to the next local 06:00 in the owner timezone\n  ---\n  duration_ms: 2.152133\n  type: 'test'\n  ...\n1..9\n# tests 9\n# suites 0\n# pass 9\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 4226.936513\n",
+            "gate": {
+              "checked": false,
+              "status": "not-configured",
+              "conditions": []
+            },
+            "reverted": null
+          }
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_38dc45a7-ce06-4ed5-b86e-53fd178e6dab"
+    },
+    "graphFingerprint": "99b50ba9849c5d51dc32876ce0be5f189bcd4e309d24904779d6a666b038c29b"
+  },
+  "savedAt": "2026-12-21T10:54:20.764Z"
+}
