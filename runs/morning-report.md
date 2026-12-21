@@ -1,7 +1,7 @@
-# تقرير الليل — smoke-3
+# تقرير الليل — smoke-5
 
-[object Object]
+
 
 ---
-الوقت: من 2026-12-21T10:27:54.512Z إلى 2026-12-21T10:27:54.778Z
-السجل الكامل: runs/smoke-3/events.jsonl و runs/night-shift.log
+من ? إلى 2026-12-21T10:29:05.156Z
+السجل: runs/smoke-5/events.jsonl و runs/night-shift.log

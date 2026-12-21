@@ -23,11 +23,22 @@ export function parseArgs(argv) {
   return args;
 }
 
-/** "06:00" in the owner's timezone (Casablanca, UTC+1 outside Ramadan), as the next moment it happens. */
-export function resolveUntil(hhmm, now = new Date()) {
+/** Offset of the owner's timezone at that moment, in minutes (read from the system tz data, not guessed). */
+export function zoneOffsetMinutes(date, timeZone = 'Africa/Casablanca') {
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'longOffset' }).formatToParts(date);
+  const name = parts.find((p) => p.type === 'timeZoneName')?.value ?? 'GMT';
+  const match = /GMT([+-])(\d{2}):(\d{2})/.exec(name);
+  if (!match) return 0;
+  const sign = match[1] === '-' ? -1 : 1;
+  return sign * (Number(match[2]) * 60 + Number(match[3]));
+}
+
+/** "06:00" in the owner's timezone, as the next moment it happens. */
+export function resolveUntil(hhmm, now = new Date(), timeZone = 'Africa/Casablanca') {
   const [hours, minutes] = String(hhmm).split(':').map(Number);
+  const offset = zoneOffsetMinutes(now, timeZone);
   const target = new Date(now);
-  target.setUTCHours(hours - 1, minutes, 0, 0);
+  target.setUTCHours(hours, minutes - offset, 0, 0);
   if (target.getTime() <= now.getTime()) target.setUTCDate(target.getUTCDate() + 1);
   return target;
 }
@@ -130,7 +141,10 @@ async function main() {
   console.log(body);
 }
 
-main().catch((error) => {
-  console.error(`night-shift-crew stopped: ${error?.message ?? error}`);
-  process.exit(1);
-});
+// Only start a night when this file is the entry point, so tests can import it.
+if (process.argv[1] && process.argv[1].endsWith('run.mjs')) {
+  main().catch((error) => {
+    console.error(`night-shift-crew stopped: ${error?.message ?? error}`);
+    process.exit(1);
+  });
+}

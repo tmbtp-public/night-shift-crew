@@ -1,0 +1,698 @@
+{
+  "cycle": 1,
+  "workflowRunId": "workflow_run_73ccfa46-28e6-4d70-b6d4-fb950952dc3a",
+  "checkpoint": {
+    "id": "workflow_checkpoint_5d946c58-1691-489d-b9d0-68a22bcf1fff",
+    "phase": "finished",
+    "superstep": 7,
+    "createdAt": "2026-12-21T10:28:51.364Z",
+    "completedNodeIds": [
+      "input",
+      "scan",
+      "triage",
+      "instruct",
+      "fix",
+      "gate",
+      "watch",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scan",
+      "triage",
+      "instruct",
+      "fix",
+      "gate",
+      "watch",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scan",
+      "scan-triage",
+      "triage-instruct",
+      "instruct-fix",
+      "fix-gate",
+      "gate-watch",
+      "watch-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "cycle": 1,
+        "startedAt": "2026-12-21T10:28:32.927Z"
+      },
+      "nodes": {
+        "input": {
+          "cycle": 1,
+          "startedAt": "2026-12-21T10:28:32.927Z"
+        },
+        "scan": {
+          "id": "tool_call_463c85a3-34a1-4a84-8e0b-7520a8d0d7b1",
+          "name": "sonar_issues",
+          "ok": true,
+          "content": {
+            "ok": false,
+            "skipped": true,
+            "error": "sonar not configured",
+            "issues": []
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "triage": {
+          "id": "tool_call_b28d5bd8-fb1d-490f-acb3-e6066c41779f",
+          "name": "triage_issues",
+          "ok": true,
+          "content": {
+            "picks": ""
+          },
+          "metadata": {
+            "durationMs": 12659
+          }
+        },
+        "instruct": {
+          "id": "tool_call_f4294213-05d0-4ff5-a029-2b95ddfc3384",
+          "name": "write_instruction",
+          "ok": true,
+          "content": {
+            "instruction": "NONE"
+          },
+          "metadata": {
+            "durationMs": 2600
+          }
+        },
+        "fix": {
+          "id": "tool_call_d292547d-d52a-4271-9b3b-9695dd546176",
+          "name": "tirion_fix",
+          "ok": true,
+          "content": {
+            "ran": false,
+            "skipped": true,
+            "reason": "nothing safe to fix this cycle"
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "gate": {
+          "id": "tool_call_f81697f5-0220-47a8-8ed9-61bf5cecf7bc",
+          "name": "run_gate",
+          "ok": true,
+          "content": {
+            "kept": false,
+            "issueKey": "",
+            "testsOk": false,
+            "testsTail": "odules/cjs/loader:1040:19)\n#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n#     at Function._load (node:internal/modules/cjs/loader:1216:25)\n#     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n#     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n#     at node:internal/main/run_main_module:36:49 {\n#   code: 'MODULE_NOT_FOUND',\n#   requireStack: []\n# }\n# Node.js v22.24.0\n# Subtest: test\nnot ok 1 - test\n  ---\n  duration_ms: 41.293775\n  type: 'test'\n  location: '/workspace/night-shift-crew/test:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 48.536705\n",
+            "gate": {
+              "checked": false,
+              "status": "not-configured",
+              "conditions": []
+            },
+            "reverted": true
+          },
+          "metadata": {
+            "durationMs": 1895
+          }
+        },
+        "watch": {
+          "id": "tool_call_79b044ac-0fa6-43a7-af24-63e9814a66a9",
+          "name": "watch_pages",
+          "ok": true,
+          "content": {
+            "checked": 5,
+            "changed": [],
+            "results": [
+              {
+                "id": "competitions",
+                "url": "https://www.wemakedevs.org/hackathons",
+                "ok": true,
+                "status": 200,
+                "changed": false,
+                "first": true,
+                "hash": "1e3f08ab1376c689",
+                "previousHash": null,
+                "title": "Hackathons | WeMakeDevs",
+                "bytes": 3877,
+                "excerpt": "",
+                "ms": 128
+              },
+              {
+                "id": "aiart",
+                "url": "https://aicontest.info/",
+                "ok": true,
+                "status": 200,
+                "changed": false,
+                "first": true,
+                "hash": "26f9b3cddcf1a0a2",
+                "previousHash": null,
+                "title": "AI Contest: AI competitions, hackathons and Kaggle challenges open in 2026",
+                "bytes": 5657,
+                "excerpt": "",
+                "ms": 89
+              },
+              {
+                "id": "visa-pt",
+                "url": "https://morocco.blsportugal.com/",
+                "ok": false,
+                "status": 403,
+                "changed": false,
+                "first": true,
+                "hash": "645762dbadff4a10",
+                "previousHash": null,
+                "title": "Access Denied",
+                "bytes": 384,
+                "excerpt": "",
+                "ms": 580
+              },
+              {
+                "id": "visa-es",
+                "url": "https://morocco.blsinternational.com/",
+                "ok": false,
+                "status": 403,
+                "changed": false,
+                "first": true,
+                "hash": "e6f2e7dad3305e01",
+                "previousHash": null,
+                "title": "BLS International",
+                "bytes": 204,
+                "excerpt": "",
+                "ms": 67
+              },
+              {
+                "id": "repo",
+                "url": "https://github.com/future-agi/omega",
+                "ok": true,
+                "status": 200,
+                "changed": false,
+                "first": true,
+                "hash": "d11a7835278cbb3f",
+                "previousHash": null,
+                "title": "GitHub - future-agi/omega: Next-generation open-source framework for long-running, self-improving autonomous AI agents a",
+                "bytes": 66929,
+                "excerpt": "",
+                "ms": 112
+              }
+            ]
+          },
+          "metadata": {
+            "durationMs": 1117
+          }
+        },
+        "final": {
+          "kept": false,
+          "issueKey": "",
+          "testsOk": false,
+          "testsTail": "odules/cjs/loader:1040:19)\n#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n#     at Function._load (node:internal/modules/cjs/loader:1216:25)\n#     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n#     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n#     at node:internal/main/run_main_module:36:49 {\n#   code: 'MODULE_NOT_FOUND',\n#   requireStack: []\n# }\n# Node.js v22.24.0\n# Subtest: test\nnot ok 1 - test\n  ---\n  duration_ms: 41.293775\n  type: 'test'\n  location: '/workspace/night-shift-crew/test:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 48.536705\n",
+          "gate": {
+            "checked": false,
+            "status": "not-configured",
+            "conditions": []
+          },
+          "reverted": true
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-21T10:28:32.932Z",
+          "endedAt": "2026-12-21T10:28:32.935Z",
+          "input": {
+            "cycle": 1,
+            "startedAt": "2026-12-21T10:28:32.927Z"
+          },
+          "output": {
+            "cycle": 1,
+            "startedAt": "2026-12-21T10:28:32.927Z"
+          }
+        },
+        {
+          "nodeId": "scan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-21T10:28:32.938Z",
+          "endedAt": "2026-12-21T10:28:32.943Z",
+          "input": {
+            "cycle": 1,
+            "startedAt": "2026-12-21T10:28:32.927Z"
+          },
+          "output": {
+            "id": "tool_call_463c85a3-34a1-4a84-8e0b-7520a8d0d7b1",
+            "name": "sonar_issues",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "skipped": true,
+              "error": "sonar not configured",
+              "issues": []
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_463c85a3-34a1-4a84-8e0b-7520a8d0d7b1",
+            "name": "sonar_issues",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "skipped": true,
+              "error": "sonar not configured",
+              "issues": []
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "triage",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-21T10:28:32.944Z",
+          "endedAt": "2026-12-21T10:28:45.604Z",
+          "input": {
+            "id": "tool_call_463c85a3-34a1-4a84-8e0b-7520a8d0d7b1",
+            "name": "sonar_issues",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "skipped": true,
+              "error": "sonar not configured",
+              "issues": []
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "output": {
+            "id": "tool_call_b28d5bd8-fb1d-490f-acb3-e6066c41779f",
+            "name": "triage_issues",
+            "ok": true,
+            "content": {
+              "picks": ""
+            },
+            "metadata": {
+              "durationMs": 12659
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_b28d5bd8-fb1d-490f-acb3-e6066c41779f",
+            "name": "triage_issues",
+            "ok": true,
+            "content": {
+              "picks": ""
+            },
+            "metadata": {
+              "durationMs": 12659
+            }
+          }
+        },
+        {
+          "nodeId": "instruct",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-21T10:28:45.608Z",
+          "endedAt": "2026-12-21T10:28:48.209Z",
+          "input": {
+            "id": "tool_call_b28d5bd8-fb1d-490f-acb3-e6066c41779f",
+            "name": "triage_issues",
+            "ok": true,
+            "content": {
+              "picks": ""
+            },
+            "metadata": {
+              "durationMs": 12659
+            }
+          },
+          "output": {
+            "id": "tool_call_f4294213-05d0-4ff5-a029-2b95ddfc3384",
+            "name": "write_instruction",
+            "ok": true,
+            "content": {
+              "instruction": "NONE"
+            },
+            "metadata": {
+              "durationMs": 2600
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_f4294213-05d0-4ff5-a029-2b95ddfc3384",
+            "name": "write_instruction",
+            "ok": true,
+            "content": {
+              "instruction": "NONE"
+            },
+            "metadata": {
+              "durationMs": 2600
+            }
+          }
+        },
+        {
+          "nodeId": "fix",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-21T10:28:48.210Z",
+          "endedAt": "2026-12-21T10:28:48.213Z",
+          "input": {
+            "id": "tool_call_f4294213-05d0-4ff5-a029-2b95ddfc3384",
+            "name": "write_instruction",
+            "ok": true,
+            "content": {
+              "instruction": "NONE"
+            },
+            "metadata": {
+              "durationMs": 2600
+            }
+          },
+          "output": {
+            "id": "tool_call_d292547d-d52a-4271-9b3b-9695dd546176",
+            "name": "tirion_fix",
+            "ok": true,
+            "content": {
+              "ran": false,
+              "skipped": true,
+              "reason": "nothing safe to fix this cycle"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_d292547d-d52a-4271-9b3b-9695dd546176",
+            "name": "tirion_fix",
+            "ok": true,
+            "content": {
+              "ran": false,
+              "skipped": true,
+              "reason": "nothing safe to fix this cycle"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "gate",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-21T10:28:48.214Z",
+          "endedAt": "2026-12-21T10:28:50.110Z",
+          "input": {
+            "id": "tool_call_d292547d-d52a-4271-9b3b-9695dd546176",
+            "name": "tirion_fix",
+            "ok": true,
+            "content": {
+              "ran": false,
+              "skipped": true,
+              "reason": "nothing safe to fix this cycle"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "output": {
+            "id": "tool_call_f81697f5-0220-47a8-8ed9-61bf5cecf7bc",
+            "name": "run_gate",
+            "ok": true,
+            "content": {
+              "kept": false,
+              "issueKey": "",
+              "testsOk": false,
+              "testsTail": "odules/cjs/loader:1040:19)\n#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n#     at Function._load (node:internal/modules/cjs/loader:1216:25)\n#     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n#     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n#     at node:internal/main/run_main_module:36:49 {\n#   code: 'MODULE_NOT_FOUND',\n#   requireStack: []\n# }\n# Node.js v22.24.0\n# Subtest: test\nnot ok 1 - test\n  ---\n  duration_ms: 41.293775\n  type: 'test'\n  location: '/workspace/night-shift-crew/test:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 48.536705\n",
+              "gate": {
+                "checked": false,
+                "status": "not-configured",
+                "conditions": []
+              },
+              "reverted": true
+            },
+            "metadata": {
+              "durationMs": 1895
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_f81697f5-0220-47a8-8ed9-61bf5cecf7bc",
+            "name": "run_gate",
+            "ok": true,
+            "content": {
+              "kept": false,
+              "issueKey": "",
+              "testsOk": false,
+              "testsTail": "odules/cjs/loader:1040:19)\n#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n#     at Function._load (node:internal/modules/cjs/loader:1216:25)\n#     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n#     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n#     at node:internal/main/run_main_module:36:49 {\n#   code: 'MODULE_NOT_FOUND',\n#   requireStack: []\n# }\n# Node.js v22.24.0\n# Subtest: test\nnot ok 1 - test\n  ---\n  duration_ms: 41.293775\n  type: 'test'\n  location: '/workspace/night-shift-crew/test:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 48.536705\n",
+              "gate": {
+                "checked": false,
+                "status": "not-configured",
+                "conditions": []
+              },
+              "reverted": true
+            },
+            "metadata": {
+              "durationMs": 1895
+            }
+          }
+        },
+        {
+          "nodeId": "watch",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-21T10:28:50.238Z",
+          "endedAt": "2026-12-21T10:28:51.360Z",
+          "input": {
+            "id": "tool_call_f81697f5-0220-47a8-8ed9-61bf5cecf7bc",
+            "name": "run_gate",
+            "ok": true,
+            "content": {
+              "kept": false,
+              "issueKey": "",
+              "testsOk": false,
+              "testsTail": "odules/cjs/loader:1040:19)\n#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n#     at Function._load (node:internal/modules/cjs/loader:1216:25)\n#     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n#     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n#     at node:internal/main/run_main_module:36:49 {\n#   code: 'MODULE_NOT_FOUND',\n#   requireStack: []\n# }\n# Node.js v22.24.0\n# Subtest: test\nnot ok 1 - test\n  ---\n  duration_ms: 41.293775\n  type: 'test'\n  location: '/workspace/night-shift-crew/test:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 48.536705\n",
+              "gate": {
+                "checked": false,
+                "status": "not-configured",
+                "conditions": []
+              },
+              "reverted": true
+            },
+            "metadata": {
+              "durationMs": 1895
+            }
+          },
+          "output": {
+            "id": "tool_call_79b044ac-0fa6-43a7-af24-63e9814a66a9",
+            "name": "watch_pages",
+            "ok": true,
+            "content": {
+              "checked": 5,
+              "changed": [],
+              "results": [
+                {
+                  "id": "competitions",
+                  "url": "https://www.wemakedevs.org/hackathons",
+                  "ok": true,
+                  "status": 200,
+                  "changed": false,
+                  "first": true,
+                  "hash": "1e3f08ab1376c689",
+                  "previousHash": null,
+                  "title": "Hackathons | WeMakeDevs",
+                  "bytes": 3877,
+                  "excerpt": "",
+                  "ms": 128
+                },
+                {
+                  "id": "aiart",
+                  "url": "https://aicontest.info/",
+                  "ok": true,
+                  "status": 200,
+                  "changed": false,
+                  "first": true,
+                  "hash": "26f9b3cddcf1a0a2",
+                  "previousHash": null,
+                  "title": "AI Contest: AI competitions, hackathons and Kaggle challenges open in 2026",
+                  "bytes": 5657,
+                  "excerpt": "",
+                  "ms": 89
+                },
+                {
+                  "id": "visa-pt",
+                  "url": "https://morocco.blsportugal.com/",
+                  "ok": false,
+                  "status": 403,
+                  "changed": false,
+                  "first": true,
+                  "hash": "645762dbadff4a10",
+                  "previousHash": null,
+                  "title": "Access Denied",
+                  "bytes": 384,
+                  "excerpt": "",
+                  "ms": 580
+                },
+                {
+                  "id": "visa-es",
+                  "url": "https://morocco.blsinternational.com/",
+                  "ok": false,
+                  "status": 403,
+                  "changed": false,
+                  "first": true,
+                  "hash": "e6f2e7dad3305e01",
+                  "previousHash": null,
+                  "title": "BLS International",
+                  "bytes": 204,
+                  "excerpt": "",
+                  "ms": 67
+                },
+                {
+                  "id": "repo",
+                  "url": "https://github.com/future-agi/omega",
+                  "ok": true,
+                  "status": 200,
+                  "changed": false,
+                  "first": true,
+                  "hash": "d11a7835278cbb3f",
+                  "previousHash": null,
+                  "title": "GitHub - future-agi/omega: Next-generation open-source framework for long-running, self-improving autonomous AI agents a",
+                  "bytes": 66929,
+                  "excerpt": "",
+                  "ms": 112
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 1117
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_79b044ac-0fa6-43a7-af24-63e9814a66a9",
+            "name": "watch_pages",
+            "ok": true,
+            "content": {
+              "checked": 5,
+              "changed": [],
+              "results": [
+                {
+                  "id": "competitions",
+                  "url": "https://www.wemakedevs.org/hackathons",
+                  "ok": true,
+                  "status": 200,
+                  "changed": false,
+                  "first": true,
+                  "hash": "1e3f08ab1376c689",
+                  "previousHash": null,
+                  "title": "Hackathons | WeMakeDevs",
+                  "bytes": 3877,
+                  "excerpt": "",
+                  "ms": 128
+                },
+                {
+                  "id": "aiart",
+                  "url": "https://aicontest.info/",
+                  "ok": true,
+                  "status": 200,
+                  "changed": false,
+                  "first": true,
+                  "hash": "26f9b3cddcf1a0a2",
+                  "previousHash": null,
+                  "title": "AI Contest: AI competitions, hackathons and Kaggle challenges open in 2026",
+                  "bytes": 5657,
+                  "excerpt": "",
+                  "ms": 89
+                },
+                {
+                  "id": "visa-pt",
+                  "url": "https://morocco.blsportugal.com/",
+                  "ok": false,
+                  "status": 403,
+                  "changed": false,
+                  "first": true,
+                  "hash": "645762dbadff4a10",
+                  "previousHash": null,
+                  "title": "Access Denied",
+                  "bytes": 384,
+                  "excerpt": "",
+                  "ms": 580
+                },
+                {
+                  "id": "visa-es",
+                  "url": "https://morocco.blsinternational.com/",
+                  "ok": false,
+                  "status": 403,
+                  "changed": false,
+                  "first": true,
+                  "hash": "e6f2e7dad3305e01",
+                  "previousHash": null,
+                  "title": "BLS International",
+                  "bytes": 204,
+                  "excerpt": "",
+                  "ms": 67
+                },
+                {
+                  "id": "repo",
+                  "url": "https://github.com/future-agi/omega",
+                  "ok": true,
+                  "status": 200,
+                  "changed": false,
+                  "first": true,
+                  "hash": "d11a7835278cbb3f",
+                  "previousHash": null,
+                  "title": "GitHub - future-agi/omega: Next-generation open-source framework for long-running, self-improving autonomous AI agents a",
+                  "bytes": 66929,
+                  "excerpt": "",
+                  "ms": 112
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 1117
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-21T10:28:51.362Z",
+          "endedAt": "2026-12-21T10:28:51.362Z",
+          "input": {
+            "kept": false,
+            "issueKey": "",
+            "testsOk": false,
+            "testsTail": "odules/cjs/loader:1040:19)\n#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n#     at Function._load (node:internal/modules/cjs/loader:1216:25)\n#     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n#     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n#     at node:internal/main/run_main_module:36:49 {\n#   code: 'MODULE_NOT_FOUND',\n#   requireStack: []\n# }\n# Node.js v22.24.0\n# Subtest: test\nnot ok 1 - test\n  ---\n  duration_ms: 41.293775\n  type: 'test'\n  location: '/workspace/night-shift-crew/test:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 48.536705\n",
+            "gate": {
+              "checked": false,
+              "status": "not-configured",
+              "conditions": []
+            },
+            "reverted": true
+          },
+          "output": {
+            "kept": false,
+            "issueKey": "",
+            "testsOk": false,
+            "testsTail": "odules/cjs/loader:1040:19)\n#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n#     at Function._load (node:internal/modules/cjs/loader:1216:25)\n#     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n#     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n#     at node:internal/main/run_main_module:36:49 {\n#   code: 'MODULE_NOT_FOUND',\n#   requireStack: []\n# }\n# Node.js v22.24.0\n# Subtest: test\nnot ok 1 - test\n  ---\n  duration_ms: 41.293775\n  type: 'test'\n  location: '/workspace/night-shift-crew/test:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 48.536705\n",
+            "gate": {
+              "checked": false,
+              "status": "not-configured",
+              "conditions": []
+            },
+            "reverted": true
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "99b50ba9849c5d51dc32876ce0be5f189bcd4e309d24904779d6a666b038c29b"
+  },
+  "savedAt": "2026-12-21T10:28:51.364Z"
+}
