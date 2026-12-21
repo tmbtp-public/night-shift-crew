@@ -75,11 +75,11 @@ npm install
 cp .env.example .env         # fill in OPENROUTER_API_KEY (any OpenAI-compatible provider works)
 npm test                     # offline, no network
 node src/run.mjs --once                              # one cycle
-node src/run.mjs --until 06:00 --cycle-minutes 20    # the night shift
+node src/run.mjs --until 08:00 --cycle-minutes 20    # the night shift
 node src/demo/restart.mjs                            # the pull-the-plug test
 ```
 
-On CI (`.github/workflows/night-shift.yml`) the same crew runs at 22:00 UTC as two back-to-back
+On CI (`.github/workflows/night-shift.yml`) the same crew runs at 00:00 UTC as two back-to-back
 slices, because a single GitHub job is capped at six hours and the rule asks for at least six
 unattended. Every slice commits its `runs/` back to the repo, so the night is auditable afterwards.
 

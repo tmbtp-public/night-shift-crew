@@ -42,7 +42,7 @@ export function loadConfig({ env = process.env, root = process.cwd() } = {}) {
     },
     sonar,
     cycleMinutes: Number(merged.CYCLE_MINUTES) || 20,
-    runUntil: merged.RUN_UNTIL || '06:00',
+    runUntil: merged.RUN_UNTIL || '08:00',
     watchTargets: defaultTargets()
   };
 }
