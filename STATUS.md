@@ -1,4 +1,16 @@
-# Status, 21 Dec 11:05 UTC
+# Status, 21 Dec 12:07 UTC
+
+## Repo is live
+https://github.com/tmbtp-public/night-shift-crew (public, MIT, 28 commits). Owner account tmbtp-public;
+password reset with his authorisation and stored in the Vault. Temporary push tokens deleted.
+
+Still to do, in order:
+1. Repo secret OPENROUTER_API_KEY (needs the vault sandbox approval, link sent to main).
+2. SonarQube Cloud project: sign in with the GitHub session in the browser, import the repo, take the
+   project key and token into .env and the CI vars.
+3. Tonight 00:00-07:00 UTC: the CI night shift runs by itself. Watch the first slice.
+4. Final demo video from the real night; submission form before 23 Dec 19:29 Casablanca.
+
 
 ## Working
 - Repo /workspace/night-shift-crew, 15 commits, `npm test` green (16 tests).
