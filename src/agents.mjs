@@ -39,12 +39,22 @@ export function scribeAgent(model) {
   };
 }
 
-/** One turn with a role's instructions. */
-export async function askModel({ model, agent, input, maxOutputTokens = 2500 }) {
-  const response = await model.generate({
-    messages: [{ role: 'system', content: agent.instructions }, { role: 'user', content: String(input ?? '') }],
-    maxOutputTokens
-  });
-  const content = response?.content ?? response?.text ?? '';
-  return typeof content === 'string' ? content : JSON.stringify(content);
+/**
+ * One turn with a role's instructions. A model that is rate limited or down must not kill the night:
+ * the caller gets an empty answer and the failure is recorded, so the cycle degrades instead of dying.
+ */
+export async function askModel({ model, agent, input, maxOutputTokens = 2500, logger }) {
+  try {
+    const response = await model.generate({
+      messages: [{ role: 'system', content: agent.instructions }, { role: 'user', content: String(input ?? '') }],
+      maxOutputTokens
+    });
+    const content = response?.content ?? response?.text ?? '';
+    return typeof content === 'string' ? content : JSON.stringify(content);
+  } catch (error) {
+    const message = error?.message ?? String(error);
+    const rateLimited = /429|rate limit/i.test(message);
+    logger?.line(rateLimited ? 'model.rate_limited' : 'model.failed', { agent: agent.id, error: message.slice(0, 240) });
+    return '';
+  }
 }

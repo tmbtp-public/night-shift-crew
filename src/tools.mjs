@@ -4,7 +4,6 @@ import { listIssues } from './chores/sonar.mjs';
 import { gitChangedFiles, gitDiff, runTirion } from './chores/tirion.mjs';
 import { checkGate, revertWorktree, runTests } from './chores/gate.mjs';
 import { checkTargets } from './chores/watch.mjs';
-import { askModel, fixerAgent, scoutAgent, scribeAgent } from './agents.mjs';
 
 const looksEmpty = (text) => !text || /^\s*(none|nothing|no issues|\[\s*\])\s*$/i.test(String(text).trim());
 
@@ -77,37 +76,5 @@ export function createTools({ config, logger, state, epochDir, model, fetchImpl 
     }
   });
 
-  const triage = tool({
-    name: 'triage_issues',
-    description: 'The scout reads the SonarQube issue list and picks at most three safe ones.',
-    inputSchema: { issues: 'string' },
-    execute: async ({ issues = '[]' } = {}) => {
-      const picks = await askModel({ model, agent: scoutAgent(model), input: `Open SonarQube issues, as JSON: ${issues}` });
-      logger.line('scout.picked', { chars: picks.length });
-      return { picks };
-    }
-  });
-
-  const instruct = tool({
-    name: 'write_instruction',
-    description: 'The fixer turns the scout picks into the single instruction Tirion will run.',
-    inputSchema: { picks: 'string' },
-    execute: async ({ picks = '' } = {}) => {
-      const instruction = await askModel({ model, agent: fixerAgent(model), input: `The scout picked these issues: ${picks}. Write the single instruction for Tirion.` });
-      logger.line('fixer.instructed', { chars: instruction.length, none: looksEmpty(instruction) });
-      return { instruction };
-    }
-  });
-
-  const writeReport = tool({
-    name: 'write_report',
-    description: 'The scribe writes the morning report in Moroccan Darija from the night facts.',
-    inputSchema: { facts: 'string' },
-    execute: async ({ facts = '{}' } = {}) => {
-      const report = await askModel({ model, agent: scribeAgent(model), input: `The night, as JSON: ${facts}`, maxOutputTokens: 3000 });
-      return { report };
-    }
-  });
-
-  return { tools: [sonarIssues, tirionFix, runGate, watchPages, triage, instruct, writeReport], counters };
+  return { tools: [sonarIssues, tirionFix, runGate, watchPages], counters };
 }

@@ -6,7 +6,7 @@ import { loadConfig } from './config.mjs';
 import { createLogger } from './log.mjs';
 import { checkpointFile, createState, loadCheckpoint, saveCheckpoint } from './state.mjs';
 import { createTools } from './tools.mjs';
-import { createRunner, cycleWorkflow, reportWorkflow } from './workflow.mjs';
+import { createRunner, crewAgents, cycleWorkflow, reportWorkflow } from './workflow.mjs';
 
 const OPENROUTER_BASE = 'https://openrouter.ai/api/v1';
 
@@ -66,6 +66,7 @@ async function main() {
   const state = createState({ runsDir, epoch });
   const model = makeModel(config);
   const { tools } = createTools({ config, logger, state, epochDir, model });
+  const agents = crewAgents(model);
   // A slice is a bounded shift (used by CI): stop after N minutes instead of at a wall-clock time.
   const until = args.minutes
     ? new Date(Date.now() + args.minutes * 60000)
@@ -84,7 +85,7 @@ async function main() {
       const started = Date.now();
       const file = checkpointFile(runsDir, epoch, cycle);
       const runner = createRunner({
-        tools, model,
+        tools, model, agents,
         // A file-backed tool journal: a resumed cycle does not re-run a tool that already finished.
         journal: {
           store: new FileOmegaDurableTaskJournalStore(join(epochDir, `journal-cycle-${cycle}.json`)),
@@ -96,7 +97,7 @@ async function main() {
           }
         }
       });
-      const workflow = cycleWorkflow();
+      const workflow = cycleWorkflow({ model });
       const saved = loadCheckpoint(file);
       const cycleLogger = logger.child({ cycle });
       try {
@@ -136,9 +137,10 @@ async function main() {
   };
   let report = '';
   try {
-    const runner = createRunner({ tools, model, journal: { store: new FileOmegaDurableTaskJournalStore(join(epochDir, 'journal-report.json')), runId: `${epoch}-report` } });
-    const result = await runner.run(reportWorkflow(), { input: { facts: JSON.stringify(facts) } });
-    report = String(result.output ?? '');
+    const runner = createRunner({ tools, model, agents, journal: { store: new FileOmegaDurableTaskJournalStore(join(epochDir, 'journal-report.json')), runId: `${epoch}-report` } });
+    const result = await runner.run(reportWorkflow({ model }), { input: { facts: JSON.stringify(facts) } });
+    const raw = result.output;
+    report = typeof raw === 'string' ? raw : (raw?.text ?? raw?.content ?? (raw ? JSON.stringify(raw) : ''));
   } catch (error) {
     report = `ما قدرتش نكتب التقرير: ${error?.message ?? error}`;
   }
