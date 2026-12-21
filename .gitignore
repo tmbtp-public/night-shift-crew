@@ -1,0 +1,5 @@
+node_modules/
+.env
+.omega/
+runs/private/
+*.log.tmp

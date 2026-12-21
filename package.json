@@ -1,0 +1,19 @@
+{
+  "name": "night-shift-crew",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An overnight Omega agent crew that fixes its own repo's SonarQube issues with Tirion and leaves a morning report.",
+  "license": "MIT",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node src/run.mjs",
+    "demo:restart": "node src/demo/restart.mjs",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "latest",
+    "@future-agi/omega-memory": "latest",
+    "@future-agi/omega-sdk": "latest"
+  }
+}
