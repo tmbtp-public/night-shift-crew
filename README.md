@@ -28,7 +28,7 @@ runs/night-shift.log
 | `triage` | **scout** agent | Picks at most three issues that are safe to touch at night (naming, dead code, unused imports). Answers strict JSON. |
 | `instruct` | **fixer** agent | Writes the one instruction Tirion will run: smallest possible change, one file, "Do not change anything else." |
 | `fix` | tool + **Tirion** | Runs `tirion --prompt` headless, keeps the JSONL stream in `runs/<epoch>/tirion/`, records the diff. |
-| `gate` | tool | Runs `npm test`, asks SonarQube for the quality gate. If either fails, the change is stashed and the log says why. |
+| `gate` | tool | Runs `npm test`, asks SonarQube for the quality gate. If either fails, the change is stashed and the log says why. If it passes, it asks SonarQube again and records whether the issue count actually moved. |
 | `watch` | tool | Fetches five public pages, hashes them, reports what changed since last night. |
 | `report` | **scribe** agent | Writes the morning report in Darija from the night's facts, including what failed. |
 
@@ -95,6 +95,32 @@ unattended. Every slice commits its `runs/` back to the repo, so the night is au
 
 Secrets live in `.env`, which is gitignored, and in the CI secrets. Nothing secret is written to the
 logs: the crew logs issue keys, file counts, durations and costs, never tokens.
+
+## Where this sits on the hackathon ladder
+
+Their ladder for the two tools working together:
+
+- Good: built with Tirion, runs on Omega. Yes.
+- Better: the Omega agents read SonarQube results and act on them. Yes: the scout's work list comes
+  from the SonarQube API, and after a kept fix the crew asks SonarQube again and records the issue
+  delta instead of assuming the fix worked.
+- Best: every code change is handed to Tirion, and nothing stays unless SonarQube passes it. That is
+  the whole design: `tirion_fix` is the only tool that touches code, and `run_gate` stashes the change
+  when the tests or the gate disagree.
+
+## How to check it yourself
+
+```bash
+git log --oneline                        # the build, commit by commit, all inside the hackathon window
+npm test                                 # 16 tests, offline, no network
+node src/demo/restart.mjs                # the pull-the-plug test, with the numbers printed
+node tools/replay-tirion.mjs runs/build/step2.jsonl   # the Tirion session that wrote this repo
+tail -40 runs/night-shift.log            # a real night, one line per event
+```
+
+Every epoch under `runs/` is a real run: `runs/build/` is Tirion writing the code, `demo-restart-*` is
+the kill-and-resume, `degrade-check` is a run where the model quota was gone and the crew degraded
+instead of dying. `runs/README.md` explains each one.
 
 ## What it does not do
 
