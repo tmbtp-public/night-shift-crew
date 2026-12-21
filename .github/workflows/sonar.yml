@@ -1,0 +1,30 @@
+name: sonar
+
+# One-off / manual SonarQube Cloud analysis, so the gate can be checked without
+# waiting for a whole night shift.
+on:
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install
+        run: npm ci || npm install
+      - name: Test with coverage
+        run: npm test
+      - name: Scan
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          if [ -z "$SONAR_TOKEN" ]; then echo "no SONAR_TOKEN secret"; exit 1; fi
+          curl -sSLo /tmp/sonar.zip https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-6.2.1.4610-linux-x64.zip
+          unzip -q /tmp/sonar.zip -d /tmp
+          /tmp/sonar-scanner-6.2.1.4610-linux-x64/bin/sonar-scanner -Dsonar.token="$SONAR_TOKEN" -Dsonar.host.url=https://sonarcloud.io

@@ -59,6 +59,22 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh
           export PATH="$HOME/.local/bin:$PATH"
           node src/run.mjs --minutes ${{ github.event.inputs.minutes || 200 }} --cycle-minutes 30 || true
+      - name: Java 21 for the scanner
+        if: always()
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: SonarQube scan
+        if: always()
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          if [ -z "$SONAR_TOKEN" ]; then echo "no SONAR_TOKEN, skipping the scan"; exit 0; fi
+          curl -sSLo /tmp/sonar.zip https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-6.2.1.4610-linux-x64.zip
+          unzip -q /tmp/sonar.zip -d /tmp
+          /tmp/sonar-scanner-6.2.1.4610-linux-x64/bin/sonar-scanner -Dsonar.token="$SONAR_TOKEN" -Dsonar.host.url=https://sonarcloud.io
       - name: Keep the log
         if: always()
         run: |
@@ -106,6 +122,22 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh
           export PATH="$HOME/.local/bin:$PATH"
           node src/run.mjs --minutes 200 --cycle-minutes 30 || true
+      - name: Java 21 for the scanner
+        if: always()
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: SonarQube scan
+        if: always()
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          if [ -z "$SONAR_TOKEN" ]; then echo "no SONAR_TOKEN, skipping the scan"; exit 0; fi
+          curl -sSLo /tmp/sonar.zip https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-6.2.1.4610-linux-x64.zip
+          unzip -q /tmp/sonar.zip -d /tmp
+          /tmp/sonar-scanner-6.2.1.4610-linux-x64/bin/sonar-scanner -Dsonar.token="$SONAR_TOKEN" -Dsonar.host.url=https://sonarcloud.io
       - name: Keep the log
         if: always()
         run: |
