@@ -90,6 +90,19 @@ unattended. Every slice commits its `runs/` back to the repo, so the night is au
 | `OPENROUTER_API_KEY` | Model key. The crew only needs a free-tier model; it never spends. |
 | `OMEGA_MODEL` | Model id, for example `nvidia/nemotron-3.5-lightning:free`. |
 | `TIRION_BIN`, `TIRION_PROVIDER`, `TIRION_MODEL` | Which coding agent to hand fixes to, and on which provider. |
+### Quality gate, live
+
+The repo is analysed on SonarQube Cloud: project `night-shift-crew` in the
+`night-shift-crew-oss` organisation. First analysis (21 Dec 2026, 759 lines of
+code): **quality gate OK**, 0 bugs, 0 vulnerabilities, 0 code smells,
+reliability and security ratings 1.0.
+
+Dashboard: https://sonarcloud.io/dashboard?id=night-shift-crew&branch=main
+
+Every night-shift run rescans, so the gate the crew checks is the gate on the
+code it just changed. `npm run scan:ci` is not a thing: the scan lives in
+`.github/workflows/sonar.yml` (manual) and in the night workflow (automatic).
+
 | `SONAR_TOKEN`, `SONAR_PROJECT_KEY` | SonarQube Cloud access. Without them the crew still runs; the scan step reports `skipped`. |
 | `CYCLE_MINUTES`, `RUN_UNTIL` | Cadence and when the night ends. |
 

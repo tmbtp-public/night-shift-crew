@@ -32,11 +32,13 @@ Still to do, in order:
 
 ## Blocked on the owner
 1. GitHub connect (repo + Actions host). Link sent 21 Dec, still not connected.
-2. SonarQube Cloud project (SONAR_TOKEN + SONAR_PROJECT_KEY in .env and CI secrets).
+2. SonarQube Cloud project: DONE 21 Dec. Org `night-shift-crew-oss`, project key
+   `night-shift-crew`, gate OK on the first analysis, SONAR_TOKEN set as a repo secret.
 3. Model quota: OpenRouter free tier is 50 requests/day per account, reset at 00:00 UTC (01:00 local).
    Options given to main: free Google AI Studio key (recommended, 500/day, no card), start the night
    at 01:00 local, or $10 OpenRouter credits (spends money, not recommended).
-4. OPENROUTER_API_KEY as a GitHub repo secret for the CI run (copy link sent to main).
+4. OPENROUTER_API_KEY as a GitHub repo secret for the CI run: waiting on the owner's
+   one-click Vault approval to fill it straight into the GitHub form.
 
 ## Degradation, proven
 With the model quota exhausted, a cycle fails at the scout step, the public-page watch still runs
@@ -44,7 +46,7 @@ With the model quota exhausted, a cycle fails at the scout step, the public-page
 `runs/degrade-check` shows exactly that.
 
 ## Next
-- Wire SonarQube the moment the project exists; run the first real fix cycle.
+- SonarQube is wired and green; the first real fix cycle runs tonight at 00:00 UTC.
 - Demo video: first cut done (docs/demo-draft.mp4, 75s). Final cut after the real night, from the
   Actions log, with the same renderer (tools/capture.py + tools/render.py).
 - Feedback form on Tirion and Omega: drafted in docs/feedback.md, ready to paste.
