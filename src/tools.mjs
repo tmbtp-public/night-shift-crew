@@ -104,7 +104,7 @@ export function createTools({ config, logger, state, epochDir, model, fetchImpl 
     description: 'The scribe writes the morning report in Moroccan Darija from the night facts.',
     inputSchema: { facts: 'string' },
     execute: async ({ facts = '{}' } = {}) => {
-      const report = await askModel({ model, agent: scribeAgent(model), input: `The night, as JSON: ${facts}`, maxOutputTokens: 900 });
+      const report = await askModel({ model, agent: scribeAgent(model), input: `The night, as JSON: ${facts}`, maxOutputTokens: 3000 });
       return { report };
     }
   });

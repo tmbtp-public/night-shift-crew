@@ -40,7 +40,7 @@ export function scribeAgent(model) {
 }
 
 /** One turn with a role's instructions. */
-export async function askModel({ model, agent, input, maxOutputTokens = 700 }) {
+export async function askModel({ model, agent, input, maxOutputTokens = 2500 }) {
   const response = await model.generate({
     messages: [{ role: 'system', content: agent.instructions }, { role: 'user', content: String(input ?? '') }],
     maxOutputTokens
