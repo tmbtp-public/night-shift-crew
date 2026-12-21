@@ -18,7 +18,9 @@ export function createTools({ config, logger, state, epochDir, model, fetchImpl 
     execute: async ({ limit = 20 } = {}) => {
       counters.sonar_issues += 1;
       const result = await listIssues({ ...config.sonar, limit, fetchImpl });
-      logger.line('sonar.scanned', { ok: result.ok, issues: result.issues?.length ?? 0, skipped: Boolean(result.skipped) });
+      const count = result.issues?.length ?? 0;
+      state.set('lastScanCount', count);
+      logger.line('sonar.scanned', { ok: result.ok, issues: count, skipped: Boolean(result.skipped) });
       return result;
     }
   });
@@ -53,12 +55,24 @@ export function createTools({ config, logger, state, epochDir, model, fetchImpl 
       const gate = await checkGate({ config, fetchImpl });
       const gateOk = !gate.checked || gate.status === 'OK';
       const kept = tests.ok && gateOk;
+      // Close the loop the other way round: after a kept change, ask SonarQube again and record
+      // whether the issue count actually moved. The agents act on SonarQube's answer, not on hope.
+      let issueDelta = null;
+      if (kept && config.sonar.enabled) {
+        const before = state.get('lastScanCount', null);
+        const after = await listIssues({ ...config.sonar, limit: 100, fetchImpl });
+        if (after.ok) {
+          issueDelta = { before, after: after.issues.length };
+          state.set('lastScanCount', after.issues.length);
+          logger.line('gate.issue_delta', { before, after: after.issues.length });
+        }
+      }
       const reverted = kept ? null : await revertWorktree({ cwd: config.root });
       logger.line(kept ? 'gate.kept' : 'gate.reverted', { issue: issueKey || 'none', tests: tests.ok, gate: gate.status, stash: reverted?.ok ?? '-' });
       return {
         kept, issueKey, testsOk: tests.ok, testsTail: tests.output.slice(-800),
         gate: { checked: gate.checked, status: gate.status, conditions: gate.conditions, error: gate.error },
-        reverted: reverted?.ok ?? null
+        issueDelta, reverted: reverted?.ok ?? null
       };
     }
   });
