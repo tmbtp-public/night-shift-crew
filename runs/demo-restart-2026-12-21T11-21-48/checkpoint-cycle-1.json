@@ -1,0 +1,122 @@
+{
+  "cycle": 1,
+  "workflowRunId": "workflow_run_3316079c-cba8-4a35-8297-e50c0b36015a",
+  "checkpoint": {
+    "id": "workflow_checkpoint_ebb04a49-4688-4765-87f7-e107c877fb05",
+    "phase": "failed",
+    "superstep": 2,
+    "createdAt": "2026-12-21T11:22:40.176Z",
+    "completedNodeIds": [
+      "input",
+      "scan"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scan",
+      "triage"
+    ],
+    "matchedEdgeIds": [
+      "input-scan",
+      "scan-triage"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "cycle": 1,
+        "startedAt": "2026-12-21T11:22:23.126Z"
+      },
+      "nodes": {
+        "input": {
+          "cycle": 1,
+          "startedAt": "2026-12-21T11:22:23.126Z"
+        },
+        "scan": {
+          "id": "tool_call_a70ed9a1-146b-4854-b04e-ffea02b5dc75",
+          "name": "sonar_issues",
+          "ok": true,
+          "content": {
+            "ok": false,
+            "skipped": true,
+            "error": "sonar not configured",
+            "issues": []
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-21T11:22:23.131Z",
+          "endedAt": "2026-12-21T11:22:23.133Z",
+          "input": {
+            "cycle": 1,
+            "startedAt": "2026-12-21T11:22:23.126Z"
+          },
+          "output": {
+            "cycle": 1,
+            "startedAt": "2026-12-21T11:22:23.126Z"
+          }
+        },
+        {
+          "nodeId": "scan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-21T11:22:23.135Z",
+          "endedAt": "2026-12-21T11:22:23.744Z",
+          "input": {
+            "cycle": 1,
+            "startedAt": "2026-12-21T11:22:23.126Z"
+          },
+          "output": {
+            "id": "tool_call_a70ed9a1-146b-4854-b04e-ffea02b5dc75",
+            "name": "sonar_issues",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "skipped": true,
+              "error": "sonar not configured",
+              "issues": []
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_a70ed9a1-146b-4854-b04e-ffea02b5dc75",
+            "name": "sonar_issues",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "skipped": true,
+              "error": "sonar not configured",
+              "issues": []
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "triage",
+          "kind": "agent",
+          "status": "failed",
+          "superstep": 2,
+          "startedAt": "2026-12-21T11:22:23.747Z",
+          "endedAt": "2026-12-21T11:22:40.176Z",
+          "input": "Open SonarQube issues, as JSON: ",
+          "error": "Model provider crew-model failed: 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1797897600000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.\",\"provider_name\":null}},\"user_id\":\"user_3Nggwd28eEKoRYw03FHsPqPgX6W\"}"
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_af03de27-4495-4998-bca5-644413d93983"
+    },
+    "graphFingerprint": "9dcc8652e4f1e17a629487b23f6281c24ee55550de215a4a5e44c416d4b9a9c7"
+  },
+  "savedAt": "2026-12-21T11:22:40.176Z"
+}

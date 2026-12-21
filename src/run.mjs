@@ -140,7 +140,9 @@ async function main() {
     const runner = createRunner({ tools, model, agents, journal: { store: new FileOmegaDurableTaskJournalStore(join(epochDir, 'journal-report.json')), runId: `${epoch}-report` } });
     const result = await runner.run(reportWorkflow({ model }), { input: { facts: JSON.stringify(facts) } });
     const raw = result.output;
-    report = typeof raw === 'string' ? raw : (raw?.text ?? raw?.content ?? (raw ? JSON.stringify(raw) : ''));
+    const text = typeof raw === 'string' ? raw : (raw?.text ?? raw?.content ?? (raw ? JSON.stringify(raw) : ''));
+    // An error payload is not a report: fall through to the factual summary instead of printing it.
+    report = /^\s*\{/.test(text) || text.includes('"error"') ? '' : text;
   } catch (error) {
     logger.line('report.failed', { error: error?.message ?? String(error) });
   }
