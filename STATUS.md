@@ -6,11 +6,14 @@ password reset with his authorisation and stored in the Vault. Temporary push to
 
 Still to do, in order:
 1. Repo secret OPENROUTER_API_KEY (needs the vault sandbox approval, link sent to main).
-2. SonarQube Cloud: signed in with GitHub as tmbtp-public (session saved in the browser). I took the
-   manual route to avoid installing the SonarQube GitHub App on his account without asking. Stuck at
-   onboarding/create-organization (plan=oss): name and key filled, the page sits on a review state and
-   Confirm does not advance. Resume there next run, or ask main whether installing the SonarQube
-   GitHub App (the recommended import path) is acceptable on his account.
+2. SonarQube Cloud: signed in as tmbtp-public. The SonarQubeCloud GitHub App IS installed on his
+   account (installation_id 195605032), limited to the night-shift-crew repository. Main approved the
+   install and requires it revoked at submission time, in the same session.
+   STUCK at onboarding/create-organization (plan=oss): the review panel shows Name/Key tmbtp-public and
+   the "Create OSS organization" button does nothing when clicked (JS click and ref click both). Next
+   attempt: try the "Start free plan" button first, then Create OSS organization; if still stuck, create
+   the organization from /organizations/create and then import the project from the installed app.
+   Then: project key + token into .env and the CI vars, and a scanner step in the workflow.
 3. Tonight 00:00-07:00 UTC: the CI night shift runs by itself. Watch the first slice.
 4. Final demo video from the real night; submission form before 23 Dec 19:29 Casablanca.
 
