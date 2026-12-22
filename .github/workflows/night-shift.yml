@@ -45,6 +45,36 @@ jobs:
           fi
           echo "model key present, starting the night"
 
+      - name: Java 21 for the scanner
+        if: always()
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Coverage report (opening)
+        if: always()
+        run: |
+          npm run coverage
+          if [ ! -s coverage/lcov.info ]; then
+            echo "::error::coverage/lcov.info was not produced, so SonarQube would report 0% coverage and fail the gate for a reason nobody can see."
+            exit 1
+          fi
+          if ! grep -q '^SF:src/' coverage/lcov.info; then
+            echo "::error::coverage/lcov.info has no src/ entries, so SonarQube has nothing to map onto this code."
+            exit 1
+          fi
+          echo "coverage report: $(grep -c '^SF:src/' coverage/lcov.info) source files in coverage/lcov.info"
+      - name: SonarQube scan (opening)
+        if: always()
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          if [ -z "$SONAR_TOKEN" ]; then echo "no SONAR_TOKEN, skipping the scan"; exit 0; fi
+          curl -sSLo /tmp/sonar.zip https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-6.2.1.4610-linux-x64.zip
+          unzip -q /tmp/sonar.zip -d /tmp
+          /tmp/sonar-scanner-6.2.1.4610-linux-x64/bin/sonar-scanner -Dsonar.token="$SONAR_TOKEN" -Dsonar.host.url=https://sonarcloud.io
+
       - name: Run the crew
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -59,13 +89,6 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh
           export PATH="$HOME/.local/bin:$PATH"
           node src/run.mjs --minutes ${{ github.event.inputs.minutes || 200 }} --cycle-minutes 30 || true
-      - name: Java 21 for the scanner
-        if: always()
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-
       - name: Coverage report
         if: always()
         run: |
@@ -121,6 +144,36 @@ jobs:
             echo "::error::The repository secret OPENROUTER_API_KEY is not set, so the crew has no model to think with."
             exit 1
           fi
+      - name: Java 21 for the scanner
+        if: always()
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Coverage report (opening)
+        if: always()
+        run: |
+          npm run coverage
+          if [ ! -s coverage/lcov.info ]; then
+            echo "::error::coverage/lcov.info was not produced, so SonarQube would report 0% coverage and fail the gate for a reason nobody can see."
+            exit 1
+          fi
+          if ! grep -q '^SF:src/' coverage/lcov.info; then
+            echo "::error::coverage/lcov.info has no src/ entries, so SonarQube has nothing to map onto this code."
+            exit 1
+          fi
+          echo "coverage report: $(grep -c '^SF:src/' coverage/lcov.info) source files in coverage/lcov.info"
+      - name: SonarQube scan (opening)
+        if: always()
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          if [ -z "$SONAR_TOKEN" ]; then echo "no SONAR_TOKEN, skipping the scan"; exit 0; fi
+          curl -sSLo /tmp/sonar.zip https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-6.2.1.4610-linux-x64.zip
+          unzip -q /tmp/sonar.zip -d /tmp
+          /tmp/sonar-scanner-6.2.1.4610-linux-x64/bin/sonar-scanner -Dsonar.token="$SONAR_TOKEN" -Dsonar.host.url=https://sonarcloud.io
+
       - name: Run the crew
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -135,13 +188,6 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh
           export PATH="$HOME/.local/bin:$PATH"
           node src/run.mjs --minutes 200 --cycle-minutes 30 || true
-      - name: Java 21 for the scanner
-        if: always()
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-
       - name: Coverage report
         if: always()
         run: |
