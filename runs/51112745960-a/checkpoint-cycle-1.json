@@ -1,0 +1,373 @@
+{
+  "cycle": 1,
+  "workflowRunId": "workflow_run_9872bb3e-bf92-47b0-ae23-3e74a637c3a7",
+  "checkpoint": {
+    "id": "workflow_checkpoint_6eca3237-1f10-4f53-a587-acd0e8705965",
+    "phase": "finished",
+    "superstep": 6,
+    "createdAt": "2026-12-22T16:42:52.313Z",
+    "completedNodeIds": [
+      "input",
+      "scan",
+      "triage",
+      "instruct",
+      "fix",
+      "gate",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scan",
+      "triage",
+      "instruct",
+      "fix",
+      "gate",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scan",
+      "scan-triage",
+      "triage-instruct",
+      "instruct-fix",
+      "fix-gate",
+      "gate-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "cycle": 1,
+        "startedAt": "2026-12-22T16:42:25.675Z"
+      },
+      "nodes": {
+        "input": {
+          "cycle": 1,
+          "startedAt": "2026-12-22T16:42:25.675Z"
+        },
+        "scan": {
+          "id": "tool_call_b12e56ce-36e1-4e45-a9a1-2ef042548447",
+          "name": "sonar_issues",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "total": 0,
+            "issues": []
+          },
+          "metadata": {
+            "durationMs": 634
+          }
+        },
+        "triage": {
+          "id": "run_a6c2dba7-8bf7-44fe-bf54-c9159d173042",
+          "agentId": "scout",
+          "sessionId": "session_d3535044-4b60-4e4a-a386-42ec4f8670df",
+          "traceId": "trace_904b1828-e8c0-43f1-a6cc-bab2f8a34b4d",
+          "content": "{\"picks\":[]}",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "instruct": {
+          "id": "run_555828ad-07df-438f-9e76-f8243b129d02",
+          "agentId": "fixer",
+          "sessionId": "session_e6b982d4-7788-47a7-9cee-f73098bcbc1c",
+          "traceId": "trace_c99d8973-9475-44cc-b045-483effbc01e7",
+          "content": "NONE",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "fix": {
+          "id": "tool_call_f0d3a047-fb34-4e37-957d-3f50963acbef",
+          "name": "tirion_fix",
+          "ok": true,
+          "content": {
+            "ran": false,
+            "skipped": true,
+            "reason": "nothing safe to fix this cycle"
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        },
+        "gate": {
+          "id": "tool_call_b8f9c433-9400-4510-a411-81ece70e5b80",
+          "name": "run_gate",
+          "ok": true,
+          "content": {
+            "kept": false,
+            "issueKey": "{\"picks\":[]}",
+            "testsOk": true,
+            "testsTail": "ctly the four hands it needs\n  ---\n  duration_ms: 1.886179\n  type: 'test'\n  ...\n# Subtest: without SonarQube the scan falls back to dependency updates instead of doing nothing\nok 17 - without SonarQube the scan falls back to dependency updates instead of doing nothing\n  ---\n  duration_ms: 231.329967\n  type: 'test'\n  ...\n# Subtest: tirion_fix refuses an empty instruction and never starts the coding agent\nok 18 - tirion_fix refuses an empty instruction and never starts the coding agent\n  ---\n  duration_ms: 0.978147\n  type: 'test'\n  ...\n# Subtest: watch_pages records its results in state\nok 19 - watch_pages records its results in state\n  ---\n  duration_ms: 0.649877\n  type: 'test'\n  ...\n1..19\n# tests 19\n# suites 0\n# pass 19\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2104.554695\n",
+            "gate": {
+              "checked": true,
+              "status": "NONE",
+              "conditions": []
+            },
+            "issueDelta": null,
+            "reverted": true
+          },
+          "metadata": {
+            "durationMs": 2781
+          }
+        },
+        "final": {
+          "kept": false,
+          "issueKey": "{\"picks\":[]}",
+          "testsOk": true,
+          "testsTail": "ctly the four hands it needs\n  ---\n  duration_ms: 1.886179\n  type: 'test'\n  ...\n# Subtest: without SonarQube the scan falls back to dependency updates instead of doing nothing\nok 17 - without SonarQube the scan falls back to dependency updates instead of doing nothing\n  ---\n  duration_ms: 231.329967\n  type: 'test'\n  ...\n# Subtest: tirion_fix refuses an empty instruction and never starts the coding agent\nok 18 - tirion_fix refuses an empty instruction and never starts the coding agent\n  ---\n  duration_ms: 0.978147\n  type: 'test'\n  ...\n# Subtest: watch_pages records its results in state\nok 19 - watch_pages records its results in state\n  ---\n  duration_ms: 0.649877\n  type: 'test'\n  ...\n1..19\n# tests 19\n# suites 0\n# pass 19\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2104.554695\n",
+          "gate": {
+            "checked": true,
+            "status": "NONE",
+            "conditions": []
+          },
+          "issueDelta": null,
+          "reverted": true
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-22T16:42:25.679Z",
+          "endedAt": "2026-12-22T16:42:25.681Z",
+          "input": {
+            "cycle": 1,
+            "startedAt": "2026-12-22T16:42:25.675Z"
+          },
+          "output": {
+            "cycle": 1,
+            "startedAt": "2026-12-22T16:42:25.675Z"
+          }
+        },
+        {
+          "nodeId": "scan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-22T16:42:25.683Z",
+          "endedAt": "2026-12-22T16:42:26.325Z",
+          "input": {
+            "cycle": 1,
+            "startedAt": "2026-12-22T16:42:25.675Z"
+          },
+          "output": {
+            "id": "tool_call_b12e56ce-36e1-4e45-a9a1-2ef042548447",
+            "name": "sonar_issues",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "total": 0,
+              "issues": []
+            },
+            "metadata": {
+              "durationMs": 634
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_b12e56ce-36e1-4e45-a9a1-2ef042548447",
+            "name": "sonar_issues",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "total": 0,
+              "issues": []
+            },
+            "metadata": {
+              "durationMs": 634
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "triage",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-22T16:42:26.327Z",
+          "endedAt": "2026-12-22T16:42:43.934Z",
+          "input": "Open SonarQube issues, as JSON: ",
+          "output": {
+            "id": "run_a6c2dba7-8bf7-44fe-bf54-c9159d173042",
+            "agentId": "scout",
+            "sessionId": "session_d3535044-4b60-4e4a-a386-42ec4f8670df",
+            "traceId": "trace_904b1828-e8c0-43f1-a6cc-bab2f8a34b4d",
+            "content": "{\"picks\":[]}",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_a6c2dba7-8bf7-44fe-bf54-c9159d173042",
+          "runtimeTraceId": "trace_904b1828-e8c0-43f1-a6cc-bab2f8a34b4d"
+        },
+        {
+          "nodeId": "instruct",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-22T16:42:43.935Z",
+          "endedAt": "2026-12-22T16:42:49.518Z",
+          "input": "The scout picked these issues: {\"picks\":[]}. Write the single instruction for Tirion.",
+          "output": {
+            "id": "run_555828ad-07df-438f-9e76-f8243b129d02",
+            "agentId": "fixer",
+            "sessionId": "session_e6b982d4-7788-47a7-9cee-f73098bcbc1c",
+            "traceId": "trace_c99d8973-9475-44cc-b045-483effbc01e7",
+            "content": "NONE",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_555828ad-07df-438f-9e76-f8243b129d02",
+          "runtimeTraceId": "trace_c99d8973-9475-44cc-b045-483effbc01e7"
+        },
+        {
+          "nodeId": "fix",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-22T16:42:49.519Z",
+          "endedAt": "2026-12-22T16:42:49.525Z",
+          "input": {
+            "id": "run_555828ad-07df-438f-9e76-f8243b129d02",
+            "agentId": "fixer",
+            "sessionId": "session_e6b982d4-7788-47a7-9cee-f73098bcbc1c",
+            "traceId": "trace_c99d8973-9475-44cc-b045-483effbc01e7",
+            "content": "NONE",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_f0d3a047-fb34-4e37-957d-3f50963acbef",
+            "name": "tirion_fix",
+            "ok": true,
+            "content": {
+              "ran": false,
+              "skipped": true,
+              "reason": "nothing safe to fix this cycle"
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_f0d3a047-fb34-4e37-957d-3f50963acbef",
+            "name": "tirion_fix",
+            "ok": true,
+            "content": {
+              "ran": false,
+              "skipped": true,
+              "reason": "nothing safe to fix this cycle"
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "gate",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-22T16:42:49.526Z",
+          "endedAt": "2026-12-22T16:42:52.311Z",
+          "input": {
+            "id": "tool_call_f0d3a047-fb34-4e37-957d-3f50963acbef",
+            "name": "tirion_fix",
+            "ok": true,
+            "content": {
+              "ran": false,
+              "skipped": true,
+              "reason": "nothing safe to fix this cycle"
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          },
+          "output": {
+            "id": "tool_call_b8f9c433-9400-4510-a411-81ece70e5b80",
+            "name": "run_gate",
+            "ok": true,
+            "content": {
+              "kept": false,
+              "issueKey": "{\"picks\":[]}",
+              "testsOk": true,
+              "testsTail": "ctly the four hands it needs\n  ---\n  duration_ms: 1.886179\n  type: 'test'\n  ...\n# Subtest: without SonarQube the scan falls back to dependency updates instead of doing nothing\nok 17 - without SonarQube the scan falls back to dependency updates instead of doing nothing\n  ---\n  duration_ms: 231.329967\n  type: 'test'\n  ...\n# Subtest: tirion_fix refuses an empty instruction and never starts the coding agent\nok 18 - tirion_fix refuses an empty instruction and never starts the coding agent\n  ---\n  duration_ms: 0.978147\n  type: 'test'\n  ...\n# Subtest: watch_pages records its results in state\nok 19 - watch_pages records its results in state\n  ---\n  duration_ms: 0.649877\n  type: 'test'\n  ...\n1..19\n# tests 19\n# suites 0\n# pass 19\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2104.554695\n",
+              "gate": {
+                "checked": true,
+                "status": "NONE",
+                "conditions": []
+              },
+              "issueDelta": null,
+              "reverted": true
+            },
+            "metadata": {
+              "durationMs": 2781
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_b8f9c433-9400-4510-a411-81ece70e5b80",
+            "name": "run_gate",
+            "ok": true,
+            "content": {
+              "kept": false,
+              "issueKey": "{\"picks\":[]}",
+              "testsOk": true,
+              "testsTail": "ctly the four hands it needs\n  ---\n  duration_ms: 1.886179\n  type: 'test'\n  ...\n# Subtest: without SonarQube the scan falls back to dependency updates instead of doing nothing\nok 17 - without SonarQube the scan falls back to dependency updates instead of doing nothing\n  ---\n  duration_ms: 231.329967\n  type: 'test'\n  ...\n# Subtest: tirion_fix refuses an empty instruction and never starts the coding agent\nok 18 - tirion_fix refuses an empty instruction and never starts the coding agent\n  ---\n  duration_ms: 0.978147\n  type: 'test'\n  ...\n# Subtest: watch_pages records its results in state\nok 19 - watch_pages records its results in state\n  ---\n  duration_ms: 0.649877\n  type: 'test'\n  ...\n1..19\n# tests 19\n# suites 0\n# pass 19\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2104.554695\n",
+              "gate": {
+                "checked": true,
+                "status": "NONE",
+                "conditions": []
+              },
+              "issueDelta": null,
+              "reverted": true
+            },
+            "metadata": {
+              "durationMs": 2781
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-22T16:42:52.312Z",
+          "endedAt": "2026-12-22T16:42:52.312Z",
+          "input": {
+            "kept": false,
+            "issueKey": "{\"picks\":[]}",
+            "testsOk": true,
+            "testsTail": "ctly the four hands it needs\n  ---\n  duration_ms: 1.886179\n  type: 'test'\n  ...\n# Subtest: without SonarQube the scan falls back to dependency updates instead of doing nothing\nok 17 - without SonarQube the scan falls back to dependency updates instead of doing nothing\n  ---\n  duration_ms: 231.329967\n  type: 'test'\n  ...\n# Subtest: tirion_fix refuses an empty instruction and never starts the coding agent\nok 18 - tirion_fix refuses an empty instruction and never starts the coding agent\n  ---\n  duration_ms: 0.978147\n  type: 'test'\n  ...\n# Subtest: watch_pages records its results in state\nok 19 - watch_pages records its results in state\n  ---\n  duration_ms: 0.649877\n  type: 'test'\n  ...\n1..19\n# tests 19\n# suites 0\n# pass 19\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2104.554695\n",
+            "gate": {
+              "checked": true,
+              "status": "NONE",
+              "conditions": []
+            },
+            "issueDelta": null,
+            "reverted": true
+          },
+          "output": {
+            "kept": false,
+            "issueKey": "{\"picks\":[]}",
+            "testsOk": true,
+            "testsTail": "ctly the four hands it needs\n  ---\n  duration_ms: 1.886179\n  type: 'test'\n  ...\n# Subtest: without SonarQube the scan falls back to dependency updates instead of doing nothing\nok 17 - without SonarQube the scan falls back to dependency updates instead of doing nothing\n  ---\n  duration_ms: 231.329967\n  type: 'test'\n  ...\n# Subtest: tirion_fix refuses an empty instruction and never starts the coding agent\nok 18 - tirion_fix refuses an empty instruction and never starts the coding agent\n  ---\n  duration_ms: 0.978147\n  type: 'test'\n  ...\n# Subtest: watch_pages records its results in state\nok 19 - watch_pages records its results in state\n  ---\n  duration_ms: 0.649877\n  type: 'test'\n  ...\n1..19\n# tests 19\n# suites 0\n# pass 19\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2104.554695\n",
+            "gate": {
+              "checked": true,
+              "status": "NONE",
+              "conditions": []
+            },
+            "issueDelta": null,
+            "reverted": true
+          }
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_dc47d87e-512b-428b-9a90-3af59bd28f4f"
+    },
+    "graphFingerprint": "2cee73a5f380aef1479a2cc693c73e3fdd3bbd99d550a7313bd0256af340f5ba"
+  },
+  "savedAt": "2026-12-22T16:42:52.313Z"
+}
