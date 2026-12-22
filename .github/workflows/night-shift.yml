@@ -66,6 +66,19 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Coverage report
+        if: always()
+        run: |
+          npm run coverage
+          if [ ! -s coverage/lcov.info ]; then
+            echo "::error::coverage/lcov.info was not produced, so SonarQube would report 0% coverage and fail the gate for a reason nobody can see."
+            exit 1
+          fi
+          if ! grep -q '^SF:src/' coverage/lcov.info; then
+            echo "::error::coverage/lcov.info has no src/ entries, so SonarQube has nothing to map onto this code."
+            exit 1
+          fi
+          echo "coverage report: $(grep -c '^SF:src/' coverage/lcov.info) source files in coverage/lcov.info"
       - name: SonarQube scan
         if: always()
         env:
@@ -129,6 +142,19 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Coverage report
+        if: always()
+        run: |
+          npm run coverage
+          if [ ! -s coverage/lcov.info ]; then
+            echo "::error::coverage/lcov.info was not produced, so SonarQube would report 0% coverage and fail the gate for a reason nobody can see."
+            exit 1
+          fi
+          if ! grep -q '^SF:src/' coverage/lcov.info; then
+            echo "::error::coverage/lcov.info has no src/ entries, so SonarQube has nothing to map onto this code."
+            exit 1
+          fi
+          echo "coverage report: $(grep -c '^SF:src/' coverage/lcov.info) source files in coverage/lcov.info"
       - name: SonarQube scan
         if: always()
         env:
