@@ -11,7 +11,8 @@
   "scripts": {
     "start": "node src/run.mjs",
     "demo:restart": "node src/demo/restart.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "coverage": "mkdir -p coverage && node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info test/*.test.mjs"
   },
   "dependencies": {
     "@future-agi/omega-core": "latest",
