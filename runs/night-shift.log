@@ -133,3 +133,96 @@
 2026-12-22T16:42:52.315Z 17:42 cycle.done cycle=1 minutes=0 status=succeeded
 2026-12-22T16:42:52.315Z 17:42 cycle.sleep minutes=10
 2026-12-22T16:52:48.290Z 17:52 run.end cycles=1 epoch=51112745960-a report=runs/51112745960-a/morning-report.md
+2026-12-23T00:57:44.418Z 01:57 run.start cycle_minutes=30 epoch=51213286452-a host=runnervmee2he model=nvidia/nemotron-3.5-lightning:free node=v22.18.0 pid=3310 sonar=on until=2026-12-23T04:17:44.418Z
+2026-12-23T00:57:44.979Z 01:57 watch.checked changed=false ok=true status=200 target=competitions
+2026-12-23T00:57:45.164Z 01:57 watch.checked changed=false ok=true status=200 target=aiart
+2026-12-23T00:57:45.672Z 01:57 watch.checked changed=false ok=false status=403 target=visa-pt
+2026-12-23T00:57:45.923Z 01:57 watch.checked changed=false ok=false status=403 target=visa-es
+2026-12-23T00:57:46.606Z 01:57 watch.checked changed=false ok=true status=200 target=repo
+2026-12-23T00:57:46.607Z 01:57 cycle.start cycle=1
+2026-12-23T00:57:47.115Z 01:57 sonar.scanned issues=2 ok=true skipped=false
+2026-12-23T00:58:51.037Z 01:58 tirion.start issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Fix is a sort comparator using String.localeCompare with an added test proving alphabetical order; this matches the explicitly safe category for sort comparator fixes."}]}
+2026-12-23T00:58:51.124Z 01:58 tirion.done files=5 issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Fix is a sort comparator using String.localeCompare with an added test proving alphabetical order; this matches the explicitly safe category for sort comparator fixes."}]} ok=false seconds=0 usd=0
+2026-12-23T00:58:54.275Z 01:58 gate.issue_delta after=2 before=2
+2026-12-23T00:58:54.276Z 01:58 gate.kept gate=OK issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Fix is a sort comparator using String.localeCompare with an added test proving alphabetical order; this matches the explicitly safe category for sort comparator fixes."}]} stash=- tests=true
+2026-12-23T00:58:54.284Z 01:58 cycle.done cycle=1 minutes=1 status=succeeded
+2026-12-23T00:58:54.284Z 01:58 cycle.sleep minutes=30
+2026-12-23T01:28:54.840Z 02:28 watch.checked changed=false ok=true status=200 target=competitions
+2026-12-23T01:28:55.017Z 02:28 watch.checked changed=false ok=true status=200 target=aiart
+2026-12-23T01:28:55.522Z 02:28 watch.checked changed=false ok=false status=403 target=visa-pt
+2026-12-23T01:28:55.622Z 02:28 watch.checked changed=false ok=false status=403 target=visa-es
+2026-12-23T01:28:56.261Z 02:28 watch.checked changed=true ok=true status=200 target=repo
+2026-12-23T01:28:56.262Z 02:28 cycle.start cycle=2
+2026-12-23T01:28:56.886Z 02:28 sonar.scanned issues=2 ok=true skipped=false
+2026-12-23T01:29:41.939Z 02:29 tirion.start issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Safe: sorting comparator fix using String.localeCompare, explicitly allowed per safe criteria; the fix adds a reliable alphabetical sort order and can be paired with a test proving the order, with no behavior change."}]}
+2026-12-23T01:29:42.014Z 02:29 tirion.done files=5 issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Safe: sorting comparator fix using String.localeCompare, explicitly allowed per safe criteria; the fix adds a reliable alphabetical sort order and can be paired with a test proving the order, with no behavior change."}]} ok=false seconds=0 usd=0
+2026-12-23T01:29:45.328Z 02:29 gate.issue_delta after=2 before=2
+2026-12-23T01:29:45.329Z 02:29 gate.kept gate=OK issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Safe: sorting comparator fix using String.localeCompare, explicitly allowed per safe criteria; the fix adds a reliable alphabetical sort order and can be paired with a test proving the order, with no behavior change."}]} stash=- tests=true
+2026-12-23T01:29:45.335Z 02:29 cycle.done cycle=2 minutes=1 status=succeeded
+2026-12-23T01:29:45.335Z 02:29 cycle.sleep minutes=30
+2026-12-23T01:59:45.934Z 02:59 watch.checked changed=false ok=true status=200 target=competitions
+2026-12-23T01:59:46.199Z 02:59 watch.checked changed=false ok=true status=200 target=aiart
+2026-12-23T01:59:46.715Z 02:59 watch.checked changed=false ok=false status=403 target=visa-pt
+2026-12-23T01:59:46.862Z 02:59 watch.checked changed=false ok=false status=403 target=visa-es
+2026-12-23T01:59:47.360Z 02:59 watch.checked changed=true ok=true status=200 target=repo
+2026-12-23T01:59:47.361Z 02:59 cycle.start cycle=3
+2026-12-23T01:59:47.766Z 02:59 sonar.scanned issues=2 ok=true skipped=false
+2026-12-23T02:00:46.392Z 03:00 tirion.start issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Safe per criteria: this is a sort call with a comparator that ignores localeCompare. The fix adds a proper String.localeCompare-based comparator plus a test proving the sort order, which corrects a bug without changing application behaviour."}]}
+2026-12-23T02:00:46.468Z 03:00 tirion.done files=5 issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Safe per criteria: this is a sort call with a comparator that ignores localeCompare. The fix adds a proper String.localeCompare-based comparator plus a test proving the sort order, which corrects a bug without changing application behaviour."}]} ok=false seconds=0 usd=0
+2026-12-23T02:00:49.865Z 03:00 gate.issue_delta after=2 before=2
+2026-12-23T02:00:49.866Z 03:00 gate.kept gate=OK issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Safe per criteria: this is a sort call with a comparator that ignores localeCompare. The fix adds a proper String.localeCompare-based comparator plus a test proving the sort order, which corrects a bug without changing application behaviour."}]} stash=- tests=true
+2026-12-23T02:00:49.873Z 03:00 cycle.done cycle=3 minutes=1 status=succeeded
+2026-12-23T02:00:49.873Z 03:00 cycle.sleep minutes=30
+2026-12-23T02:30:50.461Z 03:30 watch.checked changed=false ok=true status=200 target=competitions
+2026-12-23T02:30:50.743Z 03:30 watch.checked changed=true ok=true status=200 target=aiart
+2026-12-23T02:30:51.300Z 03:30 watch.checked changed=false ok=false status=403 target=visa-pt
+2026-12-23T02:30:51.422Z 03:30 watch.checked changed=false ok=false status=403 target=visa-es
+2026-12-23T02:30:52.136Z 03:30 watch.checked changed=true ok=true status=200 target=repo
+2026-12-23T02:30:52.136Z 03:30 cycle.start cycle=4
+2026-12-23T02:30:52.931Z 03:30 sonar.scanned issues=2 ok=true skipped=false
+2026-12-23T02:31:58.538Z 03:31 tirion.start issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Sort comparator issue; the fix adds a proper String.localeCompare-based comparator with a test that proves the order, which is explicitly listed as safe to fix overnight without changing behaviour."}]}
+2026-12-23T02:31:58.633Z 03:31 tirion.done files=5 issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Sort comparator issue; the fix adds a proper String.localeCompare-based comparator with a test that proves the order, which is explicitly listed as safe to fix overnight without changing behaviour."}]} ok=false seconds=0 usd=0
+2026-12-23T02:32:02.229Z 03:32 gate.issue_delta after=2 before=2
+2026-12-23T02:32:02.229Z 03:32 gate.kept gate=OK issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Sort comparator issue; the fix adds a proper String.localeCompare-based comparator with a test that proves the order, which is explicitly listed as safe to fix overnight without changing behaviour."}]} stash=- tests=true
+2026-12-23T02:32:02.235Z 03:32 cycle.done cycle=4 minutes=1 status=succeeded
+2026-12-23T02:32:02.235Z 03:32 cycle.sleep minutes=30
+2026-12-23T03:02:02.926Z 04:02 watch.checked changed=false ok=true status=200 target=competitions
+2026-12-23T03:02:03.185Z 04:02 watch.checked changed=true ok=true status=200 target=aiart
+2026-12-23T03:02:03.705Z 04:02 watch.checked changed=false ok=false status=403 target=visa-pt
+2026-12-23T03:02:03.815Z 04:02 watch.checked changed=false ok=false status=403 target=visa-es
+2026-12-23T03:02:04.338Z 04:02 watch.checked changed=true ok=true status=200 target=repo
+2026-12-23T03:02:04.339Z 04:02 cycle.start cycle=5
+2026-12-23T03:02:04.786Z 04:02 sonar.scanned issues=2 ok=true skipped=false
+2026-12-23T03:03:39.966Z 04:03 tirion.start issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Safe fix: adding a compare function using String.localeCompare for reliable alphabetical sorting, which the prompt explicitly categorizes as a safe overnight change (comparator plus test proving order) without behavioural changes."}]}
+2026-12-23T03:03:40.044Z 04:03 tirion.done files=5 issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Safe fix: adding a compare function using String.localeCompare for reliable alphabetical sorting, which the prompt explicitly categorizes as a safe overnight change (comparator plus test proving order) without behavioural changes."}]} ok=false seconds=0 usd=0
+2026-12-23T03:03:43.534Z 04:03 gate.issue_delta after=2 before=2
+2026-12-23T03:03:43.534Z 04:03 gate.kept gate=OK issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Safe fix: adding a compare function using String.localeCompare for reliable alphabetical sorting, which the prompt explicitly categorizes as a safe overnight change (comparator plus test proving order) without behavioural changes."}]} stash=- tests=true
+2026-12-23T03:03:43.540Z 04:03 cycle.done cycle=5 minutes=2 status=succeeded
+2026-12-23T03:03:43.540Z 04:03 cycle.sleep minutes=30
+2026-12-23T03:33:44.058Z 04:33 watch.checked changed=false ok=true status=200 target=competitions
+2026-12-23T03:33:44.268Z 04:33 watch.checked changed=false ok=true status=200 target=aiart
+2026-12-23T03:33:44.779Z 04:33 watch.checked changed=false ok=false status=403 target=visa-pt
+2026-12-23T03:33:44.896Z 04:33 watch.checked changed=false ok=false status=403 target=visa-es
+2026-12-23T03:33:45.384Z 04:33 watch.checked changed=true ok=true status=200 target=repo
+2026-12-23T03:33:45.385Z 04:33 cycle.start cycle=6
+2026-12-23T03:33:45.704Z 04:33 sonar.scanned issues=2 ok=true skipped=false
+2026-12-23T03:35:23.490Z 04:35 tirion.start issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Safe: adds a compare function using String.localeCompare for alphabetical sorting as explicitly allowed by the safe category, with a test to prove order and no behavior change."}]}
+2026-12-23T03:35:23.566Z 04:35 tirion.done files=5 issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Safe: adds a compare function using String.localeCompare for alphabetical sorting as explicitly allowed by the safe category, with a test to prove order and no behavior change."}]} ok=false seconds=0 usd=0
+2026-12-23T03:35:26.660Z 04:35 gate.issue_delta after=2 before=2
+2026-12-23T03:35:26.661Z 04:35 gate.kept gate=OK issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Safe: adds a compare function using String.localeCompare for alphabetical sorting as explicitly allowed by the safe category, with a test to prove order and no behavior change."}]} stash=- tests=true
+2026-12-23T03:35:26.666Z 04:35 cycle.done cycle=6 minutes=2 status=succeeded
+2026-12-23T03:35:26.667Z 04:35 cycle.sleep minutes=30
+2026-12-23T04:05:27.193Z 05:05 watch.checked changed=false ok=true status=200 target=competitions
+2026-12-23T04:05:27.554Z 05:05 watch.checked changed=false ok=true status=200 target=aiart
+2026-12-23T04:05:28.069Z 05:05 watch.checked changed=false ok=false status=403 target=visa-pt
+2026-12-23T04:05:28.194Z 05:05 watch.checked changed=false ok=false status=403 target=visa-es
+2026-12-23T04:05:28.706Z 05:05 watch.checked changed=false ok=true status=200 target=repo
+2026-12-23T04:05:28.706Z 05:05 cycle.start cycle=7
+2026-12-23T04:05:29.265Z 05:05 sonar.scanned issues=2 ok=true skipped=false
+2026-12-23T04:06:42.045Z 05:06 tirion.start issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Safe per guidelines: rule S2871 addresses a sort call with no comparator or a comparator ignoring localeCompare; the fix adds a String.localeCompare-based comparator plus a test proving alphabetical order, which is explicitly listed as safe."}]}
+2026-12-23T04:06:42.125Z 05:06 tirion.done files=5 issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Safe per guidelines: rule S2871 addresses a sort call with no comparator or a comparator ignoring localeCompare; the fix adds a String.localeCompare-based comparator plus a test proving alphabetical order, which is explicitly listed as safe."}]} ok=false seconds=0 usd=0
+2026-12-23T04:06:45.743Z 05:06 gate.issue_delta after=2 before=2
+2026-12-23T04:06:45.744Z 05:06 gate.kept gate=OK issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Safe per guidelines: rule S2871 addresses a sort call with no comparator or a comparator ignoring localeCompare; the fix adds a String.localeCompare-based comparator plus a test proving alphabetical order, which is explicitly listed as safe."}]} stash=- tests=true
+2026-12-23T04:06:45.750Z 05:06 cycle.done cycle=7 minutes=1 status=succeeded
+2026-12-23T04:06:45.750Z 05:06 cycle.sleep minutes=11
+2026-12-23T04:18:27.827Z 05:18 run.end cycles=7 epoch=51213286452-a report=runs/51213286452-a/morning-report.md

@@ -1,0 +1,720 @@
+{
+  "cycle": 3,
+  "workflowRunId": "workflow_run_999a976b-e3c4-4bea-bdc0-9e48e3c4c532",
+  "checkpoint": {
+    "id": "workflow_checkpoint_05549646-1c1d-480f-9362-bab1294ea322",
+    "phase": "finished",
+    "superstep": 6,
+    "createdAt": "2026-12-23T02:00:49.871Z",
+    "completedNodeIds": [
+      "input",
+      "scan",
+      "triage",
+      "instruct",
+      "fix",
+      "gate",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scan",
+      "triage",
+      "instruct",
+      "fix",
+      "gate",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scan",
+      "scan-triage",
+      "triage-instruct",
+      "instruct-fix",
+      "fix-gate",
+      "gate-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "cycle": 3,
+        "startedAt": "2026-12-23T01:59:47.361Z"
+      },
+      "nodes": {
+        "input": {
+          "cycle": 3,
+          "startedAt": "2026-12-23T01:59:47.361Z"
+        },
+        "scan": {
+          "id": "tool_call_cec155de-fc0a-40d4-9ce8-ef10c7f116d9",
+          "name": "sonar_issues",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "total": 2,
+            "issues": [
+              {
+                "key": "AaKfZTW3xf2QhHODmbzp",
+                "rule": "javascript:S8786",
+                "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                "component": "night-shift-crew:src/chores/watch.mjs",
+                "line": 21,
+                "severity": "MAJOR",
+                "type": "CODE_SMELL",
+                "effort": "20min"
+              },
+              {
+                "key": "AaKfZTXJxf2QhHODmbzq",
+                "rule": "javascript:S2871",
+                "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+                "component": "night-shift-crew:src/log.mjs",
+                "line": 25,
+                "severity": "CRITICAL",
+                "type": "BUG",
+                "effort": "10min"
+              }
+            ]
+          },
+          "metadata": {
+            "durationMs": 403
+          }
+        },
+        "triage": {
+          "id": "run_2335fe0b-0a18-4bc6-b955-c0b4a70e6332",
+          "agentId": "scout",
+          "sessionId": "session_81d9f449-441d-4fc3-9759-039cfcd5b638",
+          "traceId": "trace_9be24877-491b-41ce-8d54-503b78e27709",
+          "content": "{\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe per criteria: this is a sort call with a comparator that ignores localeCompare. The fix adds a proper String.localeCompare-based comparator plus a test proving the sort order, which corrects a bug without changing application behaviour.\"}]}",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "instruct": {
+          "id": "run_d931e951-538e-4947-8e03-5736d059bd5a",
+          "agentId": "fixer",
+          "sessionId": "session_a0169bca-74f1-4474-91e0-816d8fffbd88",
+          "traceId": "trace_da010ff8-8589-4d25-b3cd-d6bfa60ba12f",
+          "content": "Replace the sort comparator in `SortUtil.java` with `String.localeCompare` to ensure correct locale-sensitive ordering, and add a unit test verifying the sort order. Do not change anything else.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "fix": {
+          "id": "tool_call_e9e49969-9265-4460-8f25-ab1b042d6f18",
+          "name": "tirion_fix",
+          "ok": true,
+          "content": {
+            "ran": true,
+            "ok": false,
+            "text": "",
+            "costUsd": 0,
+            "durationMs": 65,
+            "changedFiles": [
+              "M runs/night-shift.log",
+              "M test/fixtures/fake-tirion.mjs",
+              "?? .scannerwork/",
+              "?? coverage/",
+              "?? runs/51213286452-a/"
+            ],
+            "diff": "diff --git a/runs/night-shift.log b/runs/night-shift.log\nindex 4fff7b8..2a6e9ad 100644\n--- a/runs/night-shift.log\n+++ b/runs/night-shift.log\n@@ -133,3 +133,38 @@\n 2026-12-22T16:42:52.315Z 17:42 cycle.done cycle=1 minutes=0 status=succeeded\n 2026-12-22T16:42:52.315Z 17:42 cycle.sleep minutes=10\n 2026-12-22T16:52:48.290Z 17:52 run.end cycles=1 epoch=51112745960-a report=runs/51112745960-a/morning-report.md\n+2026-12-23T00:57:44.418Z 01:57 run.start cycle_minutes=30 epoch=51213286452-a host=runnervmee2he model=nvidia/nemotron-3.5-lightning:free node=v22.18.0 pid=3310 sonar=on until=2026-12-23T04:17:44.418Z\n+2026-12-23T00:57:44.979Z 01:57 watch.checked changed=false ok=true status=200 target=competitions\n+2026-12-23T00:57:45.164Z 01:57 watch.checked changed=false ok=true status=200 target=aiart\n+2026-12-23T00:57:45.672Z 01:57 watch.checked changed=false ok=false status=403 target=visa-pt\n+2026-12-23T00:57:45.923Z 01:57 watch.checked changed=false ok=false status=403 target=visa-es\n+2026-12-23T00:57:46.606Z 01:57 watch.checked changed=false ok=true status=200 target=repo\n+2026-12-23T00:57:46.607Z 01:57 cycle.start cycle=1\n+2026-12-23T00:57:47.115Z 01:57 sonar.scanned issues=2 ok=true skipped=false\n+2026-12-23T00:58:51.037Z 01:58 tirion.start issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Fix is a sort comparator using String.localeCompare with an added test proving alphabetical order; this matches the explicitly safe category for sort comparator fixes.\"}]}\n+2026-12-23T00:58:51.124Z 01:58 tirion.done files=5 issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Fix is a sort comparator using String.localeCompare with an added test proving alphabetical order; this matches the explicitly safe category for sort comparator fixes.\"}]} ok=false seconds=0 usd=0\n+2026-12-23T00:58:54.275Z 01:58 gate.issue_delta after=2 before=2\n+2026-12-23T00:58:54.276Z 01:58 gate.kept gate=OK issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Fix is a sort comparator using String.localeCompare with an added test proving alphabetical order; this matches the explicitly safe category for sort comparator fixes.\"}]} stash=- tests=true\n+2026-12-23T00:58:54.284Z 01:58 cycle.done cycle=1 minutes=1 status=succeeded\n+2026-12-23T00:58:54.284Z 01:58 cycle.sleep minutes=30\n+2026-12-23T01:28:54.840Z 02:28 watch.checked changed=false ok=true status=200 target=competitions\n+2026-12-23T01:28:55.017Z 02:28 watch.checked changed=false ok=true status=200 target=aiart\n+2026-12-23T01:28:55.522Z 02:28 watch.checked changed=false ok=false status=403 target=visa-pt\n+2026-12-23T01:28:55.622Z 02:28 watch.checked changed=false ok=false status=403 target=visa-es\n+2026-12-23T01:28:56.261Z 02:28 watch.checked changed=true ok=true status=200 target=repo\n+2026-12-23T01:28:56.262Z 02:28 cycle.start cycle=2\n+2026-12-23T01:28:56.886Z 02:28 sonar.scanned issues=2 ok=true skipped=false\n+2026-12-23T01:29:41.939Z 02:29 tirion.start issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe: sorting comparator fix using String.localeCompare, explicitly allowed per safe criteria; the fix adds a reliable alphabetical sort order and can be paired with a test proving the order, with no behavior change.\"}]}\n+2026-12-23T01:29:42.014Z 02:29 tirion.done files=5 issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe: sorting comparator fix using String.localeCompare, explicitly allowed per safe criteria; the fix adds a reliable alphabetical sort order and can be paired with a test proving the order, with no behavior change.\"}]} ok=false seconds=0 usd=0\n+2026-12-23T01:29:45.328Z 02:29 gate.issue_delta after=2 before=2\n+2026-12-23T01:29:45.329Z 02:29 gate.kept gate=OK issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe: sorting comparator fix using String.localeCompare, explicitly allowed per safe criteria; the fix adds a reliable alphabetical sort order and can be paired with a test proving the order, with no behavior change.\"}]} stash=- tests=true\n+2026-12-23T01:29:45.335Z 02:29 cycle.done cy",
+            "timedOut": false
+          },
+          "metadata": {
+            "durationMs": 76
+          }
+        },
+        "gate": {
+          "id": "tool_call_c8f4a8a8-57f0-4a8b-a5cc-4176691e6a24",
+          "name": "run_gate",
+          "ok": true,
+          "content": {
+            "kept": true,
+            "issueKey": "{\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe per criteria: this is a sort call with a comparator that ignores localeCompare. The fix adds a proper String.localeCompare-based comparator plus a test proving the sort order, which corrects a bug without changing application behaviour.\"}]}",
+            "testsOk": true,
+            "testsTail": "ctly the four hands it needs\n  ---\n  duration_ms: 3.023703\n  type: 'test'\n  ...\n# Subtest: without SonarQube the scan falls back to dependency updates instead of doing nothing\nok 17 - without SonarQube the scan falls back to dependency updates instead of doing nothing\n  ---\n  duration_ms: 344.562874\n  type: 'test'\n  ...\n# Subtest: tirion_fix refuses an empty instruction and never starts the coding agent\nok 18 - tirion_fix refuses an empty instruction and never starts the coding agent\n  ---\n  duration_ms: 1.595128\n  type: 'test'\n  ...\n# Subtest: watch_pages records its results in state\nok 19 - watch_pages records its results in state\n  ---\n  duration_ms: 1.235235\n  type: 'test'\n  ...\n1..19\n# tests 19\n# suites 0\n# pass 19\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2449.761772\n",
+            "gate": {
+              "checked": true,
+              "status": "OK",
+              "conditions": [
+                {
+                  "metric": "new_reliability_rating",
+                  "status": "OK",
+                  "actual": "1",
+                  "threshold": "1"
+                },
+                {
+                  "metric": "new_security_rating",
+                  "status": "OK",
+                  "actual": "1",
+                  "threshold": "1"
+                },
+                {
+                  "metric": "new_maintainability_rating",
+                  "status": "OK",
+                  "actual": "1",
+                  "threshold": "1"
+                },
+                {
+                  "metric": "new_coverage",
+                  "status": "OK",
+                  "actual": "40.0",
+                  "threshold": "80"
+                },
+                {
+                  "metric": "new_duplicated_lines_density",
+                  "status": "OK",
+                  "actual": "0.0",
+                  "threshold": "3"
+                },
+                {
+                  "metric": "new_security_hotspots_reviewed",
+                  "status": "OK",
+                  "actual": "100.0",
+                  "threshold": "100"
+                }
+              ]
+            },
+            "issueDelta": {
+              "before": 2,
+              "after": 2
+            },
+            "reverted": null
+          },
+          "metadata": {
+            "durationMs": 3392
+          }
+        },
+        "final": {
+          "kept": true,
+          "issueKey": "{\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe per criteria: this is a sort call with a comparator that ignores localeCompare. The fix adds a proper String.localeCompare-based comparator plus a test proving the sort order, which corrects a bug without changing application behaviour.\"}]}",
+          "testsOk": true,
+          "testsTail": "ctly the four hands it needs\n  ---\n  duration_ms: 3.023703\n  type: 'test'\n  ...\n# Subtest: without SonarQube the scan falls back to dependency updates instead of doing nothing\nok 17 - without SonarQube the scan falls back to dependency updates instead of doing nothing\n  ---\n  duration_ms: 344.562874\n  type: 'test'\n  ...\n# Subtest: tirion_fix refuses an empty instruction and never starts the coding agent\nok 18 - tirion_fix refuses an empty instruction and never starts the coding agent\n  ---\n  duration_ms: 1.595128\n  type: 'test'\n  ...\n# Subtest: watch_pages records its results in state\nok 19 - watch_pages records its results in state\n  ---\n  duration_ms: 1.235235\n  type: 'test'\n  ...\n1..19\n# tests 19\n# suites 0\n# pass 19\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2449.761772\n",
+          "gate": {
+            "checked": true,
+            "status": "OK",
+            "conditions": [
+              {
+                "metric": "new_reliability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_security_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_maintainability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_coverage",
+                "status": "OK",
+                "actual": "40.0",
+                "threshold": "80"
+              },
+              {
+                "metric": "new_duplicated_lines_density",
+                "status": "OK",
+                "actual": "0.0",
+                "threshold": "3"
+              },
+              {
+                "metric": "new_security_hotspots_reviewed",
+                "status": "OK",
+                "actual": "100.0",
+                "threshold": "100"
+              }
+            ]
+          },
+          "issueDelta": {
+            "before": 2,
+            "after": 2
+          },
+          "reverted": null
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-23T01:59:47.361Z",
+          "endedAt": "2026-12-23T01:59:47.362Z",
+          "input": {
+            "cycle": 3,
+            "startedAt": "2026-12-23T01:59:47.361Z"
+          },
+          "output": {
+            "cycle": 3,
+            "startedAt": "2026-12-23T01:59:47.361Z"
+          }
+        },
+        {
+          "nodeId": "scan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-23T01:59:47.362Z",
+          "endedAt": "2026-12-23T01:59:47.769Z",
+          "input": {
+            "cycle": 3,
+            "startedAt": "2026-12-23T01:59:47.361Z"
+          },
+          "output": {
+            "id": "tool_call_cec155de-fc0a-40d4-9ce8-ef10c7f116d9",
+            "name": "sonar_issues",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "total": 2,
+              "issues": [
+                {
+                  "key": "AaKfZTW3xf2QhHODmbzp",
+                  "rule": "javascript:S8786",
+                  "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                  "component": "night-shift-crew:src/chores/watch.mjs",
+                  "line": 21,
+                  "severity": "MAJOR",
+                  "type": "CODE_SMELL",
+                  "effort": "20min"
+                },
+                {
+                  "key": "AaKfZTXJxf2QhHODmbzq",
+                  "rule": "javascript:S2871",
+                  "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+                  "component": "night-shift-crew:src/log.mjs",
+                  "line": 25,
+                  "severity": "CRITICAL",
+                  "type": "BUG",
+                  "effort": "10min"
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 403
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_cec155de-fc0a-40d4-9ce8-ef10c7f116d9",
+            "name": "sonar_issues",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "total": 2,
+              "issues": [
+                {
+                  "key": "AaKfZTW3xf2QhHODmbzp",
+                  "rule": "javascript:S8786",
+                  "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                  "component": "night-shift-crew:src/chores/watch.mjs",
+                  "line": 21,
+                  "severity": "MAJOR",
+                  "type": "CODE_SMELL",
+                  "effort": "20min"
+                },
+                {
+                  "key": "AaKfZTXJxf2QhHODmbzq",
+                  "rule": "javascript:S2871",
+                  "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+                  "component": "night-shift-crew:src/log.mjs",
+                  "line": 25,
+                  "severity": "CRITICAL",
+                  "type": "BUG",
+                  "effort": "10min"
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 403
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "triage",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-23T01:59:47.769Z",
+          "endedAt": "2026-12-23T02:00:16.988Z",
+          "input": "Open SonarQube issues, as JSON: [{\"key\":\"AaKfZTW3xf2QhHODmbzp\",\"rule\":\"javascript:S8786\",\"message\":\"Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.\",\"component\":\"night-shift-crew:src/chores/watch.mjs\",\"line\":21,\"severity\":\"MAJOR\",\"type\":\"CODE_SMELL\",\"effort\":\"20min\"},{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"rule\":\"javascript:S2871\",\"message\":\"Provide a compare function that depends on \\\"String.localeCompare\\\", to reliably sort elements alphabetically.\",\"component\":\"night-shift-crew:src/log.mjs\",\"line\":25,\"severity\":\"CRITICAL\",\"type\":\"BUG\",\"effort\":\"10min\"}]",
+          "output": {
+            "id": "run_2335fe0b-0a18-4bc6-b955-c0b4a70e6332",
+            "agentId": "scout",
+            "sessionId": "session_81d9f449-441d-4fc3-9759-039cfcd5b638",
+            "traceId": "trace_9be24877-491b-41ce-8d54-503b78e27709",
+            "content": "{\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe per criteria: this is a sort call with a comparator that ignores localeCompare. The fix adds a proper String.localeCompare-based comparator plus a test proving the sort order, which corrects a bug without changing application behaviour.\"}]}",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_2335fe0b-0a18-4bc6-b955-c0b4a70e6332",
+          "runtimeTraceId": "trace_9be24877-491b-41ce-8d54-503b78e27709"
+        },
+        {
+          "nodeId": "instruct",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-23T02:00:16.989Z",
+          "endedAt": "2026-12-23T02:00:46.387Z",
+          "input": "The scout picked these issues: {\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe per criteria: this is a sort call with a comparator that ignores localeCompare. The fix adds a proper String.localeCompare-based comparator plus a test proving the sort order, which corrects a bug without changing application behaviour.\"}]}. Write the single instruction for Tirion.",
+          "output": {
+            "id": "run_d931e951-538e-4947-8e03-5736d059bd5a",
+            "agentId": "fixer",
+            "sessionId": "session_a0169bca-74f1-4474-91e0-816d8fffbd88",
+            "traceId": "trace_da010ff8-8589-4d25-b3cd-d6bfa60ba12f",
+            "content": "Replace the sort comparator in `SortUtil.java` with `String.localeCompare` to ensure correct locale-sensitive ordering, and add a unit test verifying the sort order. Do not change anything else.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_d931e951-538e-4947-8e03-5736d059bd5a",
+          "runtimeTraceId": "trace_da010ff8-8589-4d25-b3cd-d6bfa60ba12f"
+        },
+        {
+          "nodeId": "fix",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-23T02:00:46.389Z",
+          "endedAt": "2026-12-23T02:00:46.471Z",
+          "input": {
+            "id": "run_d931e951-538e-4947-8e03-5736d059bd5a",
+            "agentId": "fixer",
+            "sessionId": "session_a0169bca-74f1-4474-91e0-816d8fffbd88",
+            "traceId": "trace_da010ff8-8589-4d25-b3cd-d6bfa60ba12f",
+            "content": "Replace the sort comparator in `SortUtil.java` with `String.localeCompare` to ensure correct locale-sensitive ordering, and add a unit test verifying the sort order. Do not change anything else.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_e9e49969-9265-4460-8f25-ab1b042d6f18",
+            "name": "tirion_fix",
+            "ok": true,
+            "content": {
+              "ran": true,
+              "ok": false,
+              "text": "",
+              "costUsd": 0,
+              "durationMs": 65,
+              "changedFiles": [
+                "M runs/night-shift.log",
+                "M test/fixtures/fake-tirion.mjs",
+                "?? .scannerwork/",
+                "?? coverage/",
+                "?? runs/51213286452-a/"
+              ],
+              "diff": "diff --git a/runs/night-shift.log b/runs/night-shift.log\nindex 4fff7b8..2a6e9ad 100644\n--- a/runs/night-shift.log\n+++ b/runs/night-shift.log\n@@ -133,3 +133,38 @@\n 2026-12-22T16:42:52.315Z 17:42 cycle.done cycle=1 minutes=0 status=succeeded\n 2026-12-22T16:42:52.315Z 17:42 cycle.sleep minutes=10\n 2026-12-22T16:52:48.290Z 17:52 run.end cycles=1 epoch=51112745960-a report=runs/51112745960-a/morning-report.md\n+2026-12-23T00:57:44.418Z 01:57 run.start cycle_minutes=30 epoch=51213286452-a host=runnervmee2he model=nvidia/nemotron-3.5-lightning:free node=v22.18.0 pid=3310 sonar=on until=2026-12-23T04:17:44.418Z\n+2026-12-23T00:57:44.979Z 01:57 watch.checked changed=false ok=true status=200 target=competitions\n+2026-12-23T00:57:45.164Z 01:57 watch.checked changed=false ok=true status=200 target=aiart\n+2026-12-23T00:57:45.672Z 01:57 watch.checked changed=false ok=false status=403 target=visa-pt\n+2026-12-23T00:57:45.923Z 01:57 watch.checked changed=false ok=false status=403 target=visa-es\n+2026-12-23T00:57:46.606Z 01:57 watch.checked changed=false ok=true status=200 target=repo\n+2026-12-23T00:57:46.607Z 01:57 cycle.start cycle=1\n+2026-12-23T00:57:47.115Z 01:57 sonar.scanned issues=2 ok=true skipped=false\n+2026-12-23T00:58:51.037Z 01:58 tirion.start issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Fix is a sort comparator using String.localeCompare with an added test proving alphabetical order; this matches the explicitly safe category for sort comparator fixes.\"}]}\n+2026-12-23T00:58:51.124Z 01:58 tirion.done files=5 issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Fix is a sort comparator using String.localeCompare with an added test proving alphabetical order; this matches the explicitly safe category for sort comparator fixes.\"}]} ok=false seconds=0 usd=0\n+2026-12-23T00:58:54.275Z 01:58 gate.issue_delta after=2 before=2\n+2026-12-23T00:58:54.276Z 01:58 gate.kept gate=OK issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Fix is a sort comparator using String.localeCompare with an added test proving alphabetical order; this matches the explicitly safe category for sort comparator fixes.\"}]} stash=- tests=true\n+2026-12-23T00:58:54.284Z 01:58 cycle.done cycle=1 minutes=1 status=succeeded\n+2026-12-23T00:58:54.284Z 01:58 cycle.sleep minutes=30\n+2026-12-23T01:28:54.840Z 02:28 watch.checked changed=false ok=true status=200 target=competitions\n+2026-12-23T01:28:55.017Z 02:28 watch.checked changed=false ok=true status=200 target=aiart\n+2026-12-23T01:28:55.522Z 02:28 watch.checked changed=false ok=false status=403 target=visa-pt\n+2026-12-23T01:28:55.622Z 02:28 watch.checked changed=false ok=false status=403 target=visa-es\n+2026-12-23T01:28:56.261Z 02:28 watch.checked changed=true ok=true status=200 target=repo\n+2026-12-23T01:28:56.262Z 02:28 cycle.start cycle=2\n+2026-12-23T01:28:56.886Z 02:28 sonar.scanned issues=2 ok=true skipped=false\n+2026-12-23T01:29:41.939Z 02:29 tirion.start issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe: sorting comparator fix using String.localeCompare, explicitly allowed per safe criteria; the fix adds a reliable alphabetical sort order and can be paired with a test proving the order, with no behavior change.\"}]}\n+2026-12-23T01:29:42.014Z 02:29 tirion.done files=5 issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe: sorting comparator fix using String.localeCompare, explicitly allowed per safe criteria; the fix adds a reliable alphabetical sort order and can be paired with a test proving the order, with no behavior change.\"}]} ok=false seconds=0 usd=0\n+2026-12-23T01:29:45.328Z 02:29 gate.issue_delta after=2 before=2\n+2026-12-23T01:29:45.329Z 02:29 gate.kept gate=OK issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe: sorting comparator fix using String.localeCompare, explicitly allowed per safe criteria; the fix adds a reliable alphabetical sort order and can be paired with a test proving the order, with no behavior change.\"}]} stash=- tests=true\n+2026-12-23T01:29:45.335Z 02:29 cycle.done cy",
+              "timedOut": false
+            },
+            "metadata": {
+              "durationMs": 76
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_e9e49969-9265-4460-8f25-ab1b042d6f18",
+            "name": "tirion_fix",
+            "ok": true,
+            "content": {
+              "ran": true,
+              "ok": false,
+              "text": "",
+              "costUsd": 0,
+              "durationMs": 65,
+              "changedFiles": [
+                "M runs/night-shift.log",
+                "M test/fixtures/fake-tirion.mjs",
+                "?? .scannerwork/",
+                "?? coverage/",
+                "?? runs/51213286452-a/"
+              ],
+              "diff": "diff --git a/runs/night-shift.log b/runs/night-shift.log\nindex 4fff7b8..2a6e9ad 100644\n--- a/runs/night-shift.log\n+++ b/runs/night-shift.log\n@@ -133,3 +133,38 @@\n 2026-12-22T16:42:52.315Z 17:42 cycle.done cycle=1 minutes=0 status=succeeded\n 2026-12-22T16:42:52.315Z 17:42 cycle.sleep minutes=10\n 2026-12-22T16:52:48.290Z 17:52 run.end cycles=1 epoch=51112745960-a report=runs/51112745960-a/morning-report.md\n+2026-12-23T00:57:44.418Z 01:57 run.start cycle_minutes=30 epoch=51213286452-a host=runnervmee2he model=nvidia/nemotron-3.5-lightning:free node=v22.18.0 pid=3310 sonar=on until=2026-12-23T04:17:44.418Z\n+2026-12-23T00:57:44.979Z 01:57 watch.checked changed=false ok=true status=200 target=competitions\n+2026-12-23T00:57:45.164Z 01:57 watch.checked changed=false ok=true status=200 target=aiart\n+2026-12-23T00:57:45.672Z 01:57 watch.checked changed=false ok=false status=403 target=visa-pt\n+2026-12-23T00:57:45.923Z 01:57 watch.checked changed=false ok=false status=403 target=visa-es\n+2026-12-23T00:57:46.606Z 01:57 watch.checked changed=false ok=true status=200 target=repo\n+2026-12-23T00:57:46.607Z 01:57 cycle.start cycle=1\n+2026-12-23T00:57:47.115Z 01:57 sonar.scanned issues=2 ok=true skipped=false\n+2026-12-23T00:58:51.037Z 01:58 tirion.start issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Fix is a sort comparator using String.localeCompare with an added test proving alphabetical order; this matches the explicitly safe category for sort comparator fixes.\"}]}\n+2026-12-23T00:58:51.124Z 01:58 tirion.done files=5 issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Fix is a sort comparator using String.localeCompare with an added test proving alphabetical order; this matches the explicitly safe category for sort comparator fixes.\"}]} ok=false seconds=0 usd=0\n+2026-12-23T00:58:54.275Z 01:58 gate.issue_delta after=2 before=2\n+2026-12-23T00:58:54.276Z 01:58 gate.kept gate=OK issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Fix is a sort comparator using String.localeCompare with an added test proving alphabetical order; this matches the explicitly safe category for sort comparator fixes.\"}]} stash=- tests=true\n+2026-12-23T00:58:54.284Z 01:58 cycle.done cycle=1 minutes=1 status=succeeded\n+2026-12-23T00:58:54.284Z 01:58 cycle.sleep minutes=30\n+2026-12-23T01:28:54.840Z 02:28 watch.checked changed=false ok=true status=200 target=competitions\n+2026-12-23T01:28:55.017Z 02:28 watch.checked changed=false ok=true status=200 target=aiart\n+2026-12-23T01:28:55.522Z 02:28 watch.checked changed=false ok=false status=403 target=visa-pt\n+2026-12-23T01:28:55.622Z 02:28 watch.checked changed=false ok=false status=403 target=visa-es\n+2026-12-23T01:28:56.261Z 02:28 watch.checked changed=true ok=true status=200 target=repo\n+2026-12-23T01:28:56.262Z 02:28 cycle.start cycle=2\n+2026-12-23T01:28:56.886Z 02:28 sonar.scanned issues=2 ok=true skipped=false\n+2026-12-23T01:29:41.939Z 02:29 tirion.start issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe: sorting comparator fix using String.localeCompare, explicitly allowed per safe criteria; the fix adds a reliable alphabetical sort order and can be paired with a test proving the order, with no behavior change.\"}]}\n+2026-12-23T01:29:42.014Z 02:29 tirion.done files=5 issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe: sorting comparator fix using String.localeCompare, explicitly allowed per safe criteria; the fix adds a reliable alphabetical sort order and can be paired with a test proving the order, with no behavior change.\"}]} ok=false seconds=0 usd=0\n+2026-12-23T01:29:45.328Z 02:29 gate.issue_delta after=2 before=2\n+2026-12-23T01:29:45.329Z 02:29 gate.kept gate=OK issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe: sorting comparator fix using String.localeCompare, explicitly allowed per safe criteria; the fix adds a reliable alphabetical sort order and can be paired with a test proving the order, with no behavior change.\"}]} stash=- tests=true\n+2026-12-23T01:29:45.335Z 02:29 cycle.done cy",
+              "timedOut": false
+            },
+            "metadata": {
+              "durationMs": 76
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "gate",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-23T02:00:46.472Z",
+          "endedAt": "2026-12-23T02:00:49.869Z",
+          "input": {
+            "id": "tool_call_e9e49969-9265-4460-8f25-ab1b042d6f18",
+            "name": "tirion_fix",
+            "ok": true,
+            "content": {
+              "ran": true,
+              "ok": false,
+              "text": "",
+              "costUsd": 0,
+              "durationMs": 65,
+              "changedFiles": [
+                "M runs/night-shift.log",
+                "M test/fixtures/fake-tirion.mjs",
+                "?? .scannerwork/",
+                "?? coverage/",
+                "?? runs/51213286452-a/"
+              ],
+              "diff": "diff --git a/runs/night-shift.log b/runs/night-shift.log\nindex 4fff7b8..2a6e9ad 100644\n--- a/runs/night-shift.log\n+++ b/runs/night-shift.log\n@@ -133,3 +133,38 @@\n 2026-12-22T16:42:52.315Z 17:42 cycle.done cycle=1 minutes=0 status=succeeded\n 2026-12-22T16:42:52.315Z 17:42 cycle.sleep minutes=10\n 2026-12-22T16:52:48.290Z 17:52 run.end cycles=1 epoch=51112745960-a report=runs/51112745960-a/morning-report.md\n+2026-12-23T00:57:44.418Z 01:57 run.start cycle_minutes=30 epoch=51213286452-a host=runnervmee2he model=nvidia/nemotron-3.5-lightning:free node=v22.18.0 pid=3310 sonar=on until=2026-12-23T04:17:44.418Z\n+2026-12-23T00:57:44.979Z 01:57 watch.checked changed=false ok=true status=200 target=competitions\n+2026-12-23T00:57:45.164Z 01:57 watch.checked changed=false ok=true status=200 target=aiart\n+2026-12-23T00:57:45.672Z 01:57 watch.checked changed=false ok=false status=403 target=visa-pt\n+2026-12-23T00:57:45.923Z 01:57 watch.checked changed=false ok=false status=403 target=visa-es\n+2026-12-23T00:57:46.606Z 01:57 watch.checked changed=false ok=true status=200 target=repo\n+2026-12-23T00:57:46.607Z 01:57 cycle.start cycle=1\n+2026-12-23T00:57:47.115Z 01:57 sonar.scanned issues=2 ok=true skipped=false\n+2026-12-23T00:58:51.037Z 01:58 tirion.start issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Fix is a sort comparator using String.localeCompare with an added test proving alphabetical order; this matches the explicitly safe category for sort comparator fixes.\"}]}\n+2026-12-23T00:58:51.124Z 01:58 tirion.done files=5 issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Fix is a sort comparator using String.localeCompare with an added test proving alphabetical order; this matches the explicitly safe category for sort comparator fixes.\"}]} ok=false seconds=0 usd=0\n+2026-12-23T00:58:54.275Z 01:58 gate.issue_delta after=2 before=2\n+2026-12-23T00:58:54.276Z 01:58 gate.kept gate=OK issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Fix is a sort comparator using String.localeCompare with an added test proving alphabetical order; this matches the explicitly safe category for sort comparator fixes.\"}]} stash=- tests=true\n+2026-12-23T00:58:54.284Z 01:58 cycle.done cycle=1 minutes=1 status=succeeded\n+2026-12-23T00:58:54.284Z 01:58 cycle.sleep minutes=30\n+2026-12-23T01:28:54.840Z 02:28 watch.checked changed=false ok=true status=200 target=competitions\n+2026-12-23T01:28:55.017Z 02:28 watch.checked changed=false ok=true status=200 target=aiart\n+2026-12-23T01:28:55.522Z 02:28 watch.checked changed=false ok=false status=403 target=visa-pt\n+2026-12-23T01:28:55.622Z 02:28 watch.checked changed=false ok=false status=403 target=visa-es\n+2026-12-23T01:28:56.261Z 02:28 watch.checked changed=true ok=true status=200 target=repo\n+2026-12-23T01:28:56.262Z 02:28 cycle.start cycle=2\n+2026-12-23T01:28:56.886Z 02:28 sonar.scanned issues=2 ok=true skipped=false\n+2026-12-23T01:29:41.939Z 02:29 tirion.start issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe: sorting comparator fix using String.localeCompare, explicitly allowed per safe criteria; the fix adds a reliable alphabetical sort order and can be paired with a test proving the order, with no behavior change.\"}]}\n+2026-12-23T01:29:42.014Z 02:29 tirion.done files=5 issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe: sorting comparator fix using String.localeCompare, explicitly allowed per safe criteria; the fix adds a reliable alphabetical sort order and can be paired with a test proving the order, with no behavior change.\"}]} ok=false seconds=0 usd=0\n+2026-12-23T01:29:45.328Z 02:29 gate.issue_delta after=2 before=2\n+2026-12-23T01:29:45.329Z 02:29 gate.kept gate=OK issue={\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe: sorting comparator fix using String.localeCompare, explicitly allowed per safe criteria; the fix adds a reliable alphabetical sort order and can be paired with a test proving the order, with no behavior change.\"}]} stash=- tests=true\n+2026-12-23T01:29:45.335Z 02:29 cycle.done cy",
+              "timedOut": false
+            },
+            "metadata": {
+              "durationMs": 76
+            }
+          },
+          "output": {
+            "id": "tool_call_c8f4a8a8-57f0-4a8b-a5cc-4176691e6a24",
+            "name": "run_gate",
+            "ok": true,
+            "content": {
+              "kept": true,
+              "issueKey": "{\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe per criteria: this is a sort call with a comparator that ignores localeCompare. The fix adds a proper String.localeCompare-based comparator plus a test proving the sort order, which corrects a bug without changing application behaviour.\"}]}",
+              "testsOk": true,
+              "testsTail": "ctly the four hands it needs\n  ---\n  duration_ms: 3.023703\n  type: 'test'\n  ...\n# Subtest: without SonarQube the scan falls back to dependency updates instead of doing nothing\nok 17 - without SonarQube the scan falls back to dependency updates instead of doing nothing\n  ---\n  duration_ms: 344.562874\n  type: 'test'\n  ...\n# Subtest: tirion_fix refuses an empty instruction and never starts the coding agent\nok 18 - tirion_fix refuses an empty instruction and never starts the coding agent\n  ---\n  duration_ms: 1.595128\n  type: 'test'\n  ...\n# Subtest: watch_pages records its results in state\nok 19 - watch_pages records its results in state\n  ---\n  duration_ms: 1.235235\n  type: 'test'\n  ...\n1..19\n# tests 19\n# suites 0\n# pass 19\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2449.761772\n",
+              "gate": {
+                "checked": true,
+                "status": "OK",
+                "conditions": [
+                  {
+                    "metric": "new_reliability_rating",
+                    "status": "OK",
+                    "actual": "1",
+                    "threshold": "1"
+                  },
+                  {
+                    "metric": "new_security_rating",
+                    "status": "OK",
+                    "actual": "1",
+                    "threshold": "1"
+                  },
+                  {
+                    "metric": "new_maintainability_rating",
+                    "status": "OK",
+                    "actual": "1",
+                    "threshold": "1"
+                  },
+                  {
+                    "metric": "new_coverage",
+                    "status": "OK",
+                    "actual": "40.0",
+                    "threshold": "80"
+                  },
+                  {
+                    "metric": "new_duplicated_lines_density",
+                    "status": "OK",
+                    "actual": "0.0",
+                    "threshold": "3"
+                  },
+                  {
+                    "metric": "new_security_hotspots_reviewed",
+                    "status": "OK",
+                    "actual": "100.0",
+                    "threshold": "100"
+                  }
+                ]
+              },
+              "issueDelta": {
+                "before": 2,
+                "after": 2
+              },
+              "reverted": null
+            },
+            "metadata": {
+              "durationMs": 3392
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_c8f4a8a8-57f0-4a8b-a5cc-4176691e6a24",
+            "name": "run_gate",
+            "ok": true,
+            "content": {
+              "kept": true,
+              "issueKey": "{\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe per criteria: this is a sort call with a comparator that ignores localeCompare. The fix adds a proper String.localeCompare-based comparator plus a test proving the sort order, which corrects a bug without changing application behaviour.\"}]}",
+              "testsOk": true,
+              "testsTail": "ctly the four hands it needs\n  ---\n  duration_ms: 3.023703\n  type: 'test'\n  ...\n# Subtest: without SonarQube the scan falls back to dependency updates instead of doing nothing\nok 17 - without SonarQube the scan falls back to dependency updates instead of doing nothing\n  ---\n  duration_ms: 344.562874\n  type: 'test'\n  ...\n# Subtest: tirion_fix refuses an empty instruction and never starts the coding agent\nok 18 - tirion_fix refuses an empty instruction and never starts the coding agent\n  ---\n  duration_ms: 1.595128\n  type: 'test'\n  ...\n# Subtest: watch_pages records its results in state\nok 19 - watch_pages records its results in state\n  ---\n  duration_ms: 1.235235\n  type: 'test'\n  ...\n1..19\n# tests 19\n# suites 0\n# pass 19\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2449.761772\n",
+              "gate": {
+                "checked": true,
+                "status": "OK",
+                "conditions": [
+                  {
+                    "metric": "new_reliability_rating",
+                    "status": "OK",
+                    "actual": "1",
+                    "threshold": "1"
+                  },
+                  {
+                    "metric": "new_security_rating",
+                    "status": "OK",
+                    "actual": "1",
+                    "threshold": "1"
+                  },
+                  {
+                    "metric": "new_maintainability_rating",
+                    "status": "OK",
+                    "actual": "1",
+                    "threshold": "1"
+                  },
+                  {
+                    "metric": "new_coverage",
+                    "status": "OK",
+                    "actual": "40.0",
+                    "threshold": "80"
+                  },
+                  {
+                    "metric": "new_duplicated_lines_density",
+                    "status": "OK",
+                    "actual": "0.0",
+                    "threshold": "3"
+                  },
+                  {
+                    "metric": "new_security_hotspots_reviewed",
+                    "status": "OK",
+                    "actual": "100.0",
+                    "threshold": "100"
+                  }
+                ]
+              },
+              "issueDelta": {
+                "before": 2,
+                "after": 2
+              },
+              "reverted": null
+            },
+            "metadata": {
+              "durationMs": 3392
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-23T02:00:49.870Z",
+          "endedAt": "2026-12-23T02:00:49.870Z",
+          "input": {
+            "kept": true,
+            "issueKey": "{\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe per criteria: this is a sort call with a comparator that ignores localeCompare. The fix adds a proper String.localeCompare-based comparator plus a test proving the sort order, which corrects a bug without changing application behaviour.\"}]}",
+            "testsOk": true,
+            "testsTail": "ctly the four hands it needs\n  ---\n  duration_ms: 3.023703\n  type: 'test'\n  ...\n# Subtest: without SonarQube the scan falls back to dependency updates instead of doing nothing\nok 17 - without SonarQube the scan falls back to dependency updates instead of doing nothing\n  ---\n  duration_ms: 344.562874\n  type: 'test'\n  ...\n# Subtest: tirion_fix refuses an empty instruction and never starts the coding agent\nok 18 - tirion_fix refuses an empty instruction and never starts the coding agent\n  ---\n  duration_ms: 1.595128\n  type: 'test'\n  ...\n# Subtest: watch_pages records its results in state\nok 19 - watch_pages records its results in state\n  ---\n  duration_ms: 1.235235\n  type: 'test'\n  ...\n1..19\n# tests 19\n# suites 0\n# pass 19\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2449.761772\n",
+            "gate": {
+              "checked": true,
+              "status": "OK",
+              "conditions": [
+                {
+                  "metric": "new_reliability_rating",
+                  "status": "OK",
+                  "actual": "1",
+                  "threshold": "1"
+                },
+                {
+                  "metric": "new_security_rating",
+                  "status": "OK",
+                  "actual": "1",
+                  "threshold": "1"
+                },
+                {
+                  "metric": "new_maintainability_rating",
+                  "status": "OK",
+                  "actual": "1",
+                  "threshold": "1"
+                },
+                {
+                  "metric": "new_coverage",
+                  "status": "OK",
+                  "actual": "40.0",
+                  "threshold": "80"
+                },
+                {
+                  "metric": "new_duplicated_lines_density",
+                  "status": "OK",
+                  "actual": "0.0",
+                  "threshold": "3"
+                },
+                {
+                  "metric": "new_security_hotspots_reviewed",
+                  "status": "OK",
+                  "actual": "100.0",
+                  "threshold": "100"
+                }
+              ]
+            },
+            "issueDelta": {
+              "before": 2,
+              "after": 2
+            },
+            "reverted": null
+          },
+          "output": {
+            "kept": true,
+            "issueKey": "{\"picks\":[{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"why\":\"Safe per criteria: this is a sort call with a comparator that ignores localeCompare. The fix adds a proper String.localeCompare-based comparator plus a test proving the sort order, which corrects a bug without changing application behaviour.\"}]}",
+            "testsOk": true,
+            "testsTail": "ctly the four hands it needs\n  ---\n  duration_ms: 3.023703\n  type: 'test'\n  ...\n# Subtest: without SonarQube the scan falls back to dependency updates instead of doing nothing\nok 17 - without SonarQube the scan falls back to dependency updates instead of doing nothing\n  ---\n  duration_ms: 344.562874\n  type: 'test'\n  ...\n# Subtest: tirion_fix refuses an empty instruction and never starts the coding agent\nok 18 - tirion_fix refuses an empty instruction and never starts the coding agent\n  ---\n  duration_ms: 1.595128\n  type: 'test'\n  ...\n# Subtest: watch_pages records its results in state\nok 19 - watch_pages records its results in state\n  ---\n  duration_ms: 1.235235\n  type: 'test'\n  ...\n1..19\n# tests 19\n# suites 0\n# pass 19\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2449.761772\n",
+            "gate": {
+              "checked": true,
+              "status": "OK",
+              "conditions": [
+                {
+                  "metric": "new_reliability_rating",
+                  "status": "OK",
+                  "actual": "1",
+                  "threshold": "1"
+                },
+                {
+                  "metric": "new_security_rating",
+                  "status": "OK",
+                  "actual": "1",
+                  "threshold": "1"
+                },
+                {
+                  "metric": "new_maintainability_rating",
+                  "status": "OK",
+                  "actual": "1",
+                  "threshold": "1"
+                },
+                {
+                  "metric": "new_coverage",
+                  "status": "OK",
+                  "actual": "40.0",
+                  "threshold": "80"
+                },
+                {
+                  "metric": "new_duplicated_lines_density",
+                  "status": "OK",
+                  "actual": "0.0",
+                  "threshold": "3"
+                },
+                {
+                  "metric": "new_security_hotspots_reviewed",
+                  "status": "OK",
+                  "actual": "100.0",
+                  "threshold": "100"
+                }
+              ]
+            },
+            "issueDelta": {
+              "before": 2,
+              "after": 2
+            },
+            "reverted": null
+          }
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_3a16b24d-7797-4227-8743-737b6f8771f5"
+    },
+    "graphFingerprint": "2cee73a5f380aef1479a2cc693c73e3fdd3bbd99d550a7313bd0256af340f5ba"
+  },
+  "savedAt": "2026-12-23T02:00:49.872Z"
+}
