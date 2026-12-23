@@ -88,6 +88,11 @@ jobs:
           npm i -g @future-agi/omega
           curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh
           export PATH="$HOME/.local/bin:$PATH"
+          # Tirion needs a provider profile on the runner: without this record it refuses to start
+          # and the fixer silently changes nothing all night (run 51213286452).
+          mkdir -p "$HOME/.tirion/config"
+          printf '%s\n' '[provider_profiles.openrouter.authentication.primary]' 'source = "environment"' 'name = "OPENROUTER_API_KEY"' > "$HOME/.tirion/config/user-settings.toml"
+          tirion config dump | grep -q '^\[provider_profiles.openrouter.authentication.primary\]' || { echo "::error::Tirion has no openrouter provider profile, so the fixer cannot start."; exit 1; }
           node src/run.mjs --minutes ${{ github.event.inputs.minutes || 200 }} --cycle-minutes 30 || true
       - name: Coverage report
         if: always()
@@ -187,6 +192,11 @@ jobs:
           npm i -g @future-agi/omega
           curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh
           export PATH="$HOME/.local/bin:$PATH"
+          # Tirion needs a provider profile on the runner: without this record it refuses to start
+          # and the fixer silently changes nothing all night (run 51213286452).
+          mkdir -p "$HOME/.tirion/config"
+          printf '%s\n' '[provider_profiles.openrouter.authentication.primary]' 'source = "environment"' 'name = "OPENROUTER_API_KEY"' > "$HOME/.tirion/config/user-settings.toml"
+          tirion config dump | grep -q '^\[provider_profiles.openrouter.authentication.primary\]' || { echo "::error::Tirion has no openrouter provider profile, so the fixer cannot start."; exit 1; }
           node src/run.mjs --minutes 200 --cycle-minutes 30 || true
       - name: Coverage report
         if: always()
