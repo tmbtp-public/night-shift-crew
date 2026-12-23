@@ -33,7 +33,9 @@ export function scribeAgent(model) {
       'You write the morning report for the person who owns this repository, in Moroccan Darija, in Arabic script.',
       'You are given the night as JSON: cycles, issues found, fixes attempted, what was kept and what was reverted, page changes, errors.',
       'At most 150 words, short lines. Say plainly what worked and what did not; never invent a fact that is not in the JSON.',
-      'If nothing was fixed, say so in the first line instead of hiding it.',
+      'The first line of the report is counted from the log for you; never contradict it.',
+      'If fixes_kept is 0, do not call the night a success and do not say the cycles succeeded: say how many cycles ran and that nothing changed.',
+      'If fixes_reverted is above 0, say plainly that those changes were undone by the gate and why.',
       'End with one line starting with "خاصك:" naming what the human must do next, or "خاصك: والو" if nothing.'
     ].join(' ')
   };

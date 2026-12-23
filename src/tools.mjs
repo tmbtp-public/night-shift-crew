@@ -8,6 +8,12 @@ import { listOutdated } from './chores/deps.mjs';
 
 const looksEmpty = (text) => !text || /^\s*(none|nothing|no issues|\[\s*\])\s*$/i.test(String(text).trim());
 
+/**
+ * The crew writes its own log into runs/, which git tracks, so a dirty tree there proves nothing.
+ * Only a change outside runs/ counts as the fixer having touched the code.
+ */
+const worktreeChanges = async (cwd) => (await gitChangedFiles({ cwd })).filter((line) => !/(^|\s)"?runs\//.test(line));
+
 /** The crew's hands: plain JSON in, plain JSON out, never a thrown exception past a tool. */
 export function createTools({ config, logger, state, epochDir, model, fetchImpl = fetch, spawnImpl }) {
   const counters = { sonar_issues: 0, tirion_fix: 0, run_gate: 0, watch_pages: 0 };
@@ -56,7 +62,7 @@ export function createTools({ config, logger, state, epochDir, model, fetchImpl 
       const logFile = join(epochDir, 'tirion', `fix-${counters.tirion_fix}.jsonl`);
       logger.line('tirion.start', { issue: issueKey || 'none' });
       const result = await runTirion({ prompt: instruction, cwd: config.root, config, logFile, spawnImpl });
-      const changedFiles = await gitChangedFiles({ cwd: config.root });
+      const changedFiles = await worktreeChanges(config.root);
       const diff = await gitDiff({ cwd: config.root });
       logger.line('tirion.done', { issue: issueKey || 'none', ok: result.ok, files: changedFiles.length, seconds: Math.round(result.durationMs / 1000), usd: result.costUsd });
       return { ran: true, ok: result.ok, text: result.text, costUsd: result.costUsd, durationMs: result.durationMs, changedFiles, diff, timedOut: result.timedOut };
@@ -69,6 +75,8 @@ export function createTools({ config, logger, state, epochDir, model, fetchImpl 
     inputSchema: { issueKey: 'string' },
     execute: async ({ issueKey = '' } = {}) => {
       counters.run_gate += 1;
+      // Did anything change at all? A gate that "keeps" an empty tree has judged nothing.
+      const changed = (await worktreeChanges(config.root)).length > 0;
       const tests = await runTests({ cwd: config.root });
       const gate = await checkGate({ config, fetchImpl });
       const gateOk = !gate.checked || gate.status === 'OK';
@@ -86,9 +94,14 @@ export function createTools({ config, logger, state, epochDir, model, fetchImpl 
         }
       }
       const reverted = kept ? null : await revertWorktree({ cwd: config.root });
-      logger.line(kept ? 'gate.kept' : 'gate.reverted', { issue: issueKey || 'none', tests: tests.ok, gate: gate.status, stash: reverted?.ok ?? '-' });
+      if (!changed) {
+        // Nothing was changed, so nothing was kept: say that instead of logging a keep that never happened.
+        logger.line('gate.nothing', { issue: issueKey || 'none', tests: tests.ok, gate: gate.status });
+      } else {
+        logger.line(kept ? 'gate.kept' : 'gate.reverted', { issue: issueKey || 'none', tests: tests.ok, gate: gate.status, stash: reverted?.ok ?? '-' });
+      }
       return {
-        kept, issueKey, testsOk: tests.ok, testsTail: tests.output.slice(-800),
+        kept, changed, issueKey, testsOk: tests.ok, testsTail: tests.output.slice(-800),
         gate: { checked: gate.checked, status: gate.status, conditions: gate.conditions, error: gate.error },
         issueDelta, reverted: reverted?.ok ?? null
       };

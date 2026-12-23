@@ -117,12 +117,16 @@ async function main() {
           cycleLogger.line('cycle.start', {});
           result = await runner.run(workflow, { input: { cycle, startedAt: new Date().toISOString() } });
         }
-        const facts = { cycle, status: result.status, output: result.output ?? null, minutes: Math.round((Date.now() - started) / 60000) };
+        // A cycle that changed nothing is not a success, whatever the workflow runtime called it.
+        const gateOutput = result.output && typeof result.output === 'object' ? result.output : {};
+        const changed = typeof gateOutput.changed === 'boolean' ? gateOutput.changed : null;
+        const status = changed === false ? 'no-change' : result.status;
+        const facts = { cycle, status, changed, output: result.output ?? null, minutes: Math.round((Date.now() - started) / 60000) };
         const history = state.get('cycles', []);
         history.push(facts);
         state.set('cycles', history);
         state.markCycleDone(cycle);
-        cycleLogger.line('cycle.done', { status: result.status, minutes: facts.minutes });
+        cycleLogger.line('cycle.done', { status, changed, minutes: facts.minutes });
       } catch (error) {
         cycleLogger.line('cycle.failed', { error: error?.message ?? String(error) });
         state.markCycleDone(cycle);
@@ -138,10 +142,18 @@ async function main() {
     }
   }
 
+  // Count the whole night, not the last forty log lines: a long night must not undercount its fixes.
+  const lines = logger.readEvents().filter((e) => e.kind === 'line');
+  const countOf = (kind) => lines.filter((e) => e.text === kind).length;
+  const kept = countOf('gate.kept');
+  const reverted = countOf('gate.reverted');
+  const unchanged = countOf('gate.nothing');
+  const cyclesRun = state.get('cycles', []).length;
   const facts = {
     epoch, cycles: state.get('cycles', []), watch: state.get('watch', []),
+    counts: { cycles: cyclesRun, fixes_kept: kept, fixes_reverted: reverted, cycles_with_no_change: unchanged },
     sonar: config.sonar.enabled ? 'configured' : 'not configured',
-    events: logger.readEvents().filter((e) => e.kind === 'line').slice(-40).map((e) => ({ ts: e.ts, text: e.text }))
+    events: lines.slice(-40).map((e) => ({ ts: e.ts, text: e.text }))
   };
   let report = '';
   try {
@@ -157,8 +169,6 @@ async function main() {
   if (!report.trim()) {
     // A model that is down must not cost the human the facts: fall back to a plain, honest summary.
     const cycles = facts.cycles.length;
-    const kept = facts.events.filter((e) => e.text === 'gate.kept').length;
-    const reverted = facts.events.filter((e) => e.text === 'gate.reverted').length;
     const changed = facts.watch.filter((w) => w.changed).map((w) => w.id);
     report = [
       'تقرير ماشي مكتوب بالذكاء الاصطناعي، هاد الليل:',
@@ -170,8 +180,12 @@ async function main() {
       'خاصك: شوف السجل ف runs/'
     ].join('\n');
   }
-  const startEvent = logger.readEvents().find((e) => e.text === 'run.start');
-  const body = `# تقرير الليل — ${epoch}\n\n${report.trim()}\n\n---\nمن ${startEvent?.ts ?? '?'} إلى ${new Date().toISOString()}\nالسجل: runs/${epoch}/events.jsonl و runs/night-shift.log\n`;
+  // The first line is counted from the log, not written by the model, so a night with no fixes says so.
+  const headline = kept === 0
+    ? `هاد الليل ما تبدل والو: ${cyclesRun} دورات، 0 إصلاحات بقات، ${reverted} ترجعو.`
+    : `هاد الليل: ${kept} إصلاحات بقات، ${reverted} ترجعو، ${cyclesRun} دورات.`;
+  const startEvent = lines.find((e) => e.text === 'run.start');
+  const body = `# تقرير الليل — ${epoch}\n\n${headline}\n\n${report.trim()}\n\n---\nمن ${startEvent?.ts ?? '?'} إلى ${new Date().toISOString()}\nالسجل: runs/${epoch}/events.jsonl و runs/night-shift.log\n`;
   writeFileSync(join(epochDir, 'morning-report.md'), body);
   copyFileSync(join(epochDir, 'morning-report.md'), join(runsDir, 'morning-report.md'));
   logger.line('run.end', { epoch, cycles: state.load().cyclesDone.length, report: `runs/${epoch}/morning-report.md` });
