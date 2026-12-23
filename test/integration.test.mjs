@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { chmodSync, mkdtempSync, writeFileSync, existsSync } from 'node:fs';
+import { chmodSync, mkdtempSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, spawn } from 'node:child_process';
@@ -84,5 +84,28 @@ test('scan, fix and gate work together, and the gate reads SonarQube again after
   assert.equal(gate.testsOk, true);
   assert.equal(gate.gate.status, 'OK');
   assert.equal(gate.kept, true);
+  assert.equal(gate.changed, true, 'the fixer touched the tree, so the gate had something real to judge');
   assert.deepEqual(gate.issueDelta, { before: 2, after: 1 }, 'the crew re-reads SonarQube and sees the issue count move');
+});
+
+test('a gate on an unchanged tree says nothing was kept, and the runs/ log does not count as a change', async () => {
+  const dir = repo();
+  const logger = createLogger({ runsDir: join(dir, 'runs'), epoch: 'e' });
+  const state = createState({ runsDir: join(dir, 'runs'), epoch: 'e' });
+  const config = {
+    root: dir,
+    runsDir: join(dir, 'runs'),
+    tirion: { bin: process.execPath, provider: 'test', model: 'test' },
+    sonar: { host: 'https://sonar.example', token: 't', projectKey: 'p', enabled: false },
+    watchTargets: [],
+    cycleMinutes: 1,
+    runUntil: '08:00'
+  };
+  const { tools } = createTools({ config, logger, state, epochDir: join(dir, 'runs', 'e'), model: null });
+
+  const gate = await tools.find((t) => t.name === 'run_gate').execute({ issueKey: 'AZ-1' });
+  assert.equal(gate.changed, false, 'an untouched tree is not a change');
+  const log = readFileSync(join(dir, 'runs', 'night-shift.log'), 'utf8');
+  assert.match(log, /gate\.nothing/, 'the log says nothing was kept');
+  assert.doesNotMatch(log, /gate\.kept/, 'a keep that never happened is not logged');
 });
