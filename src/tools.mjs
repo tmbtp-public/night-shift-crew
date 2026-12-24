@@ -2,20 +2,22 @@ import { join } from 'node:path';
 import { tool } from '@future-agi/omega-core';
 import { listIssues } from './chores/sonar.mjs';
 import { gitChangedFiles, gitDiff, runTirion } from './chores/tirion.mjs';
-import { checkGate, revertWorktree, runTests } from './chores/gate.mjs';
+import { checkFix, revertWorktree, runTests } from './chores/gate.mjs';
 import { checkTargets } from './chores/watch.mjs';
 import { listOutdated } from './chores/deps.mjs';
 
 const looksEmpty = (text) => !text || /^\s*(none|nothing|no issues|\[\s*\])\s*$/i.test(String(text).trim());
 
 /**
- * The crew writes its own log into runs/, which git tracks, so a dirty tree there proves nothing.
- * Only a change outside runs/ counts as the fixer having touched the code.
+ * The crew writes its own log into runs/ and the tooling drops build output (.scannerwork/ from
+ * the Sonar scanner, coverage/ from the coverage step), so a dirty tree there proves nothing.
+ * Only a change outside those counts as the fixer having touched the code.
  */
-const worktreeChanges = async (cwd) => (await gitChangedFiles({ cwd })).filter((line) => !/(^|\s)"?runs\//.test(line));
+const BUILD_NOISE = /(^|\s)"?(runs|\.scannerwork|coverage|node_modules)\//;
+const worktreeChanges = async (cwd) => (await gitChangedFiles({ cwd })).filter((line) => !BUILD_NOISE.test(line));
 
 /** The crew's hands: plain JSON in, plain JSON out, never a thrown exception past a tool. */
-export function createTools({ config, logger, state, epochDir, model, fetchImpl = fetch, spawnImpl }) {
+export function createTools({ config, logger, state, epochDir, model, budget, fetchImpl = fetch, spawnImpl, scannerBin }) {
   const counters = { sonar_issues: 0, tirion_fix: 0, run_gate: 0, watch_pages: 0 };
 
   const sonarIssues = tool({
@@ -56,9 +58,16 @@ export function createTools({ config, logger, state, epochDir, model, fetchImpl 
     execute: async ({ instruction = '', issueKey = '' } = {}) => {
       counters.tirion_fix += 1;
       if (looksEmpty(instruction)) {
-        logger.line('tirion.skipped', { issue: issueKey || 'none' });
+        logger.line('tirion.skipped', { issue: issueKey || 'none', reason: 'nothing-safe' });
         return { ran: false, skipped: true, reason: 'nothing safe to fix this cycle' };
       }
+      // One Tirion run can spend most of the free model allowance for the whole day, so the night
+      // decides how many it can afford before the coding agent starts, not after.
+      if (budget && !budget.canRunTirion()) {
+        logger.line('tirion.skipped', { issue: issueKey || 'none', reason: 'night-budget' });
+        return { ran: false, skipped: true, reason: 'the night has no Tirion run left in its budget' };
+      }
+      budget?.spendTirion();
       const logFile = join(epochDir, 'tirion', `fix-${counters.tirion_fix}.jsonl`);
       logger.line('tirion.start', { issue: issueKey || 'none' });
       const result = await runTirion({ prompt: instruction, cwd: config.root, config, logFile, spawnImpl });
@@ -71,39 +80,33 @@ export function createTools({ config, logger, state, epochDir, model, fetchImpl 
 
   const runGate = tool({
     name: 'run_gate',
-    description: 'Run the tests and the SonarQube quality gate on the change; stash the work when either fails.',
+    description: 'Run the tests and check that the issue the crew set out to fix is closed; stash the work when either fails.',
     inputSchema: { issueKey: 'string' },
     execute: async ({ issueKey = '' } = {}) => {
       counters.run_gate += 1;
       // Did anything change at all? A gate that "keeps" an empty tree has judged nothing.
       const changed = (await worktreeChanges(config.root)).length > 0;
       const tests = await runTests({ cwd: config.root });
-      const gate = await checkGate({ config, fetchImpl });
-      const gateOk = !gate.checked || gate.status === 'OK';
-      const kept = tests.ok && gateOk;
-      // Close the loop the other way round: after a kept change, ask SonarQube again and record
-      // whether the issue count actually moved. The agents act on SonarQube's answer, not on hope.
-      let issueDelta = null;
-      if (kept && config.sonar.enabled) {
-        const before = state.get('lastScanCount', null);
-        const after = await listIssues({ ...config.sonar, limit: 100, fetchImpl });
-        if (after.ok) {
-          issueDelta = { before, after: after.issues.length };
-          state.set('lastScanCount', after.issues.length);
-          logger.line('gate.issue_delta', { before, after: after.issues.length });
-        }
+      let fix = { checked: false, closed: null, reason: 'nothing changed, so there was nothing to verify' };
+      if (changed) {
+        budget?.spendScan();
+        fix = await checkFix({ config, issueKey, fetchImpl, spawnImpl, scannerBin });
       }
+      const kept = changed && tests.ok && (!fix.checked || fix.closed === true);
       const reverted = kept ? null : await revertWorktree({ cwd: config.root });
       if (!changed) {
         // Nothing was changed, so nothing was kept: say that instead of logging a keep that never happened.
-        logger.line('gate.nothing', { issue: issueKey || 'none', tests: tests.ok, gate: gate.status });
+        logger.line('gate.nothing', { issue: issueKey || 'none', tests: tests.ok });
       } else {
-        logger.line(kept ? 'gate.kept' : 'gate.reverted', { issue: issueKey || 'none', tests: tests.ok, gate: gate.status, stash: reverted?.ok ?? '-' });
+        const verdict = fix.state ?? (fix.checked ? 'unverified' : 'not-checked');
+        logger.line(kept ? 'gate.kept' : 'gate.reverted', {
+          issue: issueKey || 'none', tests: tests.ok, fix: verdict, stash: reverted?.ok ?? '-'
+        });
       }
       return {
         kept, changed, issueKey, testsOk: tests.ok, testsTail: tests.output.slice(-800),
-        gate: { checked: gate.checked, status: gate.status, conditions: gate.conditions, error: gate.error },
-        issueDelta, reverted: reverted?.ok ?? null
+        fix: { checked: fix.checked, closed: fix.closed, state: fix.state ?? null, reason: fix.reason ?? null, analysisId: fix.analysisId ?? null },
+        reverted: reverted?.ok ?? null
       };
     }
   });
