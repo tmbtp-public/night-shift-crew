@@ -1,10 +1,12 @@
 name: night shift
 
-# The crew runs on a GitHub runner, not on anyone's laptop: two back-to-back slices give the night
-# seven hours of unattended work, and every step lands in the job log and in runs/.
+# The crew runs on a GitHub runner, not on anyone's laptop: two back-to-back slices cover the night,
+# and every step lands in the job log and in runs/.
 # 00:00 UTC is 01:00 in Casablanca, which is also when the free model quota resets.
-# Cycles are 30 minutes apart on purpose: a cycle costs two model calls and the free tier allows 50 a
-# day, so 14 cycles leaves room for the morning report and a retry.
+# The free tier allows 50 model requests a day for the key, and one Tirion run can spend most of
+# them (run 51477427007 spent the whole day's allowance by 02:07). So a night is capped at 3 cycles
+# per slice, 14 crew requests and 1 Tirion run, both slices share the budget file in runs/, and a
+# 429 ends the night cleanly instead of burning empty cycles.
 on:
   schedule:
     - cron: '0 0 * * *'    # 00:00 UTC = 01:00 in Casablanca, right on the quota reset
@@ -84,6 +86,12 @@ jobs:
           TIRION_MODEL: ${{ vars.TIRION_MODEL }}
           EPOCH: ${{ github.run_id }}-a
           NIGHT_SHIFT_SLICE: a
+          # The free model allows 50 requests a day for the key and a single Tirion run can spend
+          # most of them, so the night gets a budget it cannot exceed and stops itself cleanly.
+          NIGHT_CREW_REQUESTS: '14'
+          NIGHT_TIRION_RUNS: '1'
+          NIGHT_SCANS: '2'
+          NIGHT_MAX_CYCLES: '3'
         run: |
           npm i -g @future-agi/omega
           curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh
@@ -188,6 +196,12 @@ jobs:
           TIRION_MODEL: ${{ vars.TIRION_MODEL }}
           EPOCH: ${{ github.run_id }}-b
           NIGHT_SHIFT_SLICE: b
+          # The free model allows 50 requests a day for the key and a single Tirion run can spend
+          # most of them, so the night gets a budget it cannot exceed and stops itself cleanly.
+          NIGHT_CREW_REQUESTS: '14'
+          NIGHT_TIRION_RUNS: '1'
+          NIGHT_SCANS: '2'
+          NIGHT_MAX_CYCLES: '3'
         run: |
           npm i -g @future-agi/omega
           curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh

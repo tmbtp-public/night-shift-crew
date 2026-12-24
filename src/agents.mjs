@@ -36,6 +36,7 @@ export function scribeAgent(model) {
       'The first line of the report is counted from the log for you; never contradict it.',
       'If fixes_kept is 0, do not call the night a success and do not say the cycles succeeded: say how many cycles ran and that nothing changed.',
       'If fixes_reverted is above 0, say plainly that those changes were undone by the gate and why.',
+      'If the night ended early, say why in one plain line: a quota stop, a failed scan, a missing token. One sentence per reason, in the same language as the rest of the report, with no spin and no claim of progress, and never describe a stopped night as productive.',
       'End with one line starting with "خاصك:" naming what the human must do next, or "خاصك: والو" if nothing.'
     ].join(' ')
   };

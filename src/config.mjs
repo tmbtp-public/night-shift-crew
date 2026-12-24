@@ -43,6 +43,15 @@ export function loadConfig({ env = process.env, root = process.cwd() } = {}) {
     sonar,
     cycleMinutes: Number(merged.CYCLE_MINUTES) || 20,
     runUntil: merged.RUN_UNTIL || '08:00',
+    // The free model allows 50 requests a day for the key and one Tirion run can spend most of
+    // them, so the night gets a budget it cannot exceed: 14 crew requests (two per cycle plus the
+    // report), one Tirion run, two verification scans, and three cycles per slice.
+    budget: {
+      crewRequests: Number(merged.NIGHT_CREW_REQUESTS) || 14,
+      tirionRuns: Number(merged.NIGHT_TIRION_RUNS) || 1,
+      scans: Number(merged.NIGHT_SCANS) || 2,
+      maxCycles: Number(merged.NIGHT_MAX_CYCLES) || 3
+    },
     watchTargets: defaultTargets()
   };
 }
