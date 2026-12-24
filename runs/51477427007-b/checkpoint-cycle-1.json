@@ -1,0 +1,182 @@
+{
+  "cycle": 1,
+  "workflowRunId": "workflow_run_a99c2033-1fd7-443a-bbaf-3dc372497da5",
+  "checkpoint": {
+    "id": "workflow_checkpoint_66b102ad-c8c0-4786-b3fb-04b1f214f325",
+    "phase": "failed",
+    "superstep": 2,
+    "createdAt": "2026-12-24T04:18:21.495Z",
+    "completedNodeIds": [
+      "input",
+      "scan"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scan",
+      "triage"
+    ],
+    "matchedEdgeIds": [
+      "input-scan",
+      "scan-triage"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "cycle": 1,
+        "startedAt": "2026-12-24T04:18:10.893Z"
+      },
+      "nodes": {
+        "input": {
+          "cycle": 1,
+          "startedAt": "2026-12-24T04:18:10.893Z"
+        },
+        "scan": {
+          "id": "tool_call_7ccafc52-3b46-4156-8ecc-0345ab2a3964",
+          "name": "sonar_issues",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "total": 2,
+            "issues": [
+              {
+                "key": "AaKfZTW3xf2QhHODmbzp",
+                "rule": "javascript:S8786",
+                "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                "component": "night-shift-crew:src/chores/watch.mjs",
+                "line": 21,
+                "severity": "MAJOR",
+                "type": "CODE_SMELL",
+                "effort": "20min"
+              },
+              {
+                "key": "AaKfZTXJxf2QhHODmbzq",
+                "rule": "javascript:S2871",
+                "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+                "component": "night-shift-crew:src/log.mjs",
+                "line": 25,
+                "severity": "CRITICAL",
+                "type": "BUG",
+                "effort": "10min"
+              }
+            ]
+          },
+          "metadata": {
+            "durationMs": 715
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-24T04:18:10.898Z",
+          "endedAt": "2026-12-24T04:18:10.900Z",
+          "input": {
+            "cycle": 1,
+            "startedAt": "2026-12-24T04:18:10.893Z"
+          },
+          "output": {
+            "cycle": 1,
+            "startedAt": "2026-12-24T04:18:10.893Z"
+          }
+        },
+        {
+          "nodeId": "scan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-24T04:18:10.902Z",
+          "endedAt": "2026-12-24T04:18:11.626Z",
+          "input": {
+            "cycle": 1,
+            "startedAt": "2026-12-24T04:18:10.893Z"
+          },
+          "output": {
+            "id": "tool_call_7ccafc52-3b46-4156-8ecc-0345ab2a3964",
+            "name": "sonar_issues",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "total": 2,
+              "issues": [
+                {
+                  "key": "AaKfZTW3xf2QhHODmbzp",
+                  "rule": "javascript:S8786",
+                  "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                  "component": "night-shift-crew:src/chores/watch.mjs",
+                  "line": 21,
+                  "severity": "MAJOR",
+                  "type": "CODE_SMELL",
+                  "effort": "20min"
+                },
+                {
+                  "key": "AaKfZTXJxf2QhHODmbzq",
+                  "rule": "javascript:S2871",
+                  "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+                  "component": "night-shift-crew:src/log.mjs",
+                  "line": 25,
+                  "severity": "CRITICAL",
+                  "type": "BUG",
+                  "effort": "10min"
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 715
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_7ccafc52-3b46-4156-8ecc-0345ab2a3964",
+            "name": "sonar_issues",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "total": 2,
+              "issues": [
+                {
+                  "key": "AaKfZTW3xf2QhHODmbzp",
+                  "rule": "javascript:S8786",
+                  "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                  "component": "night-shift-crew:src/chores/watch.mjs",
+                  "line": 21,
+                  "severity": "MAJOR",
+                  "type": "CODE_SMELL",
+                  "effort": "20min"
+                },
+                {
+                  "key": "AaKfZTXJxf2QhHODmbzq",
+                  "rule": "javascript:S2871",
+                  "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+                  "component": "night-shift-crew:src/log.mjs",
+                  "line": 25,
+                  "severity": "CRITICAL",
+                  "type": "BUG",
+                  "effort": "10min"
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 715
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "triage",
+          "kind": "agent",
+          "status": "failed",
+          "superstep": 2,
+          "startedAt": "2026-12-24T04:18:11.627Z",
+          "endedAt": "2026-12-24T04:18:21.495Z",
+          "input": "Open SonarQube issues, as JSON: [{\"key\":\"AaKfZTW3xf2QhHODmbzp\",\"rule\":\"javascript:S8786\",\"message\":\"Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.\",\"component\":\"night-shift-crew:src/chores/watch.mjs\",\"line\":21,\"severity\":\"MAJOR\",\"type\":\"CODE_SMELL\",\"effort\":\"20min\"},{\"key\":\"AaKfZTXJxf2QhHODmbzq\",\"rule\":\"javascript:S2871\",\"message\":\"Provide a compare function that depends on \\\"String.localeCompare\\\", to reliably sort elements alphabetically.\",\"component\":\"night-shift-crew:src/log.mjs\",\"line\":25,\"severity\":\"CRITICAL\",\"type\":\"BUG\",\"effort\":\"10min\"}]",
+          "error": "Model provider crew-model failed: 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1798156800000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.\",\"provider_name\":null}},\"user_id\":\"user_3Nggwd28eEKoRYw03FHsPqPgX6W\"}"
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_c0744924-85f0-4e13-b4aa-d3be99f83294"
+    },
+    "graphFingerprint": "2cee73a5f380aef1479a2cc693c73e3fdd3bbd99d550a7313bd0256af340f5ba"
+  },
+  "savedAt": "2026-12-24T04:18:21.495Z"
+}
