@@ -6,9 +6,8 @@ import { join } from 'node:path';
 import { createLogger, localClock } from '../src/log.mjs';
 import { atomicWriteJson, checkpointFile, createState, loadCheckpoint, readJson, saveCheckpoint } from '../src/state.mjs';
 import { checkTargets, digest, normalizeText } from '../src/chores/watch.mjs';
-import { listIssues, qualityGate } from '../src/chores/sonar.mjs';
+import { issueState, listIssues } from '../src/chores/sonar.mjs';
 import { parseTirionStream } from '../src/chores/tirion.mjs';
-import { gatePassed } from '../src/chores/gate.mjs';
 import { resolveUntil } from '../src/run.mjs';
 
 const tmp = () => mkdtempSync(join(tmpdir(), 'nsc-'));
@@ -79,13 +78,15 @@ test('watch helpers strip markup and hash stably', () => {
   assert.notEqual(digest('abc'), digest('abd'));
 });
 
-test('sonar: parses issues and the gate, and reports errors instead of throwing', async () => {
+test('sonar: parses issues and the state of one issue, and reports errors instead of throwing', async () => {
   const fetchIssues = async () => ({ ok: true, status: 200, json: async () => ({ total: 1, issues: [{ key: 'AZ1', rule: 'js:S1234', message: 'unused', component: 'p:src/a.js', line: 4, severity: 'MINOR', type: 'CODE_SMELL' }] }) });
   const issues = await listIssues({ token: 't', projectKey: 'p', fetchImpl: fetchIssues });
   assert.equal(issues.ok, true);
   assert.equal(issues.issues[0].line, 4);
-  const gate = await qualityGate({ token: 't', projectKey: 'p', fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({ projectStatus: { status: 'OK', conditions: [{ metricKey: 'bugs', status: 'OK', actualValue: '0' }] } }) }) });
-  assert.equal(gatePassed(gate), true);
+  const closed = await issueState({ token: 't', issueKey: 'AZ1', fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({ issues: [{ key: 'AZ1', status: 'CLOSED' }] }) }) });
+  assert.equal(closed.state, 'CLOSED');
+  const gone = await issueState({ token: 't', issueKey: 'AZ1', fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({ issues: [] }) }) });
+  assert.equal(gone.state, 'absent');
   const down = await listIssues({ token: 't', projectKey: 'p', fetchImpl: async () => ({ ok: false, status: 500 }) });
   assert.equal(down.ok, false);
   assert.match(down.error, /500/);
