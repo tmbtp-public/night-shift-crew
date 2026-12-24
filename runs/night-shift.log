@@ -226,3 +226,77 @@
 2026-12-23T04:06:45.750Z 05:06 cycle.done cycle=7 minutes=1 status=succeeded
 2026-12-23T04:06:45.750Z 05:06 cycle.sleep minutes=11
 2026-12-23T04:18:27.827Z 05:18 run.end cycles=7 epoch=51213286452-a report=runs/51213286452-a/morning-report.md
+2026-12-24T00:56:01.059Z 01:56 run.start cycle_minutes=30 epoch=51477427007-a host=runnervmee2he model=nvidia/nemotron-3.5-lightning:free node=v22.18.0 pid=3164 sonar=on until=2026-12-24T04:16:01.058Z
+2026-12-24T00:56:01.596Z 01:56 watch.checked changed=false ok=true status=200 target=competitions
+2026-12-24T00:56:01.767Z 01:56 watch.checked changed=false ok=true status=200 target=aiart
+2026-12-24T00:56:02.300Z 01:56 watch.checked changed=false ok=false status=403 target=visa-pt
+2026-12-24T00:56:02.490Z 01:56 watch.checked changed=false ok=false status=403 target=visa-es
+2026-12-24T00:56:03.130Z 01:56 watch.checked changed=false ok=true status=200 target=repo
+2026-12-24T00:56:03.131Z 01:56 cycle.start cycle=1
+2026-12-24T00:56:03.725Z 01:56 sonar.scanned issues=2 ok=true skipped=false
+2026-12-24T00:57:04.809Z 01:57 tirion.start issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"This is a sort reliability bug; the fix involves adding a String.localeCompare-based comparator plus a test proving the alphabetical order, which matches the safe category for sort comparator fixes without changing application behavior."}]}
+2026-12-24T00:58:37.480Z 01:58 tirion.done files=5 issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"This is a sort reliability bug; the fix involves adding a String.localeCompare-based comparator plus a test proving the alphabetical order, which matches the safe category for sort comparator fixes without changing application behavior."}]} ok=true seconds=93 usd=0
+2026-12-24T00:58:40.164Z 01:58 gate.reverted gate=ERROR issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"This is a sort reliability bug; the fix involves adding a String.localeCompare-based comparator plus a test proving the alphabetical order, which matches the safe category for sort comparator fixes without changing application behavior."}]} stash=true tests=true
+2026-12-24T00:58:40.173Z 01:58 cycle.done changed=true cycle=1 minutes=3 status=succeeded
+2026-12-24T00:58:40.173Z 01:58 cycle.sleep minutes=30
+2026-12-24T01:28:40.712Z 02:28 watch.checked changed=false ok=true status=200 target=competitions
+2026-12-24T01:28:40.922Z 02:28 watch.checked changed=false ok=true status=200 target=aiart
+2026-12-24T01:28:41.437Z 02:28 watch.checked changed=false ok=false status=403 target=visa-pt
+2026-12-24T01:28:41.587Z 02:28 watch.checked changed=false ok=false status=403 target=visa-es
+2026-12-24T01:28:42.286Z 02:28 watch.checked changed=true ok=true status=200 target=repo
+2026-12-24T01:28:42.287Z 02:28 cycle.start cycle=2
+2026-12-24T01:28:42.880Z 02:28 sonar.scanned issues=2 ok=true skipped=false
+2026-12-24T01:29:48.636Z 02:29 tirion.start issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"This matches the safe fix category: providing a String.localeCompare-based comparator to reliably sort elements alphabetically. The fix corrects the BUG without changing public behavior, and the 10min effort is suitable for overnight work."}]}
+2026-12-24T01:31:24.552Z 02:31 tirion.done files=5 issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"This matches the safe fix category: providing a String.localeCompare-based comparator to reliably sort elements alphabetically. The fix corrects the BUG without changing public behavior, and the 10min effort is suitable for overnight work."}]} ok=true seconds=96 usd=0
+2026-12-24T01:31:26.941Z 02:31 gate.reverted gate=ERROR issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"This matches the safe fix category: providing a String.localeCompare-based comparator to reliably sort elements alphabetically. The fix corrects the BUG without changing public behavior, and the 10min effort is suitable for overnight work."}]} stash=true tests=true
+2026-12-24T01:31:26.948Z 02:31 cycle.done changed=true cycle=2 minutes=3 status=succeeded
+2026-12-24T01:31:26.948Z 02:31 cycle.sleep minutes=30
+2026-12-24T02:01:27.207Z 03:01 watch.checked changed=false ok=true status=200 target=competitions
+2026-12-24T02:01:27.372Z 03:01 watch.checked changed=false ok=true status=200 target=aiart
+2026-12-24T02:01:27.888Z 03:01 watch.checked changed=false ok=false status=403 target=visa-pt
+2026-12-24T02:01:28.057Z 03:01 watch.checked changed=false ok=false status=403 target=visa-es
+2026-12-24T02:01:28.534Z 03:01 watch.checked changed=true ok=true status=200 target=repo
+2026-12-24T02:01:28.534Z 03:01 cycle.start cycle=3
+2026-12-24T02:01:29.131Z 03:01 sonar.scanned issues=2 ok=true skipped=false
+2026-12-24T02:03:04.244Z 03:03 tirion.start issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Safe: fixes a sort comparator to use String.localeCompare for reliable alphabetical ordering, matching the safe category for sort comparator fixes with a proving test."}]}
+2026-12-24T02:07:40.296Z 03:07 tirion.done files=4 issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Safe: fixes a sort comparator to use String.localeCompare for reliable alphabetical ordering, matching the safe category for sort comparator fixes with a proving test."}]} ok=false seconds=276 usd=0
+2026-12-24T02:07:42.943Z 03:07 gate.reverted gate=ERROR issue={"picks":[{"key":"AaKfZTXJxf2QhHODmbzq","why":"Safe: fixes a sort comparator to use String.localeCompare for reliable alphabetical ordering, matching the safe category for sort comparator fixes with a proving test."}]} stash=true tests=true
+2026-12-24T02:07:42.949Z 03:07 cycle.done changed=true cycle=3 minutes=6 status=succeeded
+2026-12-24T02:07:42.950Z 03:07 cycle.sleep minutes=30
+2026-12-24T02:37:43.601Z 03:37 watch.checked changed=false ok=true status=200 target=competitions
+2026-12-24T02:37:43.775Z 03:37 watch.checked changed=false ok=true status=200 target=aiart
+2026-12-24T02:37:44.303Z 03:37 watch.checked changed=false ok=false status=403 target=visa-pt
+2026-12-24T02:37:44.523Z 03:37 watch.checked changed=false ok=false status=403 target=visa-es
+2026-12-24T02:37:45.083Z 03:37 watch.checked changed=true ok=true status=200 target=repo
+2026-12-24T02:37:45.083Z 03:37 cycle.start cycle=4
+2026-12-24T02:37:45.694Z 03:37 sonar.scanned issues=2 ok=true skipped=false
+2026-12-24T02:37:58.986Z 03:37 cycle.done changed=null cycle=4 minutes=0 status=failed
+2026-12-24T02:37:58.987Z 03:37 cycle.sleep minutes=30
+2026-12-24T03:07:59.581Z 04:07 watch.checked changed=false ok=true status=200 target=competitions
+2026-12-24T03:07:59.804Z 04:07 watch.checked changed=false ok=true status=200 target=aiart
+2026-12-24T03:08:00.322Z 04:08 watch.checked changed=false ok=false status=403 target=visa-pt
+2026-12-24T03:08:00.552Z 04:08 watch.checked changed=false ok=false status=403 target=visa-es
+2026-12-24T03:08:00.996Z 04:08 watch.checked changed=false ok=true status=200 target=repo
+2026-12-24T03:08:00.996Z 04:08 cycle.start cycle=5
+2026-12-24T03:08:01.608Z 04:08 sonar.scanned issues=2 ok=true skipped=false
+2026-12-24T03:08:13.054Z 04:08 cycle.done changed=null cycle=5 minutes=0 status=failed
+2026-12-24T03:08:13.054Z 04:08 cycle.sleep minutes=30
+2026-12-24T03:38:13.677Z 04:38 watch.checked changed=false ok=true status=200 target=competitions
+2026-12-24T03:38:13.840Z 04:38 watch.checked changed=false ok=true status=200 target=aiart
+2026-12-24T03:38:14.369Z 04:38 watch.checked changed=false ok=false status=403 target=visa-pt
+2026-12-24T03:38:14.561Z 04:38 watch.checked changed=false ok=false status=403 target=visa-es
+2026-12-24T03:38:15.128Z 04:38 watch.checked changed=false ok=true status=200 target=repo
+2026-12-24T03:38:15.128Z 04:38 cycle.start cycle=6
+2026-12-24T03:38:15.686Z 04:38 sonar.scanned issues=2 ok=true skipped=false
+2026-12-24T03:38:28.097Z 04:38 cycle.done changed=null cycle=6 minutes=0 status=failed
+2026-12-24T03:38:28.097Z 04:38 cycle.sleep minutes=30
+2026-12-24T04:08:28.650Z 05:08 watch.checked changed=false ok=true status=200 target=competitions
+2026-12-24T04:08:28.847Z 05:08 watch.checked changed=true ok=true status=200 target=aiart
+2026-12-24T04:08:29.405Z 05:08 watch.checked changed=false ok=false status=403 target=visa-pt
+2026-12-24T04:08:29.627Z 05:08 watch.checked changed=false ok=false status=403 target=visa-es
+2026-12-24T04:08:30.175Z 05:08 watch.checked changed=true ok=true status=200 target=repo
+2026-12-24T04:08:30.175Z 05:08 cycle.start cycle=7
+2026-12-24T04:08:30.806Z 05:08 sonar.scanned issues=2 ok=true skipped=false
+2026-12-24T04:08:43.668Z 05:08 cycle.done changed=null cycle=7 minutes=0 status=failed
+2026-12-24T04:08:43.669Z 05:08 cycle.sleep minutes=7
+2026-12-24T04:16:10.229Z 05:16 run.end cycles=7 epoch=51477427007-a report=runs/51477427007-a/morning-report.md
