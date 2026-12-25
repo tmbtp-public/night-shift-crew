@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-25",
+  "slices": [
+    {
+      "epoch": "51697521592-a",
+      "slice": "a",
+      "from": "2026-12-25T00:56:05.566Z",
+      "to": "2026-12-25T01:03:47.440Z",
+      "cycles": 1,
+      "kept": 1,
+      "reverted": 0,
+      "noChange": 0,
+      "failed": 0,
+      "pages": [],
+      "stop": {
+        "reason": "fix-budget",
+        "error": null
+      },
+      "report": "الدورة 1: نجحت وأحتفظ بالتغييرات  \nkept: 1, reverted: 0, noChange: 0, failed: 0  \nwatch: competitions ok (200), aiart ok (200), visa-pt 403, visa-es 403  \nstop: budget fix  \nsonar: configured  \nbudget: 2026-12-25, crewRequests 2, tirionRuns 1, scans 1, quotaHit false  \nخاصك: إصلاح تصاريح الوصول للفيزا"
+    }
+  ],
+  "totals": {
+    "cycles": 1,
+    "kept": 1,
+    "reverted": 0,
+    "noChange": 0,
+    "failed": 0
+  }
+}
