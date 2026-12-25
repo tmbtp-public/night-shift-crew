@@ -17,6 +17,23 @@
         "error": null
       },
       "report": "الدورة 1: نجحت وأحتفظ بالتغييرات  \nkept: 1, reverted: 0, noChange: 0, failed: 0  \nwatch: competitions ok (200), aiart ok (200), visa-pt 403, visa-es 403  \nstop: budget fix  \nsonar: configured  \nbudget: 2026-12-25, crewRequests 2, tirionRuns 1, scans 1, quotaHit false  \nخاصك: إصلاح تصاريح الوصول للفيزا"
+    },
+    {
+      "epoch": "51697521592-b",
+      "slice": "b",
+      "from": "2026-12-25T01:05:44.517Z",
+      "to": "2026-12-25T01:06:41.267Z",
+      "cycles": 0,
+      "kept": 0,
+      "reverted": 0,
+      "noChange": 0,
+      "failed": 0,
+      "pages": [],
+      "stop": {
+        "reason": "fix-budget",
+        "error": null
+      },
+      "report": "السونار مُفعل.\nالدورات: 0 نُفذت، ولا تغيير.\nالسبب: وقف بسبب fix-budget.\nخاصك: مراجعة budget وإعادة التشغيل."
     }
   ],
   "totals": {
