@@ -17,6 +17,23 @@
         "error": null
       },
       "report": "الدورة 1 نجحت، تم الاحتفاظ بالتغييرات، 2 دقيقة.\nالمتابعات: competitions و aiart status 200 ok. visa-pt و visa-es 403 forbidden. repo ok 200.\nالميزانية: quotaHit false، scans 1، tirion runs 1.\nلا توجد تغييرات مرتجعة.\nخاصك: مراجعة visas المرفوضة وإصلاح keys"
+    },
+    {
+      "epoch": "51873811696-b",
+      "slice": "b",
+      "from": "2026-12-26T01:02:06.227Z",
+      "to": "2026-12-26T01:03:44.052Z",
+      "cycles": 0,
+      "kept": 0,
+      "reverted": 0,
+      "noChange": 0,
+      "failed": 0,
+      "pages": [],
+      "stop": {
+        "reason": "fix-budget",
+        "error": null
+      },
+      "report": "الليل: 0 دورة شغلت،ولا تغيير.\nالليل توقف budget fix.\nخاصك: مراجعة الميزانية."
     }
   ],
   "totals": {

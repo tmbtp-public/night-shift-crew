@@ -1,0 +1,3 @@
+{"ts":"2026-12-26T01:02:06.232Z","kind":"line","text":"run.start","epoch":"51873811696-b","slice":"b","pid":3430,"host":"runnervmee2he","node":"v22.18.0","model":"nvidia/nemotron-3.5-lightning:free","sonar":"on","until":"2026-12-26T04:22:06.226Z","cycle_minutes":30,"max_cycles":3,"budget":"14 requests, 1 tirion runs"}
+{"ts":"2026-12-26T01:02:06.232Z","kind":"line","text":"night.stop","reason":"fix-budget"}
+{"ts":"2026-12-26T01:03:44.055Z","kind":"line","text":"run.end","epoch":"51873811696-b","slice":"b","cycles":0,"report":"runs/51873811696-b/morning-report.md"}
