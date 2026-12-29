@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-29",
+  "slices": [
+    {
+      "epoch": "52426959809-a",
+      "slice": "a",
+      "from": "2026-12-29T01:42:17.897Z",
+      "to": "2026-12-29T01:45:25.442Z",
+      "cycles": 1,
+      "kept": 1,
+      "reverted": 0,
+      "noChange": 0,
+      "failed": 0,
+      "pages": [],
+      "stop": {
+        "reason": "fix-budget",
+        "error": null
+      },
+      "report": "الدورة 1: نجحت واستمرت 2 دقائق  \nالتغييرات: kept، لم يتم رجوع أي شيء  \nالفحوصات الناجحة: competitions، aiart، repo status 200  \nالفحوصات الفاشلة: visa-pt و visa-es status 403  \nالسبب: الليل توقف بسبب fix-budget  \nخاصك: مراجعة صلاحيات الزيارة وإصلاح budget"
+    }
+  ],
+  "totals": {
+    "cycles": 1,
+    "kept": 1,
+    "reverted": 0,
+    "noChange": 0,
+    "failed": 0
+  }
+}
