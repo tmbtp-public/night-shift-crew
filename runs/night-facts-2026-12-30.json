@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-30",
+  "slices": [
+    {
+      "epoch": "52649775328-a",
+      "slice": "a",
+      "from": "2026-12-30T00:55:03.800Z",
+      "to": "2026-12-30T00:57:56.516Z",
+      "cycles": 1,
+      "kept": 1,
+      "reverted": 0,
+      "noChange": 0,
+      "failed": 0,
+      "pages": [],
+      "stop": {
+        "reason": "fix-budget",
+        "error": null
+      },
+      "report": "دورة 1 succeeded.  \nkept: 1.  \nvisa-pt و visa-es: 403.  \nوقف الليل quota.  \ncompetitions و aiart و repo: ok.  \nsonar configured.  \nخاصك: مراجعة budget quota."
+    }
+  ],
+  "totals": {
+    "cycles": 1,
+    "kept": 1,
+    "reverted": 0,
+    "noChange": 0,
+    "failed": 0
+  }
+}
