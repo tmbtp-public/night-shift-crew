@@ -17,6 +17,23 @@
         "error": null
       },
       "report": "دورة 1 succeeded.  \nkept: 1.  \nvisa-pt و visa-es: 403.  \nوقف الليل quota.  \ncompetitions و aiart و repo: ok.  \nsonar configured.  \nخاصك: مراجعة budget quota."
+    },
+    {
+      "epoch": "52649775328-b",
+      "slice": "b",
+      "from": "2026-12-30T00:59:57.908Z",
+      "to": "2026-12-30T01:00:41.916Z",
+      "cycles": 0,
+      "kept": 0,
+      "reverted": 0,
+      "noChange": 0,
+      "failed": 0,
+      "pages": [],
+      "stop": {
+        "reason": "fix-budget",
+        "error": null
+      },
+      "report": "ليلة 52649775328-b: 0 دورة، لم يتغير شيء  \nالوقف بسبب budget quota  \nخاصك: مراجعة الإعدادات وإعادة تشغيل الدورة"
     }
   ],
   "totals": {
