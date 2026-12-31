@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-31",
+  "slices": [
+    {
+      "epoch": "52912295947-a",
+      "slice": "a",
+      "from": "2026-12-31T05:59:51.935Z",
+      "to": "2026-12-31T06:07:01.891Z",
+      "cycles": 1,
+      "kept": 1,
+      "reverted": 0,
+      "noChange": 0,
+      "failed": 0,
+      "pages": [],
+      "stop": {
+        "reason": "fix-budget",
+        "error": null
+      },
+      "report": "دورة واحدة سَخّرت 6 دقائق وبقيت التغييرات مَخزونة. kept=1, reverted=0.\nالمُنَظَرُ: competitions والأيart STATUS 200 OK. repo STATUS 200 OK.\nvisas: visa-pt وvisa-es رَجَعَا 403 مُحْظَرٌ.\nالليلُ وُقِفَ budget.\nخاصك: مراجعة visas وتحديث التوكنات."
+    }
+  ],
+  "totals": {
+    "cycles": 1,
+    "kept": 1,
+    "reverted": 0,
+    "noChange": 0,
+    "failed": 0
+  }
+}
