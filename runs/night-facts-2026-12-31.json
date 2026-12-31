@@ -17,6 +17,23 @@
         "error": null
       },
       "report": "دورة واحدة سَخّرت 6 دقائق وبقيت التغييرات مَخزونة. kept=1, reverted=0.\nالمُنَظَرُ: competitions والأيart STATUS 200 OK. repo STATUS 200 OK.\nvisas: visa-pt وvisa-es رَجَعَا 403 مُحْظَرٌ.\nالليلُ وُقِفَ budget.\nخاصك: مراجعة visas وتحديث التوكنات."
+    },
+    {
+      "epoch": "52912295947-b",
+      "slice": "b",
+      "from": "2026-12-31T06:09:02.827Z",
+      "to": "2026-12-31T06:10:11.814Z",
+      "cycles": 0,
+      "kept": 0,
+      "reverted": 0,
+      "noChange": 0,
+      "failed": 0,
+      "pages": [],
+      "stop": {
+        "reason": "fix-budget",
+        "error": null
+      },
+      "report": "ليلة ليلية: صفر دوائر، لا Changing.\nانتهى الليل بسبب توقف الميزانية.\nلا شيء حُفظ.\nخاصك: ضبط الميزانية وإعادة تشغيل الليلة."
     }
   ],
   "totals": {
