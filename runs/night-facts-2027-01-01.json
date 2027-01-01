@@ -1,0 +1,29 @@
+{
+  "date": "2027-01-01",
+  "slices": [
+    {
+      "epoch": "53100728872-a",
+      "slice": "a",
+      "from": "2027-01-01T06:30:37.782Z",
+      "to": "2027-01-01T06:34:15.336Z",
+      "cycles": 1,
+      "kept": 1,
+      "reverted": 0,
+      "noChange": 0,
+      "failed": 0,
+      "pages": [],
+      "stop": {
+        "reason": "fix-budget",
+        "error": null
+      },
+      "report": "الدورة الأولى: نجحت ودامت دقيقتين  \nالعدد: دورة واحدة، kept 1، reverted 0، failed 0  \nالوقف: انتهى الليل بسبب توقف budget  \nالمشاهدة: competitions & aiart OK، visa-pt و visa-es 403 Forbidden، repo OK  \nسونار: مُكوّن  \nالميزان: quota لم يُ atteinte، crewRequests 2، tirionRuns 1، scans 1  \nخاصك: مراجعة مفاتيح visas المعطلة 403"
+    }
+  ],
+  "totals": {
+    "cycles": 1,
+    "kept": 1,
+    "reverted": 0,
+    "noChange": 0,
+    "failed": 0
+  }
+}
