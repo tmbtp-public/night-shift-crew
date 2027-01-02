@@ -1,0 +1,29 @@
+{
+  "date": "2027-01-02",
+  "slices": [
+    {
+      "epoch": "53256412115-a",
+      "slice": "a",
+      "from": "2027-01-02T05:52:04.961Z",
+      "to": "2027-01-02T05:56:09.154Z",
+      "cycles": 1,
+      "kept": 1,
+      "reverted": 0,
+      "noChange": 0,
+      "failed": 0,
+      "pages": [],
+      "stop": {
+        "reason": "fix-budget",
+        "error": null
+      },
+      "report": "الدورة 1: نجح  \nمحفوظ: 1 — دورات: 1 — لا revert — لاFail  \nصفحة competitions: ok 200  \nصفحة aiart: ok 200  \nصفحة repo: ok 200  \nvisa-pt: 403 الوصول مرفوض  \nvisa-es: 403 BLS International  \nالسونار: مُفعل  \nتوقف الليل quota stop  \nخاصك: حل مشكل 403 الوصول-visa و quota budget"
+    }
+  ],
+  "totals": {
+    "cycles": 1,
+    "kept": 1,
+    "reverted": 0,
+    "noChange": 0,
+    "failed": 0
+  }
+}
