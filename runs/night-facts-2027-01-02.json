@@ -17,6 +17,23 @@
         "error": null
       },
       "report": "الدورة 1: نجح  \nمحفوظ: 1 — دورات: 1 — لا revert — لاFail  \nصفحة competitions: ok 200  \nصفحة aiart: ok 200  \nصفحة repo: ok 200  \nvisa-pt: 403 الوصول مرفوض  \nvisa-es: 403 BLS International  \nالسونار: مُفعل  \nتوقف الليل quota stop  \nخاصك: حل مشكل 403 الوصول-visa و quota budget"
+    },
+    {
+      "epoch": "53256412115-b",
+      "slice": "b",
+      "from": "2027-01-02T05:58:19.268Z",
+      "to": "2027-01-02T05:58:41.865Z",
+      "cycles": 0,
+      "kept": 0,
+      "reverted": 0,
+      "noChange": 0,
+      "failed": 0,
+      "pages": [],
+      "stop": {
+        "reason": "fix-budget",
+        "error": null
+      },
+      "report": "الدورة: 0 شغلة، ما غيرتش حاجة.  \nBudget quota توقّف الليل.  \nخاصك: مراجعة budget quota وتعديلها."
     }
   ],
   "totals": {
